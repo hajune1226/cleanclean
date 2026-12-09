@@ -27,3 +27,13 @@
 - 도감, 튜토리얼, 오프닝
 
 진행 상황은 브라우저 localStorage에 저장됩니다.
+
+## Docker로 배포
+
+```bash
+docker build -t cleanclean .
+docker run -p 8080:80 cleanclean
+# http://localhost:8080
+```
+
+호스팅 서비스가 `PORT` 환경변수를 넘겨주면 nginx가 그 포트로 엽니다. 없으면 80번 포트를 씁니다.
