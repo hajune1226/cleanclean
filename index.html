@@ -1201,12 +1201,13 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{audio();if(AC&&AC.state==='suspended')AC.resume();if(panel)openPanel(null);
  if(loc!=='work'){const d=pickWorld(e);if(d)selectPick(d);else{closeBub();focus=null;if(loc==='shop')bubAt(keeperHead,`<b class="who">도구상 주인</b><p>천천히 보게. 좋은 연장이 일을 반으로 줄이지.</p>`)}return}
  cv.setPointerCapture(e.pointerId);lastX=e.clientX;lastY=e.clientY;if(e.button===0&&canClean()){mode='rub';lastHit=null;const h=pick(e);if(h)rub(h,0)}});
-cv.addEventListener('pointermove',e=>{const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;
+let lookX=0,lookY=0;
+cv.addEventListener('pointermove',e=>{const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;lookX=clamp(e.clientX/innerWidth*2-1,-1,1);lookY=clamp(e.clientY/innerHeight*2-1,-1,1);
  if(loc!=='work'){const d=pickWorld(e);hover=d;cv.style.cursor=d?'pointer':'default';return}
  const h=pick(e);pressHit=h;if(h&&canClean()){cursor.visible=true;placeCursor(h)}else cursor.visible=false;cv.style.cursor=h&&canClean()?'none':'default';
  if(mode==='rub'){const d=Math.hypot(dx,dy);if(h)rub(h,d);else lastHit=null}});
 const up=e=>{mode=null;lastHit=null;try{cv.releasePointerCapture(e.pointerId)}catch(_){}};
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{cursor.visible=false});
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{cursor.visible=false;lookX*=.5;lookY*=.5});
 let camDist=2.55,camDistT=2.55;
 cv.addEventListener('wheel',e=>{e.preventDefault();if(loc==='work')camDistT=clamp(camDistT*(1+Math.sign(e.deltaY)*.08),1.5,3.8)},{passive:false});
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='p'&&!opening){pause(!paused);return}if(paused){if(e.key==='Escape')pause(false);return}keys[k]=true;if(e.key==='Escape'){closeShop();$('#dp').classList.remove('on');openPanel(null);if(offer)closeOffer();$('#help').classList.remove('on');closeBub();focus=null}
@@ -1300,7 +1301,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/
  camDist+=(camDistT-camDist)*Math.min(1,dt*8);
  if(opening){const a=t*.12;gTgt.set(0,.78,0);gPos.set(Math.sin(a)*3.6,2.1,Math.cos(a)*3.6+.4)}
  else if(loc==='work'){gTgt.set(0,.78,0);gPos.set(Math.sin(t*.12)*.03,.78+.42*camDist/2.55,camDist)}
- else{const ox=G[loc].position.x;if(focus){const o=focus.holder||focus.model;o.getWorldPosition(fw);gTgt.copy(fw);gPos.set(fw.x,fw.y+.32,fw.z+(focus.kind==='lot'?1.25:1.1))}else if(loc==='market'){gTgt.set(ox,.95,-.2);gPos.set(ox+Math.sin(t*.15)*.15,2.05,3.4)}else{gTgt.set(ox,1.15,-.5);gPos.set(ox+Math.sin(t*.15)*.1,1.55,2.9)}}
+ else{const ox=G[loc].position.x;if(focus){const o=focus.holder||focus.model;o.getWorldPosition(fw);gTgt.copy(fw);gTgt.x+=lookX*.18;gTgt.y-=lookY*.1;gPos.set(fw.x,fw.y+.32,fw.z+(focus.kind==='lot'?1.25:1.1))}else if(loc==='market'){gTgt.set(ox+lookX*1.05,.95-lookY*.4,-.2);gPos.set(ox+lookX*.3+Math.sin(t*.15)*.1,2.05-lookY*.12,3.4)}else{gTgt.set(ox,1.15,-.5);gPos.set(ox+Math.sin(t*.15)*.1,1.55,2.9)}}
  if(snapCam){vPos.copy(gPos);vTgt.copy(gTgt);snapCam=false}else{const k=1-Math.exp(-dt*(opening?1.5:4.5));vPos.lerp(gPos,k);vTgt.lerp(gTgt,k)}
  camera.position.copy(vPos);camera.lookAt(vTgt);
  renderer.render(scene,camera);
