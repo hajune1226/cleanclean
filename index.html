@@ -1046,7 +1046,7 @@ function buildMarket(P){const g=G.market;clearLoc(g);const R=mul(hash(P.k)+S.day
   const N=14;for(let i=0;i<N;i++){const t=i/(N-1),x=-2.4+t*4.8,y=2.75-Math.sin(t*PI)*.3;g.add(mesh(SP(.035,8,6),new THREE.MeshBasicMaterial({color:i%3?'#ffd890':'#ffb060'}),[x,y,-.3],0,false))}}
  if(indoor){g.add(mesh(BX(.8,1.1,.5),std('#3a1a10',.5),[-2.6,.55,-.8]));g.add(mesh(new THREE.PlaneGeometry(4,1.2),new THREE.MeshBasicMaterial({map:tagTex(['경매장','오늘의 출품'],'#d9b25a')}),[0,2.6,-2],0,false))}
  // 상인
- {const vendor=person(['#5a4a6a','#3a5a4a','#6a4a2a','#4a4a5a'][R()*4|0],'#e8c8a0',R()<.6?['#3a2a1a','#6a2a1a','#2a3a4a'][R()*3|0]:null,'#d8c8a8');vendor.position.set(-.9+R()*1.8,0,-.75);vendor.rotation.y=(R()-.5)*.4;g.add(vendor)}
+
 
  // 물건
  (S.mk[P.k]||[]).forEach(l=>placeLot(l));relayout()}
