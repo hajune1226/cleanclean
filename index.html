@@ -137,6 +137,22 @@ body[data-loc=work] #notes{top:auto;bottom:86px}
 </style>
 <div id="notes"></div>
 <style>
+#combo{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:9;pointer-events:none;font:700 30px/1 "Gowun Batang",serif;color:#f6e2b8;text-shadow:0 2px 14px rgba(226,169,69,.6),0 1px 0 #3a2210;opacity:0;transition:opacity .3s}
+#combo small{font-size:13px;margin-right:4px;color:#d9c49a;letter-spacing:.1em}
+#combo.on{opacity:1}#combo.hot{color:#ffd36a}#combo.max{color:#fff;text-shadow:0 0 18px #ffb347,0 0 34px #ff7ab6}
+#combo.bump{animation:cbump .25s ease-out}@keyframes cbump{40%{transform:translateX(-50%) scale(1.28)}}
+.pt{position:fixed;z-index:12;pointer-events:none;transform:translate(-50%,-50%);font:700 18px "Gowun Batang",serif;color:#fff2d0;text-shadow:0 2px 10px rgba(0,0,0,.6),0 0 12px rgba(255,200,110,.7);animation:ptup 1.1s ease-out forwards;white-space:nowrap}
+.pt.ms{font-size:15px;color:#e8d6b4}.pt.pp{font-size:16px;color:#ffe6a0}.pt.sec{font-size:22px;color:#ffd36a}.pt.cb{font-size:20px;color:#ffb37a}
+@keyframes ptup{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
+#stamp{position:fixed;left:50%;top:42%;z-index:13;pointer-events:none;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translate(-50%,-50%) scale(2.2) rotate(-12deg)}
+#stamp.on{animation:stampIn 2.6s cubic-bezier(.2,1.4,.4,1) forwards}
+#stamp b{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;font:700 72px/1 "Gowun Batang",serif;color:#f6e7c8;background:radial-gradient(circle at 35% 30%,#c8323a,#7a121a);box-shadow:inset 0 0 0 4px rgba(246,231,200,.85),inset 0 0 0 8px #8a1a22,0 14px 40px rgba(0,0,0,.6)}
+#stamp.gS b{background:radial-gradient(circle at 35% 30%,#ffd86a,#b9862f);color:#3a1a04}#stamp.gA b{background:radial-gradient(circle at 35% 30%,#b48ae0,#5a2a8a)}#stamp.gC b{background:radial-gradient(circle at 35% 30%,#8a7a6a,#4a3a2a)}
+#stamp span{margin-top:10px;font:700 15px "Gowun Batang",serif;color:#f6e2b8;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+@keyframes stampIn{0%{opacity:0;transform:translate(-50%,-50%) scale(2.2) rotate(-12deg)}14%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-8deg)}80%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-8deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.9) rotate(-8deg)}}
+</style>
+<div id="combo"></div><div id="stamp"></div>
+<style>
 #tray{position:fixed;left:14px;top:64px;z-index:6;width:82px;padding:8px 6px 8px;border-radius:14px;background:linear-gradient(180deg,var(--wal1),var(--wal2));border:1px solid #7a5a2a;box-shadow:inset 0 1px 0 rgba(255,220,150,.15),0 10px 26px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;gap:6px;max-height:calc(100vh - 250px)}
 #tray .trh{font:700 12px "Gowun Batang",serif;color:var(--brass1);text-align:center;line-height:1.2}#tray .trh small{display:block;font:10px "Gowun Dodum";color:#a8916a}
 #trl{display:flex;flex-direction:column;gap:6px;overflow:auto;padding:2px;scrollbar-width:thin}
@@ -353,7 +369,7 @@ body.op #pz,body.op #hud,body.op #dock,body.op #nz,body.op #empty,body.op #hint,
 <li>물건 위에서 마우스를 <b>문지르듯 움직이면</b> 때가 벗겨집니다. 꾹 누르면 더 세게 닦입니다.</li>
 <li><b>W A S D</b>(또는 방향키)로 물건을 돌립니다. 휠을 굴리면 커서가 가리키는 곳으로 확대되고, 확대한 상태에서 <b>우클릭 드래그</b>나 <b>R/F</b>로 화면을 위아래·옆으로 옮깁니다.</li>
 <li><b>E</b>를 누르면 남은 때가 빛납니다. <b>1~4</b>로 노즐을 바꿉니다.</li>
-<li>물건은 <b>100% 닦아야</b> 팔 수 있습니다.</li>
+<li>물건은 <b>100% 닦아야</b> 팔 수 있습니다. 쉬지 않고 문지르면 <b>윤기 콤보</b>가 쌓여 더 세게 닦이고, 최고 콤보에 따라 <b>광택 등급</b>(S +10% · A +5% · B +2%)이 붙습니다. 때 밑에 <b>숨은 각인</b>이 있으면 판매가가 오릅니다.</li>
 <li><b>장터</b>에는 1분마다 매물 2개가 새로 올라오고 알림이 옵니다. 매물은 2분 뒤 사라지고, 장터마다 최대 5개입니다. 좋은 장터는 가게 레벨이 올라야 열립니다.</li>
 <li>도구상은 작업실 아래 <b>도구상</b> 버튼으로 언제든 열 수 있습니다.</li><li>돈이 모이면 <b>이사</b>로 가게를 키우세요(₩1,000,000 · ₩10,000,000). 새 장터가 열리고, 아주 드물게 <b>국보</b>가 나옵니다.</li><li>단축키: <b>M</b> 장터 지도 · <b>T</b> 도구상 · <b>I</b> 보관함 · <b>B</b> 도감 · <b>H</b> 이사 · <b>P</b> 멈춤 · <b>Esc</b> 창 닫기(장터에서는 작업실로)</li><li>왼쪽 보관함 선반에서 물건을 누르면 바로 작업대에 올라갑니다.</li><li>오른쪽 아래 축음기에서 음악을 틀고 끕니다. LP는 처음 3장, 도구상에서 더 살 수 있습니다.</li></ol>
 <button class="btn pri" id="hok" style="width:100%">확인</button></div>
@@ -880,7 +896,7 @@ function buildItem(inst,opt={}){
  inner.scale.setScalar(sc);inner.position.copy(ct).multiplyScalar(-sc);
  specs.forEach(s=>{s.mesh.geometry.computeBoundingSphere();const r=s.mesh.geometry.boundingSphere.radius*Math.max(s.mesh.scale.x,s.mesh.scale.y,s.mesh.scale.z)*sc;s.wr=Math.max(r,.04)});
  const out={inst,inner,meshes,specs,size,uni,texs,base:baseTex,mask,kpx:kpx/sc};
- if(L&&!opt.display){out.cvs=L.cvs;out.ctx=L.cvs.map(c=>c.getContext('2d',{willReadFrequently:true}));out.baseline=L.baseline;out.empty=L.cvs.map(c=>alphaSum(c,mask)===0);out.tough=TOUGH[v.tier]*((MATS[v.mat]||{}).t||1)}
+ if(L&&!opt.display){out.cvs=L.cvs;out.ctx=L.cvs.map(c=>c.getContext('2d',{willReadFrequently:true}));out.baseline=L.baseline;out.cellMap=cellMapOf(specs,size);out.empty=L.cvs.map(c=>alphaSum(c,mask)===0);out.tough=TOUGH[v.tier]*((MATS[v.mat]||{}).t||1)}
  if(opt.edge){inner.updateMatrix();const VP=[],VU=[],VC=[];const mtx=new THREE.Matrix4(),vv=new THREE.Vector3();
   meshes.forEach(ms=>{ms.updateMatrix();mtx.multiplyMatrices(inner.matrix,ms.matrix);const pa=ms.geometry.attributes.position,ua=ms.geometry.attributes.uv;
    for(let q=0;q<pa.count;q++){vv.fromBufferAttribute(pa,q).applyMatrix4(mtx);const ux=ua.getX(q)*size,uy=(1-ua.getY(q))*size;const ci=specs.findIndex(t=>t.mesh===ms&&ux>=t.x&&ux<t.x+t.w&&uy>=t.y&&uy<t.y+t.h);if(ci<0)continue;VP.push(vv.x,vv.y,vv.z);VU.push(ux,uy);VC.push(ci)}});
@@ -902,6 +918,10 @@ function residueSpots(){if(!cur||!cur.VU)return hideMarks();const acc=new Uint8A
   if(best<0){m.visible=false;return}m.position.set(VP[best*3],VP[best*3+1],VP[best*3+2]).multiplyScalar(1.03);m.visible=true})}
 function updMarks(t){MK.forEach(m=>{if(!m.visible)return;const s=.075+.02*Math.sin(t*5+m.userData.ph);m.scale.set(s,s,1)})}
 function layerLeft(){if(!cur)return[0,0,0];return cur.cvs.map(c=>alphaSum(c,cur.mask))}
+// 한 번에 훑어서: 층별 남은 양, 화소별 남은 때, 부위별 남은 때
+function scanDirt(){const tot=[0,0,0],px=new Uint8Array(MS*MS),sp=new Float32Array(cur.specs.length),mk=cur.mask,cm=cur.cellMap;
+ cur.cvs.forEach((c,li)=>{pctx.clearRect(0,0,MS,MS);pctx.drawImage(c,0,0,MS,MS);const d=pctx.getImageData(0,0,MS,MS).data;for(let i=0;i<MS*MS;i++){if(!mk[i])continue;const a=d[i*4+3];if(a>8){tot[li]+=a-8;if(a>px[i])px[i]=a;if(cm[i]>=0)sp[cm[i]]+=a-8}}});return{tot,px,sp}}
+function cellMapOf(specs,size){const m=new Int16Array(MS*MS).fill(-1);specs.forEach((s,k)=>{const x0=Math.floor(s.x*MS/size),x1=Math.ceil((s.x+s.w)*MS/size),y0=Math.floor(s.y*MS/size),y1=Math.ceil((s.y+s.h)*MS/size);for(let y=y0;y<y1&&y<MS;y++)for(let x=x0;x<x1&&x<MS;x++)m[y*MS+x]=k});return m}
 function dispose(){finishing=0;fin98=0;hideMarks();if(!cur)return;freeBuilt(cur);cur=null}
 
 /* ---------- 썸네일: 진짜 3D 모형을 작게 찍어 아이콘으로 ---------- */
@@ -983,15 +1003,16 @@ function hud(bump){renderTray();$('#money').textContent=won(S.money);if(bump){co
  $('#ph').textContent=loc==='market'?'장터':'작업실';const tot=Object.values(S.mk).reduce((a,x)=>a+x.filter(l=>Date.now()-l.t<TICK*1.2).length,0);$('#nmk').textContent=tot?'새 '+tot:'';
  $('#niv').textContent=S.inv.length?S.inv.length+'/'+capN():'';document.body.dataset.loc=loc;renderNz()}
 const mult=c=>.3+.7*Math.pow(clamp(c,0,1),1.6);
+const bonusOf=i=>(1+(i.bonus||0))*(1+(i.gb||0));
 const benchInst=()=>S.inv.find(i=>i.uid===S.bench);
 const MN={ceramic:'도기',porcelain:'자기',celadon:'청자',glass:'유리',iron:'철',tin:'양철',brass:'놋쇠',bronze:'청동',silver:'은',gold:'금',pewter:'백랍',wood:'나무',lacquer:'옻칠',stone:'석재',jade:'옥',plastic:'플라스틱',paper:'종이',leather:'가죽',enamel:'법랑',ivory:'상아·뿔',platinum:'백금'};
 const matName=m=>MN[m]||m;
 let layerInfo=[0,0,0];
 function card(){const inst=loc==='work'?benchInst():null;if(inst){const tp=document.getElementById('trp'+inst.uid);if(tp)tp.style.width=(inst.clean>=1?100:Math.min(99,inst.clean*100|0))+'%'}$('#card').hidden=!inst;$('#empty').style.display=loc==='work'&&!inst?'block':'none';$('#hint').style.display=inst?'':'none';if(!inst)return;const v=ITEMS[inst.id];
- const tEl=$('#ctier');if(inst.rev){tEl.textContent=TIERS[v.tier].n;tEl.style.background=TIERS[v.tier].c;$('#cname').textContent=v.name;$('#cmeta').textContent=v.an+' · '+matName(v.mat);$('#cdesc').textContent=v.desc;$('#cval').textContent='≈ '+won(v.value*mult(inst.clean))}
+ const tEl=$('#ctier');if(inst.rev){tEl.textContent=TIERS[v.tier].n;tEl.style.background=TIERS[v.tier].c;$('#cname').textContent=v.name;$('#cmeta').textContent=v.an+' · '+matName(v.mat);$('#cdesc').textContent=v.desc;$('#cval').textContent='≈ '+won(v.value*mult(inst.clean)*bonusOf(inst))}
  else{tEl.textContent='감정 전';tEl.style.background='';$('#cname').textContent=inst.label||'정체 모를 물건';$('#cmeta').textContent='60% 이상 닦으면 정체가 드러납니다';$('#cdesc').textContent='';$('#cval').textContent='감정 불가'}
  const pct=inst.clean>=1?100:Math.min(99,Math.floor(inst.clean*100));$('#cbar').style.width=pct+'%';$('#cpct').textContent=pct+'%';$('#cpaid').textContent=inst.paid?won(inst.paid):'물려받은 물건';
- $('#clay').innerHTML=inst.clean>=1?'<span>티끌 하나 없습니다</span>':layerInfo.map((x,i)=>x>0?`<span><i style="background:${LAYC[i]}"></i>${LAYN[i]} 남음</span>`:'').join('')+(fin98?`<span style="color:#8a4f10;font-weight:700">✦ 거의 다 됐습니다 · ${Math.max(1,Math.ceil((5000-(Date.now()-fin98))/1000))}초 뒤 마무리</span>`:'');
+ $('#clay').innerHTML=inst.clean>=1?`<span>티끌 하나 없습니다${inst.grade?' · 광택 '+inst.grade:''}${inst.bonus?' · 각인 +'+Math.round(inst.bonus*100)+'%':''}</span>`:layerInfo.map((x,i)=>x>0?`<span><i style="background:${LAYC[i]}"></i>${LAYN[i]} 남음</span>`:'').join('')+(fin98?`<span style="color:#8a4f10;font-weight:700">✦ 거의 다 됐습니다 · ${Math.max(1,Math.ceil((5000-(Date.now()-fin98))/1000))}초 뒤 마무리</span>`:'');
  const off=inst.off>Date.now(),ok=inst.clean>=1;$('#bsell').disabled=off||!ok;$('#bsell').textContent=!ok?'100% 닦아야 판매':off?'손님은 1분 뒤에':'손님 부르기'}
 let lamp=false;
 function renderNz(){let h=S.nz.map(i=>`<button class="${S.nzSel===i?'on':''}" data-nz="${i}" style="--nc:${NOZ[i].col}" title="${NOZ[i].desc}"><span class="nzi">${NOZIC[i]}</span><span>${NOZ[i].n}</span><kbd>${i+1}</kbd></button>`).join('');
@@ -1004,7 +1025,7 @@ let panel=null,bookF=-1,bookSel=null;
 function openPanel(p){panel=p===panel?null:p;document.querySelectorAll('#dock [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===panel));$('#drawer').classList.toggle('on',!!panel);if(panel)renderPanel()}
 function renderPanel(){const db=$('#db');let t='',s='',h='';
  if(panel==='inv'){t='보관함';s=S.inv.length+'/'+capN()+' 칸'+(loc==='work'?' · 누르면 작업대에 올립니다':'');
-  h=S.inv.length?S.inv.map(i=>{const v=ITEMS[i.id];return`<div class="li">${thImg(i.id,i.rev?'':'dirty')}<div class="lt"><b>${i.rev?`<span class="dot" style="background:${TIERS[v.tier].c}"></span>`:''}${esc(i.rev?v.name:i.label)}${i.mo?'<span class="tg m">곰팡이</span>':''}${i.cr?'<span class="tg c">딱지</span>':''}</b><span>세척 ${i.clean>=1?100:Math.min(99,i.clean*100|0)}% · ${i.rev?'≈ '+won(v.value*mult(i.clean)):'감정 전'}</span></div><button class="sm ${i.uid===S.bench?'':'pri'}" data-bench="${i.uid}" ${i.uid===S.bench||loc!=='work'?'disabled':''}>${i.uid===S.bench?'작업 중':'올리기'}</button></div>`}).join(''):'<p class="note">보관함이 비었습니다.</p>'}
+  h=S.inv.length?S.inv.map(i=>{const v=ITEMS[i.id];return`<div class="li">${thImg(i.id,i.rev?'':'dirty')}<div class="lt"><b>${i.rev?`<span class="dot" style="background:${TIERS[v.tier].c}"></span>`:''}${esc(i.rev?v.name:i.label)}${i.mo?'<span class="tg m">곰팡이</span>':''}${i.cr?'<span class="tg c">딱지</span>':''}</b><span>세척 ${i.clean>=1?100:Math.min(99,i.clean*100|0)}% · ${i.rev?'≈ '+won(v.value*mult(i.clean)*bonusOf(i)):'감정 전'}</span></div><button class="sm ${i.uid===S.bench?'':'pri'}" data-bench="${i.uid}" ${i.uid===S.bench||loc!=='work'?'disabled':''}>${i.uid===S.bench?'작업 중':'올리기'}</button></div>`}).join(''):'<p class="note">보관함이 비었습니다.</p>'}
  else if(panel==='book'){const got=Object.keys(S.col).length;t='골동품 도감';s=`${got}/${ITEMS.length} 수집 · 판매 ${S.sold}건 · 누적 매출 ${won(S.earned)}`;
   const selV=bookSel!=null?ITEMS[bookSel]:null;
   h=`<div class="fl"><button data-f="-1" class="${bookF<0?'on':''}">전체</button>${TIERS.map((T,i)=>`<button data-f="${i}" class="${bookF===i?'on':''}"><span class="dot" style="background:${T.c}"></span>${T.n} ${ITEMS.filter(x=>x.tier===i&&S.col[x.id]).length}/${BYTIER[i].length}</button>`).join('')}</div>
@@ -1188,7 +1209,7 @@ const LINES=['이거 {p}에 주시오.','{p}이면 바로 가져가겠습니다.
 let offer=null;
 function callCustomer(){const inst=benchInst();if(!inst||inst.off>Date.now()||inst.clean<1)return;const v=ITEMS[inst.id];audio();sfx.bell();
  const who=v.tier>=3?CUST[8+(Math.random()*2|0)]:CUST[Math.random()*8|0];
- offer={inst,who,price:Math.round(v.value*HOMES[S.home||0].bonus*(.85+Math.random()*.3)/100)*100,hag:false};showOffer()}
+ offer={inst,who,price:Math.round(v.value*bonusOf(inst)*HOMES[S.home||0].bonus*(.85+Math.random()*.3)/100)*100,hag:false};showOffer()}
 function closeOffer(){if(offer){offer.inst.off=Date.now()+60000;save();card()}$('#modal').classList.remove('on');offer=null}
 function showOffer(msg){const o=offer,v=ITEMS[o.inst.id];const line=msg||LINES[Math.random()*LINES.length|0].replace('{p}',won(o.price));const profit=o.price-o.inst.paid;
  $('#mb').innerHTML=`<h4>${esc(o.who)}</h4><p>“${esc(line)}”</p><div class="offer">${won(o.price)}</div><div class="sub">${esc(v.name)} · 매입가 대비 <span style="color:${profit>=0?'var(--ok)':'var(--bad)'}">${profit>=0?'+':''}${won(profit)}</span><br>보류하면 1분 뒤에 다른 손님이 옵니다.</div>
@@ -1199,7 +1220,11 @@ function showOffer(msg){const o=offer,v=ITEMS[o.inst.id];const line=msg||LINES[M
 $('#bsell').onclick=callCustomer;
 $('#bstore').onclick=()=>{if(!cur)return;dispose();S.bench=null;card();save();toast('보관함에 넣었습니다');if(panel)renderPanel()};
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&offer)closeOffer()});
-function setBench(uid){dispose();S.bench=uid;const inst=benchInst();if(inst){cur=buildItem(inst,{edge:true});pivot.add(cur.inner);yaw=-.5;pitch=.12;yawV=0;pitchV=0;pop=0;layerInfo=layerLeft()}card();hud();save()}
+function setBench(uid){dispose();S.bench=uid;const inst=benchInst();if(inst){cur=buildItem(inst,{edge:true});pivot.add(cur.inner);yaw=-.5;pitch=.12;yawV=0;pitchV=0;pop=0;layerInfo=layerLeft();
+  const sc0=scanDirt();const L=live.get(inst.uid);if(L&&!L.spBase){L.spBase=Array.from(sc0.sp);L.spDone=L.spBase.map((b,k)=>b<40)}cur.L=L;
+  if(L)L.spDone=L.spDone.map((d,k)=>d||sc0.sp[k]<L.spBase[k]*.04);
+  if(!inst.sec&&inst.clean<.3){const cand=[];for(let i=0;i<MS*MS;i++)if(sc0.px[i]>60&&cur.cellMap[i]>=0)cand.push(i);const n=Math.random()<.45?2:1;inst.sec=[];for(let k=0;k<n&&cand.length;k++)inst.sec.push({p:cand[Math.random()*cand.length|0],f:0,b:+(.06+Math.random()*.1).toFixed(2)})}
+  combo=0;comboDist=0;inst.mc=inst.mc||0;lastMile=Math.floor(inst.clean*10)}card();hud();save()}
 $('#snd').onclick=()=>{muted=!muted;try{localStorage.setItem(KEY+'-mute',muted?'1':'0')}catch(e){}$('#snd').style.opacity=muted?.4:1;if(!muted){audio();if(AC&&!mTr&&!opening)musPlay(S.lp)}else if(nGain)nGain.gain.value=0;if(MB)MB.gain.setTargetAtTime(!muted&&mOn?.5:0,AC.currentTime,.2);if(typeof renderLP==='function')renderLP()};$('#snd').style.opacity=muted?.4:1;
 $('#hb').onclick=()=>$('#help').classList.toggle('on');$('#hok').onclick=()=>$('#help').classList.remove('on');
 
@@ -1386,7 +1411,7 @@ let dirty=false;
 function rub(h,d){if(!canClean())return;const px=h.uv.x*cur.size,py=(1-h.uv.y)*cur.size;const s=cellAt(px,py);if(!s)return;const T=TOOLS[S.tool],N=NOZ[S.nzSel];
  const r=clamp(T.sz*N.rad*cur.kpx*.9,4,220);
  const base=d===0?N.hold:(N.spray?N.hold*1.4+d*.004:clamp(.15+d*.035,.15,.9));
- const k=base*T.pw;const A=[k*N.eff[0]/cur.tough,k*N.eff[1],k*N.eff[2]];
+ const k=base*T.pw*(1+Math.min(combo,40)*.0125);const A=[k*N.eff[0]/cur.tough,k*N.eff[1],k*N.eff[2]];
  const pts=[];if(lastHit&&lastHit.s===s){const ddx=px-lastHit.x,ddy=py-lastHit.y,dist=Math.hypot(ddx,ddy);if(dist<Math.max(s.w,s.h)*.35){const n=Math.min(20,Math.ceil(dist/(r*.35)));for(let i=1;i<=n;i++)pts.push([lastHit.x+ddx*i/n,lastHit.y+ddy*i/n,1/Math.max(1,n*.5)])}else pts.push([px,py,1])}else pts.push([px,py,1]);
  cur.ctx.forEach((c,li)=>{if(cur.empty[li])return;c.save();c.beginPath();c.rect(s.x,s.y,s.w,s.h);c.clip();c.globalCompositeOperation='destination-out';for(const[x,y,f]of pts){const a=Math.min(1,A[li]*f);if(a>.001){c.globalAlpha=a;c.drawImage(STAMP,x-r,y-r,r*2,r*2)}}c.restore();tDirty[li]=1});
  // 모서리: 붓 반경 안의 다른 면·이음매 꼭짓점도 함께 닦는다
@@ -1398,12 +1423,24 @@ function rub(h,d){if(!canClean())return;const px=h.uv.x*cur.size,py=(1-h.uv.y)*c
  nrm.copy(h.face.normal).transformDirection(h.object.matrixWorld);
  if(N.spray&&Math.random()<.6)dust(h.point,nrm,'#d8f0e0',2,.35,-.15);
  if(d>1){const li=layerInfo[2]>0&&N.eff[2]>1?2:layerInfo[1]>0&&N.eff[1]>1?1:0;const col=li===1?MOLD[Math.random()*4|0]:li===2?CRUST[Math.random()*4|0]:DIRT[(MATS[s.sl.m]||MATS.ceramic).d][Math.random()*4|0];dust(h.point,nrm,col,Math.min(6,1+d/6|0),li===2?.9:.6)}
- rubSpeed=Math.max(rubSpeed,d)}
+ rubSpeed=Math.max(rubSpeed,d);
+ if(d>1.5){const now=performance.now();if(now-lastRubT>700&&combo>0)endCombo();lastRubT=now;comboDist+=d;const nc=Math.floor(comboDist/140);if(nc>combo){combo=nc;comboPop();const ib=benchInst();if(ib&&combo>(ib.mc||0))ib.mc=combo}
+  if(++glintN%3===0){const a=cur.ctx[0].getImageData(px|0,py|0,1,1).data[3]+cur.ctx[1].getImageData(px|0,py|0,1,1).data[3]+cur.ctx[2].getImageData(px|0,py|0,1,1).data[3];if(a<10){sparkle(h.point,'#fff8e0',2,.06);if(Math.random()<.15)tone([2400+Math.random()*900],.12,'sine',.025)}}}}
+let combo=0,comboDist=0,lastRubT=0,glintN=0,lastMile=0;
+const PENTA=[523,587,659,784,880,1047,1175,1319,1568,1760];
+function comboPop(){const el=$('#combo');el.innerHTML=`<small>윤기</small>×${combo}`;el.className='on'+(combo>=40?' max':combo>=25?' hot':'');void el.offsetWidth;el.classList.add('bump');if(combo%5===0)tone([PENTA[Math.min(9,combo/5|0)]],.35,'sine',.045)}
+function endCombo(){if(combo>=10)popText(lastX,lastY-40,`콤보 ${combo}`,'cb');combo=0;comboDist=0;$('#combo').className=''}
+function popText(x,y,t,cls=''){const e=document.createElement('div');e.className='pt '+cls;e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1100)}
+function partWorld(k){const s=cur.specs[k];const w=new THREE.Vector3();s.mesh.getWorldPosition(w);return w}
+function pxWorld(p){const ux=((p%MS)+.5)*cur.size/MS,uy=((p/MS|0)+.5)*cur.size/MS;const VU=cur.VU,VP=cur.VP;let best=-1,bd=1e18;for(let i=0;i<VU.length/2;i++){const dx=VU[i*2]-ux,dy=VU[i*2+1]-uy,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=i}}const v=new THREE.Vector3();if(best>=0){v.set(VP[best*3],VP[best*3+1],VP[best*3+2]);pivot.localToWorld(v)}else pivot.getWorldPosition(v);return v}
+const toScreen=v=>{const q=v.clone().project(camera);return[(q.x*.5+.5)*innerWidth,(-q.y*.5+.5)*innerHeight]};
 
 let lastMeasure=0,finishing=0,fin98=0;
 function measure(now){const inst=canClean()?benchInst():null;if(!inst||finishing||inst.clean>=1)return;if(now-lastMeasure<250)return;lastMeasure=now;if(!dirty)return;dirty=false;
- layerInfo=layerLeft();const left=(layerInfo[0]+layerInfo[1]+layerInfo[2])/cur.baseline;const c=clamp(1-left,0,1);inst.clean=Math.max(inst.clean,Math.min(c,.999));
- if(c>.08)tutEv('rub');
+ const sc=scanDirt();layerInfo=sc.tot;const left=(layerInfo[0]+layerInfo[1]+layerInfo[2])/cur.baseline;
+ const L=cur.L;if(L&&L.spBase){let nDone=L.spDone.filter(Boolean).length;L.spBase.forEach((b,k)=>{if(!L.spDone[k]&&sc.sp[k]<b*.04){L.spDone[k]=true;nDone++;const w=partWorld(k);sparkle(w,'#ffe6a0',26,.25);tone([PENTA[Math.min(9,nDone)]*1,PENTA[Math.min(9,nDone)]*1.5],.5,'triangle',.05,.06);const[sx,sy]=toScreen(w);popText(sx,sy,'반짝!','pp')}})}
+ (inst.sec||[]).forEach(z=>{if(!z.f&&sc.px[z.p]<=8){z.f=1;inst.bonus=+((inst.bonus||0)+z.b).toFixed(2);const w=pxWorld(z.p);['#ffd36a','#fff1c4','#ffb347'].forEach((c,i)=>setTimeout(()=>sparkle(w,c,40,.18),i*150));sfx.chime();setTimeout(()=>tone([1568,2093,2637],.6,'sine',.06,.08),250);const[sx,sy]=toScreen(w);popText(sx,sy-10,`숨은 각인! +${Math.round(z.b*100)}%`,'sec');toast(`<b>숨은 각인 발견</b> · 판매가 +${Math.round(z.b*100)}%`,2600);save()}});const c=clamp(1-left,0,1);inst.clean=Math.max(inst.clean,Math.min(c,.999));
+ if(c>.08)tutEv('rub');const mile=Math.floor(Math.min(c,.999)*10);if(mile>lastMile&&mile<10){lastMile=mile;popText(lastX+30,lastY-30,`${mile*10}%`,'ms');tone([880+mile*60],.15,'triangle',.03)}
  if(!inst.rev&&inst.clean>=.6)reveal(inst);
  if(left<=.05)finishing=1;
  card();if(panel==='inv')renderPanel()}
@@ -1452,10 +1489,11 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/
  if(mode==='rub'&&pressHit&&canClean())rub(pressHit,(kl||kr||ku||kd)?6:0);
  const inst=canClean()?benchInst():null;
  if(finishing&&cur&&cur.ctx){cur.ctx.forEach(c=>{c.save();c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.25)';c.fillRect(0,0,cur.size,cur.size);c.restore()});finishing+=dt;
-  if(finishing>.6){finishing=0;cur.ctx.forEach(c=>c.clearRect(0,0,cur.size,cur.size));layerInfo=[0,0,0];if(inst&&inst.clean<1){inst.clean=1;if(!inst.rev)reveal(inst);const w=new THREE.Vector3();pivot.getWorldPosition(w);sparkle(w,'#fff1c4',90,.9);sfx.squeak();setTimeout(sfx.chime,150);toast('반짝반짝! 티끌 하나 없이 닦았습니다');addXp(15+ITEMS[inst.id].tier*10);card();save();tutEv('clean')}}
+  if(finishing>.6){finishing=0;cur.ctx.forEach(c=>c.clearRect(0,0,cur.size,cur.size));layerInfo=[0,0,0];if(inst&&inst.clean<1){inst.clean=1;if(!inst.rev)reveal(inst);const w=new THREE.Vector3();pivot.getWorldPosition(w);sparkle(w,'#fff1c4',90,.9);sfx.squeak();setTimeout(sfx.chime,150);(inst.sec||[]).forEach(z=>{if(!z.f){z.f=1;inst.bonus=+((inst.bonus||0)+z.b).toFixed(2);setTimeout(()=>toast(`마무리하다 <b>숨은 각인</b>을 찾았습니다 · +${Math.round(z.b*100)}%`,2600),2800)}});{const mc=Math.max(inst.mc||0,combo);const g=mc>=45?'S':mc>=25?'A':mc>=12?'B':'C';inst.gb=g==='S'?.1:g==='A'?.05:g==='B'?.02:0;inst.grade=g;endCombo();const st=$('#stamp');st.innerHTML=`<b>${g}</b><span>광택 등급${inst.gb?' · 판매가 +'+Math.round(inst.gb*100)+'%':''}</span>`;st.className='on g'+g;setTimeout(()=>st.className='',2600)}toast('반짝반짝! 티끌 하나 없이 닦았습니다');addXp(15+ITEMS[inst.id].tier*10);card();save();tutEv('clean')}}
   cur.texs.forEach(x=>x.needsUpdate=true)}
  else if(cur&&cur.texs.length)cur.texs.forEach((x,i)=>{if(tDirty[i]){x.needsUpdate=true;tDirty[i]=0}});
  measure(now);
+ if(combo>0&&performance.now()-lastRubT>800)endCombo();
  if(inst&&inst.clean>=.95&&inst.clean<1&&!finishing){const n2=Date.now();if(!fin98){fin98=n2;card()}else if(n2-fin98>=0){fin98=0;finishing=1}else if((n2-fin98)%1000<20)card()}else if(fin98&&(!inst||inst.clean>=1||inst.clean<.98)){fin98=0}
  if(cur)cur.uni.hi.value=lamp&&canClean()?.6+.25*Math.sin(t*6):(inst&&inst.clean>=.9&&inst.clean<1?.38+.22*Math.sin(t*5):inst&&inst.clean>.8&&inst.clean<1?.15+.1*Math.sin(t*4):0);
  updMarks(t);
