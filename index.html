@@ -110,6 +110,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #dock .sep{width:1px;background:rgba(240,211,138,.18);margin:8px 3px}
 #dock .cnt{position:absolute;top:3px;right:5px;font-size:10px;background:var(--brass2);color:#2a1906;border-radius:99px;padding:0 5px}
 #dock .cnt:empty{display:none}
+#dock kbd.dk{position:absolute;left:5px;top:3px;font:9px "Gowun Dodum";color:#a8916a;opacity:.85}
 #dock #next{color:var(--brass1)}
 #nz{position:fixed;left:12px;bottom:12px;display:flex;flex-direction:column;gap:5px;z-index:6}
 #nz button{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 12px 0 5px;border-radius:11px;border:1px solid #6a4a22;background:linear-gradient(180deg,var(--wal1),var(--wal2));color:#e9d6b0;font-size:12.5px;text-align:left;box-shadow:0 4px 12px rgba(0,0,0,.35)}
@@ -120,7 +121,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #nz button.on .nzi{background:var(--nc);color:#2a1906}
 </style>
 <div id="empty"><b>작업대가 비었습니다</b>수집하는 날에 장터에서 물건을 구해 오세요</div>
-<div id="hint">문지르듯 움직여 닦기 · 누르면 더 세게 · W A S D 돌리기 · E 남은 때 비추기 · 1~4 노즐 · 휠 확대</div>
+<div id="hint">문지르듯 움직여 닦기 · W A S D 돌리기 · E 비추기 · 1~4 노즐 · M 장터 · T 도구상 · I 보관함 · B 도감 · H 이사 · P 멈춤</div>
 <div id="toast"></div>
 <style>
 #notes{position:fixed;right:14px;top:56px;display:flex;flex-direction:column;gap:8px;z-index:9;width:min(310px,calc(100vw - 28px))}
@@ -135,6 +136,22 @@ body[data-loc=work] #notes{top:auto;bottom:86px}
 @keyframes shine{to{background-position:-300% 0}}
 </style>
 <div id="notes"></div>
+<style>
+#tray{position:fixed;left:14px;top:64px;z-index:6;width:82px;padding:8px 6px 8px;border-radius:14px;background:linear-gradient(180deg,var(--wal1),var(--wal2));border:1px solid #7a5a2a;box-shadow:inset 0 1px 0 rgba(255,220,150,.15),0 10px 26px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;gap:6px;max-height:calc(100vh - 250px)}
+#tray .trh{font:700 12px "Gowun Batang",serif;color:var(--brass1);text-align:center;line-height:1.2}#tray .trh small{display:block;font:10px "Gowun Dodum";color:#a8916a}
+#trl{display:flex;flex-direction:column;gap:6px;overflow:auto;padding:2px;scrollbar-width:thin}
+.tri{position:relative;width:64px;height:64px;border-radius:10px;padding:0;border:1px solid rgba(240,211,138,.25);background:radial-gradient(circle at 50% 40%,#fff8e6,#cdb58a);flex:none;cursor:pointer}
+.tri img{width:100%;height:100%;object-fit:contain;display:block}
+.tri.on{outline:2px solid var(--brass1);outline-offset:1px;box-shadow:0 0 14px rgba(240,211,138,.55)}
+.tri .pb{position:absolute;left:5px;right:5px;bottom:4px;height:4px;border-radius:3px;background:rgba(40,25,10,.3);overflow:hidden}.tri .pb i{display:block;height:100%;background:linear-gradient(90deg,#8a5a1c,#e0a840)}
+.tri .td{position:absolute;right:4px;top:4px;width:9px;height:9px;border-radius:50%;border:1.5px solid #fff8e6}
+.tri .ok{position:absolute;left:4px;top:3px;font-size:10px;color:#3d7a2a;font-weight:700}
+.tri:hover::after{content:attr(data-n);position:absolute;left:72px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#1c110a;color:#f1e1c0;font-size:12px;padding:4px 9px;border-radius:7px;border:1px solid #7a5a2a;pointer-events:none}
+.tre{font-size:11px;color:#a8916a;text-align:center;padding:6px 2px;line-height:1.4}
+body:not([data-loc=work]) #tray{display:none}body.op #tray{visibility:hidden}
+#nz{left:108px!important}
+</style>
+<div id="tray"><div class="trh">보관함<small id="trc"></small></div><div id="trl"></div></div>
 <style>
 #lp{position:fixed;right:14px;bottom:14px;z-index:7;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:999px;background:linear-gradient(180deg,var(--wal1),var(--wal2));border:1px solid #7a5a2a;box-shadow:inset 0 1px 0 rgba(255,220,150,.15),0 10px 26px rgba(0,0,0,.5);color:#f1e1c0;max-width:min(300px,calc(100vw - 28px))}
 #lpd{width:44px;height:44px;border:0;padding:0;background:none;border-radius:50%;flex:none}#lpd svg{width:44px;height:44px;display:block}
@@ -156,12 +173,12 @@ body.op #lp,body.op #lpl{visibility:hidden}
 <div id="lpl" class="paper"></div>
 <div id="nz"></div>
 <nav id="dock">
-  <button data-p="inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 8h18v12H3z" fill="currentColor" fill-opacity=".22"/><path d="M2 8l2.5-4h15L22 8M3 8h18v12H3zM3 13h18M8.5 8v12M15.5 8v12"/></svg>보관함<span class="cnt" id="niv"></span></button>
-  <button data-p="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 19V4a1 1 0 011-1h13v16H7a2 2 0 00-2 2" fill="currentColor" fill-opacity=".22"/><path d="M5 19V4a1 1 0 011-1h13v16H7a2 2 0 100 4h12v-4"/><path d="M14 3v7l-2-1.5L10 10V3" fill="currentColor"/></svg>도감</button>
-  <button id="goshop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 11h16v9H4z" fill="currentColor" fill-opacity=".22"/><path d="M3 4h18l1 5a2.5 2.5 0 01-5 0 2.5 2.5 0 01-5 0 2.5 2.5 0 01-5 0 2.5 2.5 0 01-5 0zM4 11v9h16v-9M10 20v-5h4v5"/></svg>도구상</button>
-  <button id="gohome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 11v9h14v-9" fill="currentColor" fill-opacity=".22"/><path d="M3 12l9-8 9 8M5 11v9h14v-9M10 20v-5h4v5M16 6V4h2v4"/></svg>이사</button>
+  <button data-p="inv" title="보관함 (I)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 8h18v12H3z" fill="currentColor" fill-opacity=".22"/><path d="M2 8l2.5-4h15L22 8M3 8h18v12H3zM3 13h18M8.5 8v12M15.5 8v12"/></svg>보관함<span class="cnt" id="niv"></span><kbd class="dk">I</kbd></button>
+  <button data-p="book" title="도감 (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 19V4a1 1 0 011-1h13v16H7a2 2 0 00-2 2" fill="currentColor" fill-opacity=".22"/><path d="M5 19V4a1 1 0 011-1h13v16H7a2 2 0 100 4h12v-4"/><path d="M14 3v7l-2-1.5L10 10V3" fill="currentColor"/></svg>도감<kbd class="dk">B</kbd></button>
+  <button id="goshop" title="도구상 (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 11h16v9H4z" fill="currentColor" fill-opacity=".22"/><path d="M3 4h18l1 5a2.5 2.5 0 01-5 0 2.5 2.5 0 01-5 0 2.5 2.5 0 01-5 0 2.5 2.5 0 01-5 0zM4 11v9h16v-9M10 20v-5h4v5"/></svg>도구상<kbd class="dk">T</kbd></button>
+  <button id="gohome" title="이사 (H)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 11v9h14v-9" fill="currentColor" fill-opacity=".22"/><path d="M3 12l9-8 9 8M5 11v9h14v-9M10 20v-5h4v5M16 6V4h2v4"/></svg>이사<kbd class="dk">H</kbd></button>
   <span class="sep"></span>
-  <button id="gomk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10h16v10H4z" fill="currentColor" fill-opacity=".22"/><path d="M3 10l2-6h14l2 6M3 10c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M5 13v7h14v-7M10 20v-4h4v4"/></svg>장터<span class="cnt" id="nmk"></span></button>
+  <button id="gomk" title="장터 지도 (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10h16v10H4z" fill="currentColor" fill-opacity=".22"/><path d="M3 10l2-6h14l2 6M3 10c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M5 13v7h14v-7M10 20v-4h4v4"/></svg>장터<span class="cnt" id="nmk"></span><kbd class="dk">M</kbd></button>
 </nav>
 
 <style>
@@ -212,7 +229,7 @@ body:not([data-loc=work]) #dock,body:not([data-loc=work]) #nz,body:not([data-loc
 #bub .x{position:absolute;right:6px;top:4px;border:0;background:none;font-size:18px;color:var(--mu);width:30px;height:30px}
 </style>
 <div id="sign"></div>
-<div id="loc"><div><b id="locn"></b><br><span id="locs"></span></div><button class="btn pri" id="locgo"></button></div>
+<div id="loc"><div><b id="locn"></b><br><span id="locs"></span></div><button class="btn" id="locmap" style="flex:none;min-height:40px;background:rgba(255,255,255,.06);color:#f1e1c0;border-color:rgba(240,211,138,.35)">다른 장터 <kbd style="font-size:10px;opacity:.7">M</kbd></button><button class="btn pri" id="locgo"></button></div>
 <div id="bub"></div>
 
 <style>
@@ -338,7 +355,7 @@ body.op #pz,body.op #hud,body.op #dock,body.op #nz,body.op #empty,body.op #hint,
 <li><b>E</b>를 누르면 남은 때가 빛납니다. <b>1~4</b>로 노즐을 바꿉니다.</li>
 <li>물건은 <b>100% 닦아야</b> 팔 수 있습니다.</li>
 <li><b>장터</b>에는 1분마다 매물 2개가 새로 올라오고 알림이 옵니다. 매물은 2분 뒤 사라지고, 장터마다 최대 5개입니다. 좋은 장터는 가게 레벨이 올라야 열립니다.</li>
-<li>도구상은 작업실 아래 <b>도구상</b> 버튼으로 언제든 열 수 있습니다.</li><li>돈이 모이면 <b>이사</b>로 가게를 키우세요(₩1,000,000 · ₩10,000,000). 새 장터가 열리고, 아주 드물게 <b>국보</b>가 나옵니다.</li><li><b>P</b> 또는 오른쪽 위 버튼으로 잠시 멈춥니다.</li><li>오른쪽 아래 축음기에서 음악을 틀고 끕니다. LP는 처음 3장, 도구상에서 더 살 수 있습니다.</li></ol>
+<li>도구상은 작업실 아래 <b>도구상</b> 버튼으로 언제든 열 수 있습니다.</li><li>돈이 모이면 <b>이사</b>로 가게를 키우세요(₩1,000,000 · ₩10,000,000). 새 장터가 열리고, 아주 드물게 <b>국보</b>가 나옵니다.</li><li>단축키: <b>M</b> 장터 지도 · <b>T</b> 도구상 · <b>I</b> 보관함 · <b>B</b> 도감 · <b>H</b> 이사 · <b>P</b> 멈춤 · <b>Esc</b> 창 닫기(장터에서는 작업실로)</li><li>왼쪽 보관함 선반에서 물건을 누르면 바로 작업대에 올라갑니다.</li><li>오른쪽 아래 축음기에서 음악을 틀고 끕니다. LP는 처음 3장, 도구상에서 더 살 수 있습니다.</li></ol>
 <button class="btn pri" id="hok" style="width:100%">확인</button></div>
 <div id="coach"><div class="st" id="cst"></div><p id="ctx"></p><div class="cf"><button id="cskip">튜토리얼 건너뛰기</button><button id="cnext" style="color:var(--ac2)">다음 ›</button></div></div>
 <div id="ring"></div>
@@ -958,7 +975,10 @@ const sfx={chime:()=>tone([1046,1318,1568,2093],1.2,'sine',.09,.07),coin:()=>ton
 const toastEl=$('#toast');let tT;function toast(h,ms=2400){toastEl.innerHTML=h;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),ms)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let loc='work';
-function hud(bump){$('#money').textContent=won(S.money);if(bump){const m=$('#money');m.classList.remove('bump');void m.offsetWidth;m.classList.add('bump')}
+function renderTray(){const l=$('#trl');if(!l)return;$('#trc').textContent=S.inv.length+'/'+capN();
+ l.innerHTML=S.inv.length?S.inv.map(i=>{const v=ITEMS[i.id];const pc=i.clean>=1?100:Math.min(99,i.clean*100|0);return`<button class="tri ${i.uid===S.bench?'on':''}" data-tr="${i.uid}" data-n="${esc(i.rev?v.name:i.label)} · ${pc}%"><img class="${i.rev?'':'dirty'}" data-th="${i.id}" src="${thumb(i.id)}" alt="">${i.rev?`<span class="td" style="background:${TIERS[v.tier].c}"></span>`:''}${i.clean>=1?'<span class="ok">✓</span>':''}<span class="pb"><i id="trp${i.uid}" style="width:${pc}%"></i></span></button>`}).join(''):'<div class="tre">비어 있음<br>장터(M)에서<br>사 오세요</div>'}
+$('#trl').addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(!b)return;const u=+b.dataset.tr;if(u!==S.bench){setBench(u);sfx.pop()}});
+function hud(bump){renderTray();$('#money').textContent=won(S.money);if(bump){const m=$('#money');m.classList.remove('bump');void m.offsetWidth;m.classList.add('bump')}
  $('#day').textContent=Math.min(S.day,DAYS)+' / '+DAYS+'일';const l=lvl();$('#lvn').textContent='Lv'+l;$('#xpb').style.width=(l>=LVX.length?100:(S.xp-LVX[l-1])/(LVX[l]-LVX[l-1])*100)+'%';
  $('#ph').textContent=loc==='market'?'장터':'작업실';const tot=Object.values(S.mk).reduce((a,x)=>a+x.filter(l=>Date.now()-l.t<TICK*1.2).length,0);$('#nmk').textContent=tot?'새 '+tot:'';
  $('#niv').textContent=S.inv.length?S.inv.length+'/'+capN():'';document.body.dataset.loc=loc;renderNz()}
@@ -967,7 +987,7 @@ const benchInst=()=>S.inv.find(i=>i.uid===S.bench);
 const MN={ceramic:'도기',porcelain:'자기',celadon:'청자',glass:'유리',iron:'철',tin:'양철',brass:'놋쇠',bronze:'청동',silver:'은',gold:'금',pewter:'백랍',wood:'나무',lacquer:'옻칠',stone:'석재',jade:'옥',plastic:'플라스틱',paper:'종이',leather:'가죽',enamel:'법랑',ivory:'상아·뿔',platinum:'백금'};
 const matName=m=>MN[m]||m;
 let layerInfo=[0,0,0];
-function card(){const inst=loc==='work'?benchInst():null;$('#card').hidden=!inst;$('#empty').style.display=loc==='work'&&!inst?'block':'none';$('#hint').style.display=inst?'':'none';if(!inst)return;const v=ITEMS[inst.id];
+function card(){const inst=loc==='work'?benchInst():null;if(inst){const tp=document.getElementById('trp'+inst.uid);if(tp)tp.style.width=(inst.clean>=1?100:Math.min(99,inst.clean*100|0))+'%'}$('#card').hidden=!inst;$('#empty').style.display=loc==='work'&&!inst?'block':'none';$('#hint').style.display=inst?'':'none';if(!inst)return;const v=ITEMS[inst.id];
  const tEl=$('#ctier');if(inst.rev){tEl.textContent=TIERS[v.tier].n;tEl.style.background=TIERS[v.tier].c;$('#cname').textContent=v.name;$('#cmeta').textContent=v.an+' · '+matName(v.mat);$('#cdesc').textContent=v.desc;$('#cval').textContent='≈ '+won(v.value*mult(inst.clean))}
  else{tEl.textContent='감정 전';tEl.style.background='';$('#cname').textContent=inst.label||'정체 모를 물건';$('#cmeta').textContent='60% 이상 닦으면 정체가 드러납니다';$('#cdesc').textContent='';$('#cval').textContent='감정 불가'}
  const pct=inst.clean>=1?100:Math.min(99,Math.floor(inst.clean*100));$('#cbar').style.width=pct+'%';$('#cpct').textContent=pct+'%';$('#cpaid').textContent=inst.paid?won(inst.paid):'물려받은 물건';
@@ -1008,7 +1028,7 @@ const SHARED={geo:null};
 function setLoc(l){loc=l;for(const k in G)G[k].visible=k===l;const b=BG[l];scene.background.set(l==='market'?(PLACES.find(p=>p.k===S.place)||PLACES[1]).sky[0]:b[0]);scene.fog.color.copy(scene.background);scene.fog.near=b[1];scene.fog.far=b[2];
  const P=PLACES.find(p=>p.k===S.place);$('#sign').textContent=l==='shop'?'쇠와 솔 도구상':P?P.n:'';
  $('#locn').textContent=l==='shop'?'쇠와 솔 도구상':P?P.n:'';locText();cursor.visible=false;
- $('#locgo').textContent='작업실로 돌아가기';snapCam=true;hud();card()}
+ $('#locgo').textContent='작업실로 (Esc)';snapCam=true;hud();card()}
 function locText(){$('#locs').textContent=loc==='shop'?'물건을 눌러 살펴보고 사세요':`보관함 ${S.inv.length}/${capN()} · 물건을 눌러 살펴보세요`}
 function travel(fn,label){const f=$('#fade');f.textContent=label||'';f.classList.add('on');sfx.step();setTimeout(()=>{fn();setTimeout(()=>f.classList.remove('on'),120)},380)}
 const IC={
@@ -1052,7 +1072,7 @@ function tickCheck(){expire();const now=Date.now();if(!S.next)S.next=now+TICK;if
  const left=Math.max(0,S.next-now);$('#day').textContent='다음 매물 '+Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if($('#dp').classList.contains('on'))mapCounts()}
 function notify(P,l){const box=$('#notes');const el=document.createElement('div');const g=l.hint>=4?'gold':l.hint>=3?'rare':'';el.className='nt '+g;el.innerHTML=`${thImg(l.id,'dirty')}<div class="nb"><b>${esc(P.n)} · ${g==='gold'?'★ 대어 출현':g==='rare'?'◆ 예사롭지 않은 매물':'새 매물'}</b><span>${esc(l.label)} · ${won(l.price)}</span></div><button class="sm pri">보러 가기</button>`;
  el.querySelector('button').onclick=()=>{el.remove();goMarket(P.k)};box.prepend(el);g==='gold'?sfx.legend():g==='rare'?sfx.chime():sfx.pop();setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),450)},8000);while(box.children.length>3)box.lastChild.remove()}
-function openMap(){if(offer)return;openPanel(null);closeShop();const l=lvl();
+function openMap(){if(offer)return;openPanel(null);closeShop();closeHome();closeBub();focus=null;const l=lvl();
  $('#dpb').innerHTML=`<h3>장터 지도</h3><p>매물은 1분마다 2개씩 새로 올라오고, 2분이 지나면 사라집니다. 장터마다 최대 5개입니다. 좋은 장터일수록 물건도 값도 높습니다.</p><div>${PLACES.map((p,i)=>`<button class="pl" data-pl="${p.k}" ${!openP(p)?'disabled':''}><span class="pi" style="background:${p.col}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${PLI[i]}</svg></span><span>${p.n}<small>${p.d}</small></span><em data-cnt="${p.k}"></em></button>`).join('')}</div><div class="btns"><button class="btn" id="dpx">닫기</button></div>`;
  mapCounts();$('#dp').classList.add('on');tutEv('map')}
 function mapCounts(){const l=lvl();document.querySelectorAll('[data-cnt]').forEach(e=>{const p=PLACES.find(q=>q.k===e.dataset.cnt);const a=S.mk[p.k]||[];const nw=a.filter(x=>Date.now()-x.t<TICK*1.2).length;e.textContent=!homeOK(p)?HOMES[p.home].n+'로 이사 필요':l<p.lv?'Lv'+p.lv+' 필요':`매물 ${a.length}${nw?' · 새 '+nw:''}`})}
@@ -1160,7 +1180,7 @@ $('#dpb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
  if(b.id==='dclean'){S.phase='clean';$('#dp').classList.remove('on');const first=S.inv[0];if(S.bench!=null&&benchInst())setBench(S.bench);else if(first)setBench(first.uid);hud();card();save();return}
  if(b.dataset.pl){const P=PLACES.find(p=>p.k===b.dataset.pl);S.phase='market';S.place=P.k;S.lots=Array.from({length:P.cnt},()=>makeLot(P));S.lots.forEach(l=>S.seen[l.id]=1);$('#dp').classList.remove('on');travel(()=>{buildMarket(P);setLoc('market');sfx.bell();tutEv('marketEnter')},P.n);save()}});
 function endDay(){if(offer)return;openPanel(null);closeBub();dispose();if(loc!=='work'){clearLoc(G[loc]);}S.inv.forEach(i=>i.off=-1);S.lots=[];S.place=null;S.day++;sfx.buy();tutEv('dayEnd');if(S.day>DAYS){setLoc('work');ending();return}save();travel(()=>{setLoc('work');morning()},S.day+'일차')}
-$('#gomk').onclick=openMap;$('#gohome').onclick=openHome;$('#dp').addEventListener('click',e=>{if(e.target.id==='dp')$('#dp').classList.remove('on')});
+$('#gomk').onclick=openMap;$('#locmap').onclick=openMap;$('#gohome').onclick=openHome;$('#dp').addEventListener('click',e=>{if(e.target.id==='dp')$('#dp').classList.remove('on')});
 
 /* 판매 */
 const CUST=['단골 박 선생','동네 수집가 김씨','인테리어 업자','빈티지 유튜버','말쑥한 노신사','여행 온 외국인','경매 중개인','카페 사장님','영화 소품팀','박물관 학예사'];
@@ -1317,7 +1337,7 @@ function tutRender(){const c=$('#coach'),r=$('#ring');if(S.tut>=TUT.length||docu
 function tutPos(){if(S.tut>=TUT.length)return;const ck=TUT[S.tut].chk;if(ck&&ck()){tutEv(TUT[S.tut].ev);return}const c=$('#coach'),r=$('#ring');const st=TUT[S.tut];const el=st.el&&document.querySelector(st.el);const vis=el&&el.offsetParent!==null&&getComputedStyle(el).visibility!=='hidden';
  if(vis){const b=el.getBoundingClientRect();r.style.display='block';r.style.left=b.left-2+'px';r.style.top=b.top-2+'px';r.style.width=b.width+4+'px';r.style.height=b.height+4+'px';
   const cw=c.offsetWidth,ch=c.offsetHeight;let x=b.left+b.width/2-cw/2,y=b.top-ch-16;if(y<70)y=b.bottom+16;c.style.left=clamp(x,10,innerWidth-cw-10)+'px';c.style.top=clamp(y,60,innerHeight-ch-10)+'px'}
- else{r.style.display='none';c.style.left='14px';c.style.top=(innerWidth<600?150:64)+'px'}}
+ else{r.style.display='none';c.style.left=(innerWidth-c.offsetWidth)/2+'px';c.style.top=(innerWidth<600?150:64)+'px'}}
 $('#cskip').onclick=()=>{S.tut=99;save();tutRender()};$('#cnext').onclick=()=>{if(S.tut<TUT.length){S.tut++;save();tutRender()}};
 
 /* ---------- 입력 ---------- */
@@ -1341,7 +1361,14 @@ const up=e=>{mode=null;lastHit=null;try{cv.releasePointerCapture(e.pointerId)}ca
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{cursor.visible=false;lookX*=.5;lookY*=.5});
 let camDist=2.55,camDistT=2.55;
 cv.addEventListener('wheel',e=>{e.preventDefault();if(loc==='work')camDistT=clamp(camDistT*(1+Math.sign(e.deltaY)*.08),1.5,3.8)},{passive:false});
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='p'&&!opening){pause(!paused);return}if(paused){if(e.key==='Escape')pause(false);return}keys[k]=true;if(e.key==='Escape'){closeShop();$('#dp').classList.remove('on');openPanel(null);if(offer)closeOffer();$('#help').classList.remove('on');closeBub();focus=null}
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='p'&&!opening){pause(!paused);return}if(paused){if(e.key==='Escape')pause(false);return}if(!opening&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const anyOpen=shopOpen||$('#home').classList.contains('on')||$('#dp').classList.contains('on')||panel||offer;
+  if(k==='m'){if($('#dp').classList.contains('on'))$('#dp').classList.remove('on');else openMap();return}
+  if(k==='t'&&loc==='work'){shopOpen?closeShop():openShop();return}
+  if(k==='h'&&loc==='work'){$('#home').classList.contains('on')?closeHome():openHome();return}
+  if(k==='i'&&loc==='work'){closeShop();closeHome();openPanel('inv');return}
+  if(k==='b'){closeShop();closeHome();openPanel('book');return}
+  if(e.key==='Escape'&&loc==='market'&&!anyOpen&&!focus&&!bubAnchor){$('#locgo').click();return}}
+ keys[k]=true;if(e.key==='Escape'){closeShop();closeHome();$('#dp').classList.remove('on');openPanel(null);if(offer)closeOffer();$('#help').classList.remove('on');closeBub();focus=null}
  if(canClean()){if(k==='e'&&!e.repeat)toggleLamp();if(/^[1-4]$/.test(k))selNz(+k-1)}if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 const nrm=new THREE.Vector3();
