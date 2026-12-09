@@ -370,7 +370,7 @@ body.op #pz,body.op #hud,body.op #dock,body.op #nz,body.op #empty,body.op #hint,
 <li>물건 위에서 마우스를 <b>문지르듯 움직이면</b> 때가 벗겨집니다. 꾹 누르면 더 세게 닦입니다.</li>
 <li><b>W A S D</b>(또는 방향키)로 물건을 돌립니다. 휠을 굴리면 커서가 가리키는 곳으로 확대되고, 확대한 상태에서 <b>우클릭 드래그</b>나 <b>R/F</b>로 화면을 위아래·옆으로 옮깁니다.</li>
 <li><b>E</b>를 누르면 남은 때가 빛납니다. <b>1~4</b>로 노즐을 바꿉니다.</li>
-<li>물건은 <b>100% 닦아야</b> 팔 수 있습니다. 쉬지 않고 문지르면 <b>윤기 콤보</b>가 쌓여 더 세게 닦입니다. 때 밑에 <b>숨은 각인</b>이 있으면 판매가가 오르고, 다 닦은 물건 속에서 가끔 <b>LP</b>가 공짜로 나옵니다.</li>
+<li>물건은 <b>100% 닦아야</b> 팔 수 있습니다. 다 닦은 물건 속에서 가끔 <b>LP</b>가 공짜로 나옵니다.</li>
 <li><b>장터</b>에는 1분마다 매물 2개가 새로 올라오고 알림이 옵니다. 매물은 2분 뒤 사라지고, 장터마다 최대 5개입니다. 좋은 장터는 가게 레벨이 올라야 열립니다.</li>
 <li>도구상은 작업실 아래 <b>도구상</b> 버튼으로 언제든 열 수 있습니다.</li><li>돈이 모이면 <b>이사</b>로 가게를 키우세요(₩1,000,000 · ₩10,000,000). 새 장터가 열리고, 아주 드물게 <b>국보</b>가 나옵니다.</li><li>단축키: <b>M</b> 장터 지도 · <b>T</b> 도구상 · <b>I</b> 보관함 · <b>B</b> 도감 · <b>H</b> 이사 · <b>P</b> 멈춤 · <b>Esc</b> 창 닫기(장터에서는 작업실로)</li><li>왼쪽 보관함 선반에서 물건을 누르면 바로 작업대에 올라갑니다.</li><li>오른쪽 아래 축음기에서 음악을 틀고 끕니다. LP는 처음 3장이고, 다 닦은 물건 속에서 가끔 공짜로 나옵니다.</li></ol>
 <button class="btn pri" id="hok" style="width:100%">확인</button></div>
@@ -812,7 +812,7 @@ const cP=new Float32Array(CN*3),cV=new Float32Array(CN*3),cR=new Float32Array(CN
 {cDum.scale.setScalar(0);cDum.updateMatrix();for(let i=0;i<CN;i++){crumbs.setMatrixAt(i,cDum.matrix);crumbs.setColorAt(i,tmpC.set('#000'))}crumbs.instanceMatrix.needsUpdate=true}
 const quant=c=>{tmpC.r=Math.round(tmpC.r*6)/6;tmpC.g=Math.round(tmpC.g*6)/6;tmpC.b=Math.round(tmpC.b*6)/6;return tmpC};
 function dust(p,n,col,cnt,spd=.6,grav=2.4){for(let k=0;k<cnt;k++){const i=cI=(cI+1)%CN;cP[i*3]=p.x;cP[i*3+1]=p.y;cP[i*3+2]=p.z;cV[i*3]=(n.x+(Math.random()-.5)*1.6)*spd;cV[i*3+1]=(n.y+(Math.random()-.1)*1.3)*spd;cV[i*3+2]=(n.z+(Math.random()-.5)*1.6)*spd;
- cR[i*3]=Math.random()*6;cR[i*3+1]=Math.random()*6;cR[i*3+2]=Math.random()*6;cW[i*3]=(Math.random()-.5)*14;cW[i*3+1]=(Math.random()-.5)*14;cW[i*3+2]=(Math.random()-.5)*14;cL[i]=1+Math.random()*1.2;cG[i]=grav;cS[i]=[.012,.016,.02,.026,.034][Math.random()*5|0];
+ cR[i*3]=Math.random()*6;cR[i*3+1]=Math.random()*6;cR[i*3+2]=Math.random()*6;cW[i*3]=(Math.random()-.5)*14;cW[i*3+1]=(Math.random()-.5)*14;cW[i*3+2]=(Math.random()-.5)*14;cL[i]=1+Math.random()*1.2;cG[i]=grav;cS[i]=[.003,.004,.005,.006,.0075][Math.random()*5|0];
  tmpC.set(col).offsetHSL(0,0,(Math.random()-.5)*.18);crumbs.setColorAt(i,tmpC)}crumbs.instanceColor.needsUpdate=true}
 function crumbTick(dt){let any=false;for(let i=0;i<CN;i++){if(cL[i]<=0)continue;any=true;cL[i]-=dt;const s=cS[i];
  cV[i*3+1]-=cG[i]*dt;cP[i*3]+=cV[i*3]*dt;cP[i*3+1]+=cV[i*3+1]*dt;cP[i*3+2]+=cV[i*3+2]*dt;cR[i*3]+=cW[i*3]*dt;cR[i*3+1]+=cW[i*3+1]*dt;cR[i*3+2]+=cW[i*3+2]*dt;
@@ -825,9 +825,9 @@ const cursor=new THREE.Mesh(new THREE.RingGeometry(.85,1,40),new THREE.MeshBasic
 /* ---------- 때 3겹: 일반 때 · 곰팡이 · 딱지 ---------- */
 const LAYN=['때','곰팡이','딱지'],LAYC=['#8a7a62','#5d7a3a','#9a5a2a'];
 const EMPTY=new THREE.DataTexture(new Uint8Array(4),1,1);EMPTY.needsUpdate=true;
-function patchMat(m,u){m.onBeforeCompile=sh=>{sh.uniforms.gMap=u.g;sh.uniforms.mMap=u.m;sh.uniforms.cMap=u.c;sh.uniforms.uHi=u.hi;
- sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D gMap,mMap,cMap;uniform float uHi;float vis(float a){return step(.031,a)*(.62+.38*a);}')
- .replace('#include <map_fragment>','#include <map_fragment>\nvec4 tG=texture2D(gMap,vMapUv),tM=texture2D(mMap,vMapUv),tC=texture2D(cMap,vMapUv);tG.rgb/=max(tG.a,.004);tM.rgb/=max(tM.a,.004);tC.rgb/=max(tC.a,.004);float vG=vis(tG.a),vM=vis(tM.a),vC=vis(tC.a);diffuseColor.rgb=mix(diffuseColor.rgb,tG.rgb,vG);diffuseColor.rgb=mix(diffuseColor.rgb,tM.rgb,vM);diffuseColor.rgb=mix(diffuseColor.rgb,tC.rgb,vC);float dA=max(vG,max(vM,vC));float rawA=max(tG.a,max(tM.a,tC.a));diffuseColor.a=mix(diffuseColor.a,1.0,dA*.85);')
+function patchMat(m,u){m.onBeforeCompile=sh=>{sh.uniforms.gMap=u.g;sh.uniforms.mMap=u.m;sh.uniforms.cMap=u.c;sh.uniforms.uHi=u.hi;sh.uniforms.uPix=u.px;
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D gMap,mMap,cMap;uniform float uHi;uniform float uPix;float vis(float a){return step(.031,a)*(.62+.38*a);}')
+ .replace('#include <map_fragment>','#include <map_fragment>\nvec2 qUv=(floor(vMapUv*uPix)+.5)/uPix;vec4 tG=texture2D(gMap,qUv),tM=texture2D(mMap,qUv),tC=texture2D(cMap,qUv);tG.rgb/=max(tG.a,.004);tM.rgb/=max(tM.a,.004);tC.rgb/=max(tC.a,.004);float vG=vis(tG.a),vM=vis(tM.a),vC=vis(tC.a);diffuseColor.rgb=mix(diffuseColor.rgb,tG.rgb,vG);diffuseColor.rgb=mix(diffuseColor.rgb,tM.rgb,vM);diffuseColor.rgb=mix(diffuseColor.rgb,tC.rgb,vC);float dA=max(vG,max(vM,vC));float rawA=max(tG.a,max(tM.a,tC.a));diffuseColor.a=mix(diffuseColor.a,1.0,dA*.85);')
  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.96,dA);')
  .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,.03,dA);')
  .replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat*=1.0-dA;\n#endif')
@@ -884,7 +884,7 @@ function packSpecs(specs,size,pad){const ord=[...specs].sort((a,b)=>b.V-a.V);
  const fit=(k,place)=>{let x=0,y=0,rh=0;for(const s of ord){const w=Math.max(6,Math.floor(s.U*k))+2*pad,h=Math.max(6,Math.floor(s.V*k))+2*pad;if(w>size)return false;if(x+w>size){y+=rh;x=0;rh=0}if(place){s.x=x;s.y=y;s.w=w;s.h=h}x+=w;rh=Math.max(rh,h)}return y+rh<=size};
  let lo=1,hi=20000;for(let i=0;i<26;i++){const m=(lo+hi)/2;if(fit(m))lo=m;else hi=m}fit(lo,true);return lo}
 function buildItem(inst,opt={}){
- const v=ITEMS[inst.id];const R=mul(inst.seed);const parts=BUILD[v.key](v);const size=opt.size||512,pad=size<256?2:4;
+ const v=ITEMS[inst.id];const R=mul(inst.seed);const parts=BUILD[v.key](v);const size=opt.size||512,pad=size<256?2:size<512?5:9;
  const inner=new THREE.Group();const meshes=[];const specs=[];
  parts.forEach(pt=>{const sl=resolveSlot(pt.s,v);const pat=pt.pat??(pt.s==='a'?v.pat:'none');const g=pt.g;
   const groups=g.groups.length?g.groups:[{start:0,count:g.index?g.index.count:g.attributes.position.count}];
@@ -900,12 +900,12 @@ function buildItem(inst,opt={}){
   if(s.sl.m==='wood')drawWood(b,s.x,s.y,s.w,s.h,s.sl.c,R);
   const isCyl=s.g.type==='CylinderGeometry';if(s.pat&&s.pat!=='none'&&!(s.disc&&isCyl&&s.gi===0))drawPat(b,s.x,s.y,s.w,s.h,s.pat,v.acc,R)});
  const baseTex=new THREE.CanvasTexture(bc);baseTex.colorSpace=THREE.SRGBColorSpace;baseTex.generateMipmaps=false;baseTex.minFilter=THREE.LinearFilter;
- const uni={g:{value:EMPTY},m:{value:EMPTY},c:{value:EMPTY},hi:{value:0}};let L=null,mask=null,texs=[];
+ const uni={g:{value:EMPTY},m:{value:EMPTY},c:{value:EMPTY},hi:{value:0},px:{value:size/8}};let L=null,mask=null,texs=[];
  if(!opt.clean){mask=opt.display?null:uvMask(meshes);if(mask&&opt.edge){const box=new THREE.Box3().setFromObject(inner),sz=box.getSize(new THREE.Vector3()),ct=box.getCenter(new THREE.Vector3()),k=1/Math.max(sz.x,sz.y*.95,sz.z);const tmp={scale:new THREE.Vector3(k,k,k),position:ct.clone().multiplyScalar(-k)};const vm=visMask(meshes,tmp);for(let i=0;i<mask.length;i++)mask[i]=mask[i]&vm[i]}L=inst.uid>0?live.get(inst.uid):null;
   if(!L){const cvs=genDirt(inst,specs,size,R);const baseline=opt.display?1:cvs.reduce((a,c)=>a+alphaSum(c,mask),0)||1;
    if(inst.clean>0)cvs.forEach(c=>{const x=c.getContext('2d');x.globalCompositeOperation='destination-out';x.fillStyle=`rgba(0,0,0,${clamp(inst.clean,0,1)})`;x.fillRect(0,0,size,size);x.globalCompositeOperation='source-over'});
    L={cvs,baseline};if(inst.uid>0)live.set(inst.uid,L)}
-  texs=L.cvs.map(c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;t.premultiplyAlpha=true;return t});uni.g.value=texs[0];uni.m.value=texs[1];uni.c.value=texs[2]}
+  texs=L.cvs.map(c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.generateMipmaps=false;t.minFilter=THREE.NearestFilter;t.magFilter=THREE.NearestFilter;t.premultiplyAlpha=true;return t});uni.g.value=texs[0];uni.m.value=texs[1];uni.c.value=texs[2]}
  meshes.forEach(ms=>{const s=specs.find(q=>q.mesh===ms);const M=MATS[s.sl.m]||MATS.ceramic;
   const glaze=['porcelain','celadon','lacquer','enamel','glass','gem','jade','ivory'].includes(s.sl.m),soft=['leather','paper','wood'].includes(s.sl.m);const m=new THREE.MeshPhysicalMaterial({map:baseTex,roughness:M.m>.5?M.r*.7:M.r,metalness:M.m,envMapIntensity:M.m>.5?1.45:1.15,side:THREE.DoubleSide,clearcoat:glaze?.95:M.m>.5?0:.25,clearcoatRoughness:.12,sheen:soft?.35:0,sheenRoughness:.6,sheenColor:new THREE.Color('#fff0d4')});
   if(M.o){m.transparent=true;m.opacity=M.o;m.depthWrite=false;ms.castShadow=false}patchMat(m,uni);ms.material=m;});
@@ -1020,7 +1020,7 @@ function hud(bump){renderTray();$('#money').textContent=won(S.money);if(bump){co
  $('#ph').textContent=loc==='market'?'장터':'작업실';const tot=Object.values(S.mk).reduce((a,x)=>a+x.filter(l=>Date.now()-l.t<TICK*1.2).length,0);$('#nmk').textContent=tot?'새 '+tot:'';
  $('#niv').textContent=S.inv.length?S.inv.length+'/'+capN():'';document.body.dataset.loc=loc;renderNz()}
 const mult=c=>.3+.7*Math.pow(clamp(c,0,1),1.6);
-const bonusOf=i=>1+(i.bonus||0);
+const bonusOf=i=>1;
 const benchInst=()=>S.inv.find(i=>i.uid===S.bench);
 const MN={ceramic:'도기',porcelain:'자기',celadon:'청자',glass:'유리',iron:'철',tin:'양철',brass:'놋쇠',bronze:'청동',silver:'은',gold:'금',pewter:'백랍',wood:'나무',lacquer:'옻칠',stone:'석재',jade:'옥',plastic:'플라스틱',paper:'종이',leather:'가죽',enamel:'법랑',ivory:'상아·뿔',platinum:'백금'};
 const matName=m=>MN[m]||m;
@@ -1029,7 +1029,7 @@ function card(){const inst=loc==='work'?benchInst():null;if(inst){const tp=docum
  const tEl=$('#ctier');if(inst.rev){tEl.textContent=TIERS[v.tier].n;tEl.style.background=TIERS[v.tier].c;$('#cname').textContent=v.name;$('#cmeta').textContent=v.an+' · '+matName(v.mat);$('#cdesc').textContent=v.desc;$('#cval').textContent='≈ '+won(v.value*mult(inst.clean)*bonusOf(inst))}
  else{tEl.textContent='감정 전';tEl.style.background='';$('#cname').textContent=inst.label||'정체 모를 물건';$('#cmeta').textContent='60% 이상 닦으면 정체가 드러납니다';$('#cdesc').textContent='';$('#cval').textContent='감정 불가'}
  const pct=inst.clean>=1?100:Math.min(99,Math.floor(inst.clean*100));$('#cbar').style.width=pct+'%';$('#cpct').textContent=pct+'%';$('#cpaid').textContent=inst.paid?won(inst.paid):'물려받은 물건';
- $('#clay').innerHTML=inst.clean>=1?`<span>티끌 하나 없습니다${inst.bonus?' · 각인 +'+Math.round(inst.bonus*100)+'%':''}</span>`:layerInfo.map((x,i)=>x>0?`<span><i style="background:${LAYC[i]}"></i>${LAYN[i]} 남음</span>`:'').join('')+(fin98?`<span style="color:#8a4f10;font-weight:700">✦ 거의 다 됐습니다 · ${Math.max(1,Math.ceil((5000-(Date.now()-fin98))/1000))}초 뒤 마무리</span>`:'');
+ $('#clay').innerHTML=inst.clean>=1?`<span>티끌 하나 없습니다</span>`:layerInfo.map((x,i)=>x>0?`<span><i style="background:${LAYC[i]}"></i>${LAYN[i]} 남음</span>`:'').join('')+(fin98?`<span style="color:#8a4f10;font-weight:700">✦ 거의 다 됐습니다 · ${Math.max(1,Math.ceil((5000-(Date.now()-fin98))/1000))}초 뒤 마무리</span>`:'');
  const off=inst.off>Date.now(),ok=inst.clean>=1;$('#bsell').disabled=off||!ok;$('#bsell').textContent=!ok?'100% 닦아야 판매':off?'손님은 1분 뒤에':'손님 부르기'}
 let lamp=false;
 function renderNz(){let h=S.nz.map(i=>`<button class="${S.nzSel===i?'on':''}" data-nz="${i}" style="--nc:${NOZ[i].col}" title="${NOZ[i].desc}"><span class="nzi">${NOZIC[i]}</span><span>${NOZ[i].n}</span><kbd>${i+1}</kbd></button>`).join('');
@@ -1203,7 +1203,7 @@ function selectPick(d){sfx.pop();
   const w=new THREE.Vector3();d.holder.getWorldPosition(w);w.y+=.33;
   bubAt(w,`<div class="who">${esc(l.who)}</div><h4>${esc(l.label)}${l.mo?'<span class="tg m">곰팡이</span>':''}${l.cr?'<span class="tg c">딱지</span>':''}</h4><div class="stars">${'★'.repeat(l.hint+1)}${'☆'.repeat(4-l.hint)} ${HINTS[l.hint]}</div><p>“${esc(l.say)}”</p><div class="price">${won(l.price)}</div><div class="stars" id="bexp" style="color:#a0401a">남은 시간 ${fmt(LIFE-(Date.now()-l.t))}</div><div class="btns"><button class="btn" id="bh" ${l.hag?'disabled':''}>흥정</button><button class="btn pri" id="bb" ${full||poor?'disabled':''}>${full?'보관함 가득':poor?'돈 부족':'산다'}</button></div><p style="font-size:11.5px;color:var(--mu)">W A S D로 돌려 볼 수 있습니다</p>`);
   $('#bh').onclick=()=>{l.hag=true;if(Math.random()<P.hag){l.price=Math.round(l.price*(.72+Math.random()*.16)/100)*100;sfx.squeak();relabelLot(d);selectPick(d);toast(`${esc(l.who)}: “에휴, ${won(l.price)}에 가져가쇼.”`)}else{sfx.bad();toast(`${esc(l.who)}: “그럼 안 팔아요.” 물건을 거둬들였습니다`);const A=S.mk[S.place]||[];A.splice(A.indexOf(l),1);removeLot(d);closeBub()}save()};
-  $('#bb').onclick=()=>{if(S.money<l.price||S.inv.length>=capN())return;S.money-=l.price;tripBuys.push(S.uid);S.buys=(S.buys||0)+1;let bid=l.id,lucky=0;if(S.buys===7&&ITEMS[l.id].tier<3){const v=ITEMS[l.id];const pool=ITEMS.filter(x=>x.a===v.a&&x.tier===3);const alt=(pool.length?pool:ITEMS.filter(x=>x.tier===3)).sort((a,b)=>b.value-a.value)[0];bid=alt.id;lucky=1}S.inv.push({uid:S.uid++,id:bid,seed:l.seed,clean:0,rev:false,paid:l.price,label:l.label,mo:l.mo,cr:l.cr,off:-1,lucky});{const A=S.mk[S.place]||[];A.splice(A.indexOf(l),1)}removeLot(d,true);closeBub();sfx.coin();toast(`<b>${esc(l.label)}</b>을(를) 샀습니다`);hud(true);locText();save();tutEv('bought')}}
+  $('#bb').onclick=()=>{if(S.money<l.price||S.inv.length>=capN())return;S.money-=l.price;tripBuys.push(S.uid);S.buys=(S.buys||0)+1;let bid=l.id,lucky=0;if(S.buys===5&&ITEMS[l.id].value<200000){const v=ITEMS[l.id],goal=300000+l.price;const near=a=>a.filter(x=>x.tier>=2&&x.tier<=3).sort((p,q)=>Math.abs(p.value-goal)-Math.abs(q.value-goal))[0];const same=near(ITEMS.filter(x=>x.a===v.a));const alt=same&&Math.abs(same.value-goal)<150000?same:near(ITEMS);bid=alt.id;lucky=1}S.inv.push({uid:S.uid++,id:bid,seed:l.seed,clean:0,rev:false,paid:l.price,label:l.label,mo:l.mo,cr:l.cr,off:-1,lucky});{const A=S.mk[S.place]||[];A.splice(A.indexOf(l),1)}removeLot(d,true);closeBub();sfx.coin();toast(`<b>${esc(l.label)}</b>을(를) 샀습니다`);hud(true);locText();save();tutEv('bought')}}
  else{focus=d;yaw=0;pitch=0;const isT=d.kind==='tool',o=isT?TOOLS[d.i]:NOZ[d.i];const own=isT?S.tools.includes(d.i):S.nz.includes(d.i);const w=new THREE.Vector3();d.model.getWorldPosition(w);w.y+=.35;
   bubAt(w,`<div class="who">${isT?'세척 도구':'노즐'}</div><h4>${o.n}</h4><p>${isT?TDESC[d.i]+` 세척력 ×${o.pw}, 크기 ${Math.round(o.sz/.085*100)}%`:o.desc+` · 때 ×${o.eff[0]} 곰팡이 ×${o.eff[1]} 딱지 ×${o.eff[2]}`}</p><div class="price">${own?'보유 중':won(o.pr)}</div><div class="btns"><button class="btn pri" id="bt" ${own||S.money<o.pr?'disabled':''}>${own?'보유 중':S.money<o.pr?'돈 부족':'구입'}</button></div>`);
   $('#bt').onclick=()=>{if(S.money<o.pr)return;S.money-=o.pr;if(isT){S.tools.push(d.i);S.tool=Math.max(...S.tools)}else{S.nz.push(d.i);S.nz.sort()}audio();sfx.chime();toast(`<b>${o.n}</b> 구입${isT?'':' · '+(d.i+1)+'번 키로 바꿉니다'}`);hud(true);save();d.tag.material.map=tagTex(['보유',o.n],'#c9c2b0');d.tag.material.needsUpdate=true;sparkle(w,'#ffe6a0',30,.3);selectPick(d)}}}
@@ -1240,7 +1240,7 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&offer)closeOf
 function setBench(uid){dispose();S.bench=uid;const inst=benchInst();if(inst){cur=buildItem(inst,{edge:true});pivot.add(cur.inner);yaw=-.5;pitch=.12;yawV=0;pitchV=0;pop=0;layerInfo=layerLeft();
   const sc0=scanDirt();const L=live.get(inst.uid);if(L&&!L.spBase){L.spBase=Array.from(sc0.sp);L.spDone=L.spBase.map((b,k)=>b<40)}cur.L=L;
   if(L)L.spDone=L.spDone.map((d,k)=>d||sc0.sp[k]<L.spBase[k]*.04);
-  if(!inst.sec&&inst.clean<.3){const cand=[];for(let i=0;i<MS*MS;i++)if(sc0.px[i]>60&&cur.cellMap[i]>=0)cand.push(i);const n=Math.random()<.45?2:1;inst.sec=[];for(let k=0;k<n&&cand.length;k++)inst.sec.push({p:cand[Math.random()*cand.length|0],f:0,b:+(.06+Math.random()*.1).toFixed(2)})}
+
   combo=0;comboDist=0;inst.mc=inst.mc||0;lastMile=Math.floor(inst.clean*10)}card();hud();save()}
 $('#snd').onclick=()=>{muted=!muted;try{localStorage.setItem(KEY+'-mute',muted?'1':'0')}catch(e){}$('#snd').style.opacity=muted?.4:1;if(!muted){audio();if(AC&&!mTr&&!opening)musPlay(S.lp)}else if(nGain)nGain.gain.value=0;if(MB)MB.gain.setTargetAtTime(!muted&&mOn?.5:0,AC.currentTime,.2);if(typeof renderLP==='function')renderLP()};$('#snd').style.opacity=muted?.4:1;
 $('#hb').onclick=()=>$('#help').classList.toggle('on');$('#hok').onclick=()=>$('#help').classList.remove('on');
@@ -1434,7 +1434,7 @@ let dirty=false;
 function rub(h,d){if(!canClean())return;const px=h.uv.x*cur.size,py=(1-h.uv.y)*cur.size;const s=cellAt(px,py);if(!s)return;const T=TOOLS[S.tool],N=NOZ[S.nzSel];
  const r=clamp(T.sz*N.rad*cur.kpx*.9,4,220);
  const base=d===0?N.hold:(N.spray?N.hold*1.4+d*.004:clamp(.15+d*.035,.15,.9));
- const k=base*T.pw*(1+Math.min(combo,40)*.0125);const A=[k*N.eff[0]/cur.tough,k*N.eff[1],k*N.eff[2]];
+ const k=base*T.pw;const A=[k*N.eff[0]/cur.tough,k*N.eff[1],k*N.eff[2]];
  const pts=[];if(lastHit&&lastHit.s===s){const ddx=px-lastHit.x,ddy=py-lastHit.y,dist=Math.hypot(ddx,ddy);if(dist<Math.max(s.w,s.h)*.35){const n=Math.min(20,Math.ceil(dist/(r*.35)));for(let i=1;i<=n;i++)pts.push([lastHit.x+ddx*i/n,lastHit.y+ddy*i/n,1/Math.max(1,n*.5)])}else pts.push([px,py,1])}else pts.push([px,py,1]);
  cur.ctx.forEach((c,li)=>{if(cur.empty[li])return;c.save();c.beginPath();c.rect(s.x,s.y,s.w,s.h);c.clip();c.globalCompositeOperation='destination-out';for(const[x,y,f]of pts){const a=Math.min(1,A[li]*f);if(a>.001){c.globalAlpha=a;c.drawImage(STAMP,x-r,y-r,r*2,r*2)}}c.restore();tDirty[li]=1});
  // 모서리: 붓 반경 안의 다른 면·이음매 꼭짓점도 함께 닦는다
@@ -1447,12 +1447,12 @@ function rub(h,d){if(!canClean())return;const px=h.uv.x*cur.size,py=(1-h.uv.y)*c
  if(N.spray&&Math.random()<.6)dust(h.point,nrm,'#d8f0e0',2,.35,-.15);
  if(d>1){const li=layerInfo[2]>0&&N.eff[2]>1?2:layerInfo[1]>0&&N.eff[1]>1?1:0;const col=li===1?MOLD[Math.random()*4|0]:li===2?CRUST[Math.random()*4|0]:DIRT[(MATS[s.sl.m]||MATS.ceramic).d][Math.random()*4|0];dust(h.point,nrm,col,Math.min(6,1+d/6|0),li===2?.9:.6)}
  rubSpeed=Math.max(rubSpeed,d);
- if(d>1.5){const now=performance.now();if(now-lastRubT>700&&combo>0)endCombo();lastRubT=now;comboDist+=d;const nc=Math.floor(comboDist/140);if(nc>combo){combo=nc;comboPop();const ib=benchInst();if(ib&&combo>(ib.mc||0))ib.mc=combo}
+ if(d>1.5){
   if(++glintN%3===0){const a=cur.ctx[0].getImageData(px|0,py|0,1,1).data[3]+cur.ctx[1].getImageData(px|0,py|0,1,1).data[3]+cur.ctx[2].getImageData(px|0,py|0,1,1).data[3];if(a<10){sparkle(h.point,'#fff8e0',2,.06);if(Math.random()<.15)tone([2400+Math.random()*900],.12,'sine',.025)}}}}
 let combo=0,comboDist=0,lastRubT=0,glintN=0,lastMile=0;
 const PENTA=[523,587,659,784,880,1047,1175,1319,1568,1760];
-function comboPop(){const el=$('#combo');el.innerHTML=`<small>윤기</small>×${combo}`;el.className='on'+(combo>=40?' max':combo>=25?' hot':'');void el.offsetWidth;el.classList.add('bump');if(combo%5===0)tone([PENTA[Math.min(9,combo/5|0)]],.35,'sine',.045)}
-function endCombo(){if(combo>=10)popText(lastX,lastY-40,`콤보 ${combo}`,'cb');combo=0;comboDist=0;$('#combo').className=''}
+function comboPop(){return;const el=$('#combo');el.innerHTML=`<small>윤기</small>×${combo}`;el.className='on'+(combo>=40?' max':combo>=25?' hot':'');void el.offsetWidth;el.classList.add('bump');if(combo%5===0)tone([PENTA[Math.min(9,combo/5|0)]],.35,'sine',.045)}
+function endCombo(){combo=0;comboDist=0;return;if(combo>=10)popText(lastX,lastY-40,`콤보 ${combo}`,'cb');combo=0;comboDist=0;$('#combo').className=''}
 function popText(x,y,t,cls=''){const e=document.createElement('div');e.className='pt '+cls;e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1100)}
 function partWorld(k){const s=cur.specs[k];const w=new THREE.Vector3();s.mesh.getWorldPosition(w);return w}
 function pxWorld(p){const ux=((p%MS)+.5)*cur.size/MS,uy=((p/MS|0)+.5)*cur.size/MS;const VU=cur.VU,VP=cur.VP;let best=-1,bd=1e18;for(let i=0;i<VU.length/2;i++){const dx=VU[i*2]-ux,dy=VU[i*2+1]-uy,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=i}}const v=new THREE.Vector3();if(best>=0){v.set(VP[best*3],VP[best*3+1],VP[best*3+2]);pivot.localToWorld(v)}else pivot.getWorldPosition(v);return v}
@@ -1462,7 +1462,7 @@ let lastMeasure=0,finishing=0,fin98=0;
 function measure(now){const inst=canClean()?benchInst():null;if(!inst||finishing||inst.clean>=1)return;if(now-lastMeasure<250)return;lastMeasure=now;if(!dirty)return;dirty=false;
  const sc=scanDirt();layerInfo=sc.tot;const left=(layerInfo[0]+layerInfo[1]+layerInfo[2])/cur.baseline;
  const L=cur.L;if(L&&L.spBase){let nDone=L.spDone.filter(Boolean).length;L.spBase.forEach((b,k)=>{if(!L.spDone[k]&&sc.sp[k]<b*.04){L.spDone[k]=true;nDone++;const w=partWorld(k);sparkle(w,'#ffe6a0',26,.25);tone([PENTA[Math.min(9,nDone)]*1,PENTA[Math.min(9,nDone)]*1.5],.5,'triangle',.05,.06);const[sx,sy]=toScreen(w);popText(sx,sy,'반짝!','pp')}})}
- (inst.sec||[]).forEach(z=>{if(!z.f&&sc.px[z.p]<=8){z.f=1;inst.bonus=+((inst.bonus||0)+z.b).toFixed(2);const w=pxWorld(z.p);['#ffd36a','#fff1c4','#ffb347'].forEach((c,i)=>setTimeout(()=>sparkle(w,c,40,.18),i*150));sfx.chime();setTimeout(()=>tone([1568,2093,2637],.6,'sine',.06,.08),250);const[sx,sy]=toScreen(w);popText(sx,sy-10,`숨은 각인! +${Math.round(z.b*100)}%`,'sec');toast(`<b>숨은 각인 발견</b> · 판매가 +${Math.round(z.b*100)}%`,2600);save()}});const c=clamp(1-left,0,1);inst.clean=Math.max(inst.clean,Math.min(c,.999));
+const c=clamp(1-left,0,1);inst.clean=Math.max(inst.clean,Math.min(c,.999));
  if(c>.08)tutEv('rub');const mile=Math.floor(Math.min(c,.999)*10);if(mile>lastMile&&mile<10){lastMile=mile;popText(lastX+30,lastY-30,`${mile*10}%`,'ms');tone([880+mile*60],.15,'triangle',.03)}
  if(!inst.rev&&inst.clean>=.6)reveal(inst);
  if(left<=.05)finishing=1;
@@ -1512,11 +1512,10 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/
  if(mode==='rub'&&pressHit&&canClean())rub(pressHit,(kl||kr||ku||kd)?6:0);
  const inst=canClean()?benchInst():null;
  if(finishing&&cur&&cur.ctx){cur.ctx.forEach(c=>{c.save();c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.25)';c.fillRect(0,0,cur.size,cur.size);c.restore()});finishing+=dt;
-  if(finishing>.6){finishing=0;cur.ctx.forEach(c=>c.clearRect(0,0,cur.size,cur.size));layerInfo=[0,0,0];if(inst&&inst.clean<1){inst.clean=1;if(!inst.rev)reveal(inst);const w=new THREE.Vector3();pivot.getWorldPosition(w);sparkle(w,'#fff1c4',90,.9);sfx.squeak();setTimeout(sfx.chime,150);(inst.sec||[]).forEach(z=>{if(!z.f){z.f=1;inst.bonus=+((inst.bonus||0)+z.b).toFixed(2);setTimeout(()=>toast(`마무리하다 <b>숨은 각인</b>을 찾았습니다 · +${Math.round(z.b*100)}%`,2600),2800)}});endCombo();shineSweep();dropLP();toast('반짝반짝! 티끌 하나 없이 닦았습니다');addXp(15+ITEMS[inst.id].tier*10);card();save();tutEv('clean')}}
+  if(finishing>.6){finishing=0;cur.ctx.forEach(c=>c.clearRect(0,0,cur.size,cur.size));layerInfo=[0,0,0];if(inst&&inst.clean<1){inst.clean=1;if(!inst.rev)reveal(inst);const w=new THREE.Vector3();pivot.getWorldPosition(w);sparkle(w,'#fff1c4',90,.9);sfx.squeak();setTimeout(sfx.chime,150);endCombo();shineSweep();dropLP();toast('반짝반짝! 티끌 하나 없이 닦았습니다');addXp(15+ITEMS[inst.id].tier*10);card();save();tutEv('clean')}}
   cur.texs.forEach(x=>x.needsUpdate=true)}
  else if(cur&&cur.texs.length)cur.texs.forEach((x,i)=>{if(tDirty[i]){x.needsUpdate=true;tDirty[i]=0}});
  measure(now);sweepTick(dt);
- if(combo>0&&performance.now()-lastRubT>800)endCombo();
  if(inst&&inst.clean>=.95&&inst.clean<1&&!finishing){const n2=Date.now();if(!fin98){fin98=n2;card()}else if(n2-fin98>=0){fin98=0;finishing=1}else if((n2-fin98)%1000<20)card()}else if(fin98&&(!inst||inst.clean>=1||inst.clean<.98)){fin98=0}
  if(cur)cur.uni.hi.value=lamp&&canClean()?.6+.25*Math.sin(t*6):(inst&&inst.clean>=.9&&inst.clean<1?.38+.22*Math.sin(t*5):inst&&inst.clean>.8&&inst.clean<1?.15+.1*Math.sin(t*4):0);
  updMarks(t);
