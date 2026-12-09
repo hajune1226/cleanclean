@@ -281,7 +281,7 @@ body.op #hud,body.op #dock,body.op #nz,body.op #empty,body.op #hint,body.op #car
 <li><b>W A S D</b>(또는 방향키)로 물건을 돌립니다. 휠로 확대합니다.</li>
 <li><b>E</b>를 누르면 남은 때가 빛납니다. <b>1~4</b>로 노즐을 바꿉니다.</li>
 <li>물건은 <b>100% 닦아야</b> 팔 수 있습니다.</li>
-<li><b>장터</b>에는 1분마다 매물 2개가 새로 올라오고 알림이 옵니다. 좋은 장터는 가게 레벨이 올라야 열립니다.</li>
+<li><b>장터</b>에는 1분마다 매물 2개가 새로 올라오고 알림이 옵니다. 매물은 2분 뒤 사라지고, 장터마다 최대 5개입니다. 좋은 장터는 가게 레벨이 올라야 열립니다.</li>
 <li>도구상은 작업실 아래 <b>도구상</b> 버튼으로 언제든 열 수 있습니다.</li></ol>
 <button class="btn pri" id="hok" style="width:100%">확인</button></div>
 <div id="coach"><div class="st" id="cst"></div><p id="ctx"></p><div class="cf"><button id="cskip">튜토리얼 건너뛰기</button><button id="cnext" style="color:var(--ac2)">다음 ›</button></div></div>
@@ -945,18 +945,21 @@ $('#shb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 $('#shop').addEventListener('click',e=>{if(e.target.id==='shop')closeShop()});
 $('#goshop').onclick=openShop;
 $('#locgo').onclick=()=>{if(loc!=='market')return;travel(()=>{clearLoc(G.market);S.place=null;setLoc('work');if(S.bench!=null&&benchInst()&&!cur)setBench(S.bench);save();tutEv('marketLeave')},'작업실')};
-const TICK=60000;
+const TICK=60000,LIFE=120000,MAXL=5;
+const fmt=ms=>{ms=Math.max(0,ms);return Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')};
+function expire(){const now=Date.now();let gone=0;for(const k in S.mk){const arr=S.mk[k];for(let i=arr.length-1;i>=0;i--){const l=arr[i];if(now-(l.t||0)>=LIFE){arr.splice(i,1);gone++;if(loc==='market'&&S.place===k){const m=marketItems.find(x=>x.l===l);if(m){if(focus===m)closeBub();removeLot(m)}}}}}if(gone)save()
+ if(focus&&focus.kind==='lot'){const e=document.getElementById('bexp');if(e)e.textContent='남은 시간 '+fmt(LIFE-(now-focus.l.t))}}
 function addListing(P,quiet){const arr=S.mk[P.k]||(S.mk[P.k]=[]);const l=makeLot(P);S.seen[l.id]=1;arr.push(l);
- if(arr.length>6){const old=arr.shift();if(loc==='market'&&S.place===P.k){const m=marketItems.find(x=>x.l===old);if(m)removeLot(m)}}
+ if(arr.length>MAXL){const old=arr.shift();if(loc==='market'&&S.place===P.k){const m=marketItems.find(x=>x.l===old);if(m)removeLot(m)}}
  if(loc==='market'&&S.place===P.k){placeLot(l);relayout();const m=marketItems[marketItems.length-1];const w=new THREE.Vector3();m.holder.getWorldPosition(w);sparkle(w,'#ffe6a0',30,.3)}
  if(!quiet)notify(P,l)}
 function tick(n,quiet){const open=PLACES.filter(p=>lvl()>=p.lv);for(let k=0;k<n;k++)for(let j=0;j<2;j++)addListing(open[Math.random()*open.length|0],quiet);save()}
-function tickCheck(){const now=Date.now();if(!S.next)S.next=now+TICK;if(now>=S.next){const n=Math.min(5,Math.floor((now-S.next)/TICK)+1);S.next+=n*TICK;if(S.next<=now)S.next=now+TICK;tick(n,n>1);if(n>1)toast(`자리를 비운 사이 매물 ${n*2}개가 들어왔습니다`)}
+function tickCheck(){expire();const now=Date.now();if(!S.next)S.next=now+TICK;if(now>=S.next){const n=Math.min(5,Math.floor((now-S.next)/TICK)+1);S.next+=n*TICK;if(S.next<=now)S.next=now+TICK;tick(n,n>1);if(n>1)toast(`자리를 비운 사이 매물 ${n*2}개가 들어왔습니다`)}
  const left=Math.max(0,S.next-now);$('#day').textContent='다음 매물 '+Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if($('#dp').classList.contains('on'))mapCounts()}
 function notify(P,l){const box=$('#notes');const el=document.createElement('div');el.className='nt';el.innerHTML=`${thImg(l.id,'dirty')}<div class="nb"><b>${esc(P.n)} · 새 매물</b><span>${esc(l.label)} · ${won(l.price)}</span></div><button class="sm pri">보러 가기</button>`;
  el.querySelector('button').onclick=()=>{el.remove();goMarket(P.k)};box.prepend(el);sfx.pop();setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),450)},8000);while(box.children.length>3)box.lastChild.remove()}
 function openMap(){if(offer)return;openPanel(null);closeShop();const l=lvl();
- $('#dpb').innerHTML=`<h3>장터 지도</h3><p>매물은 1분마다 2개씩 새로 올라옵니다. 좋은 장터일수록 물건도 값도 높습니다.</p><div>${PLACES.map((p,i)=>`<button class="pl" data-pl="${p.k}" ${l<p.lv?'disabled':''}><span class="pi" style="background:${p.col}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${PLI[i]}</svg></span><span>${p.n}<small>${p.d}</small></span><em data-cnt="${p.k}"></em></button>`).join('')}</div><div class="btns"><button class="btn" id="dpx">닫기</button></div>`;
+ $('#dpb').innerHTML=`<h3>장터 지도</h3><p>매물은 1분마다 2개씩 새로 올라오고, 2분이 지나면 사라집니다. 장터마다 최대 5개입니다. 좋은 장터일수록 물건도 값도 높습니다.</p><div>${PLACES.map((p,i)=>`<button class="pl" data-pl="${p.k}" ${l<p.lv?'disabled':''}><span class="pi" style="background:${p.col}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${PLI[i]}</svg></span><span>${p.n}<small>${p.d}</small></span><em data-cnt="${p.k}"></em></button>`).join('')}</div><div class="btns"><button class="btn" id="dpx">닫기</button></div>`;
  mapCounts();$('#dp').classList.add('on');tutEv('map')}
 function mapCounts(){const l=lvl();document.querySelectorAll('[data-cnt]').forEach(e=>{const p=PLACES.find(q=>q.k===e.dataset.cnt);const a=S.mk[p.k]||[];const nw=a.filter(x=>Date.now()-x.t<TICK*1.2).length;e.textContent=l<p.lv?'Lv'+p.lv+' 필요':`매물 ${a.length}${nw?' · 새 '+nw:''}`})}
 function goMarket(k){const P=PLACES.find(p=>p.k===k);if(!P||lvl()<P.lv||offer)return;$('#dp').classList.remove('on');openPanel(null);closeShop();
@@ -998,7 +1001,7 @@ function buildMarket(P){const g=G.market;clearLoc(g);const R=mul(hash(P.k)+S.day
 
  // 물건
  (S.mk[P.k]||[]).forEach(l=>placeLot(l));relayout()}
-function relayout(){const n=marketItems.length;marketItems.forEach((m,i)=>{const x=(i-(n-1)/2)*Math.min(.75,3.4/Math.max(n,1));m.holder.position.x=x;m.tag.position.x=x})}
+function relayout(){const n=marketItems.length;marketItems.forEach((m,i)=>{const x=(i-(n-1)/2)*Math.min(.8,3.4/Math.max(n,1));m.holder.position.x=x;m.tag.position.x=x})}
 function placeLot(l){const g=G.market;const x=0;const b=buildItem({uid:-1,id:l.id,seed:l.seed,clean:0,mo:l.mo,cr:l.cr},{size:256,display:true});
  const holder=new THREE.Group();holder.position.set(x,.8+.23,.08);const rot=new THREE.Group();rot.add(b.inner);holder.add(rot);holder.scale.setScalar(.46);rot.rotation.y=(Math.random()-.5)*.8;g.add(holder);
  const tg=tagSprite([won(l.price),'★'.repeat(l.hint+1)+'☆'.repeat(4-l.hint)],[x,1.42,.12],.36);g.add(tg);
@@ -1046,7 +1049,7 @@ function placeBub(){if(!bubAnchor)return;tv.copy(bubAnchor).project(camera);cons
 function selectPick(d){sfx.pop();
  if(d.kind==='lot'){focus=d;yaw=0;pitch=.1;const l=d.l,v=ITEMS[l.id];const full=S.inv.length>=CAP,poor=S.money<l.price;const P=PLACES.find(p=>p.k===S.place);
   const w=new THREE.Vector3();d.holder.getWorldPosition(w);w.y+=.33;
-  bubAt(w,`<div class="who">${esc(l.who)}</div><h4>${esc(l.label)}${l.mo?'<span class="tg m">곰팡이</span>':''}${l.cr?'<span class="tg c">딱지</span>':''}</h4><div class="stars">${'★'.repeat(l.hint+1)}${'☆'.repeat(4-l.hint)} ${HINTS[l.hint]}</div><p>“${esc(l.say)}”</p><div class="price">${won(l.price)}</div><div class="btns"><button class="btn" id="bh" ${l.hag?'disabled':''}>흥정</button><button class="btn pri" id="bb" ${full||poor?'disabled':''}>${full?'보관함 가득':poor?'돈 부족':'산다'}</button></div><p style="font-size:11.5px;color:var(--mu)">W A S D로 돌려 볼 수 있습니다</p>`);
+  bubAt(w,`<div class="who">${esc(l.who)}</div><h4>${esc(l.label)}${l.mo?'<span class="tg m">곰팡이</span>':''}${l.cr?'<span class="tg c">딱지</span>':''}</h4><div class="stars">${'★'.repeat(l.hint+1)}${'☆'.repeat(4-l.hint)} ${HINTS[l.hint]}</div><p>“${esc(l.say)}”</p><div class="price">${won(l.price)}</div><div class="stars" id="bexp" style="color:#a0401a">남은 시간 ${fmt(LIFE-(Date.now()-l.t))}</div><div class="btns"><button class="btn" id="bh" ${l.hag?'disabled':''}>흥정</button><button class="btn pri" id="bb" ${full||poor?'disabled':''}>${full?'보관함 가득':poor?'돈 부족':'산다'}</button></div><p style="font-size:11.5px;color:var(--mu)">W A S D로 돌려 볼 수 있습니다</p>`);
   $('#bh').onclick=()=>{l.hag=true;if(Math.random()<P.hag){l.price=Math.round(l.price*(.72+Math.random()*.16)/100)*100;sfx.squeak();relabelLot(d);selectPick(d);toast(`${esc(l.who)}: “에휴, ${won(l.price)}에 가져가쇼.”`)}else{sfx.bad();toast(`${esc(l.who)}: “그럼 안 팔아요.” 물건을 거둬들였습니다`);const A=S.mk[S.place]||[];A.splice(A.indexOf(l),1);removeLot(d);closeBub()}save()};
   $('#bb').onclick=()=>{if(S.money<l.price||S.inv.length>=CAP)return;S.money-=l.price;S.inv.push({uid:S.uid++,id:l.id,seed:l.seed,clean:0,rev:false,paid:l.price,label:l.label,mo:l.mo,cr:l.cr,off:-1});{const A=S.mk[S.place]||[];A.splice(A.indexOf(l),1)}removeLot(d,true);closeBub();sfx.coin();toast(`<b>${esc(l.label)}</b>을(를) 샀습니다`);hud(true);locText();save();tutEv('bought')}}
  else{focus=d;yaw=0;pitch=0;const isT=d.kind==='tool',o=isT?TOOLS[d.i]:NOZ[d.i];const own=isT?S.tools.includes(d.i):S.nz.includes(d.i);const w=new THREE.Vector3();d.model.getWorldPosition(w);w.y+=.35;
@@ -1095,7 +1098,7 @@ const TUT=[
  {t:'정체가 드러났습니다. 손님 부르기를 눌러 팔아 보세요.',ev:'sold',el:'#bsell',chk:()=>S.sold>0},
  {t:'번 돈으로 도구를 장만해 볼까요? 아래의 도구상 버튼을 누르세요.',ev:'shopEnter',el:'#goshop',chk:()=>shopOpen},
  {t:'도구와 노즐을 살펴보고, 돈이 되면 사 두세요. 다 보면 오른쪽 위 ×로 닫습니다.',ev:'shopExit',el:'#shx',chk:()=>shopSeenTut&&!shopOpen},
- {t:'아래의 장터 버튼을 눌러 장터 지도를 여세요. 매물은 1분마다 2개씩 새로 올라옵니다.',ev:'map',el:'#gomk',chk:()=>$('#dp').classList.contains('on')},
+ {t:'아래의 장터 버튼을 눌러 장터 지도를 여세요. 매물은 1분마다 2개씩 올라오고 2분 뒤 사라집니다.',ev:'map',el:'#gomk',chk:()=>$('#dp').classList.contains('on')},
  {t:'동네 벼룩시장에 가 봅시다.',ev:'marketEnter',el:'[data-pl=flea]',chk:()=>loc==='market'},
  {t:'좌판의 물건을 눌러 살펴보세요. W A S D로 돌려 보고, 마음에 들면 사세요.',ev:'bought'},
  {t:'다 샀으면 작업실로 돌아가 닦으면 됩니다. 새 매물이 오르면 알림이 옵니다. 이제 가게는 당신 손에 달렸습니다.',ev:'marketLeave',el:'#locgo'}];
