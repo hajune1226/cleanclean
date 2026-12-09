@@ -709,7 +709,7 @@ const cursor=new THREE.Mesh(new THREE.RingGeometry(.85,1,40),new THREE.MeshBasic
 const LAYN=['때','곰팡이','딱지'],LAYC=['#8a7a62','#5d7a3a','#9a5a2a'];
 const EMPTY=new THREE.DataTexture(new Uint8Array(4),1,1);EMPTY.needsUpdate=true;
 function patchMat(m,u){m.onBeforeCompile=sh=>{sh.uniforms.gMap=u.g;sh.uniforms.mMap=u.m;sh.uniforms.cMap=u.c;sh.uniforms.uHi=u.hi;
- sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D gMap,mMap,cMap;uniform float uHi;float vis(float a){return smoothstep(.03,.08,a)*(.45+.55*a);}')
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D gMap,mMap,cMap;uniform float uHi;float vis(float a){return step(.031,a)*(.62+.38*a);}')
  .replace('#include <map_fragment>','#include <map_fragment>\nvec4 tG=texture2D(gMap,vMapUv),tM=texture2D(mMap,vMapUv),tC=texture2D(cMap,vMapUv);float vG=vis(tG.a),vM=vis(tM.a),vC=vis(tC.a);diffuseColor.rgb=mix(diffuseColor.rgb,tG.rgb,vG);diffuseColor.rgb=mix(diffuseColor.rgb,tM.rgb,vM);diffuseColor.rgb=mix(diffuseColor.rgb,tC.rgb,vC);float dA=max(vG,max(vM,vC));float rawA=max(tG.a,max(tM.a,tC.a));diffuseColor.a=mix(diffuseColor.a,1.0,dA*.85);')
  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.96,dA);')
  .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,.03,dA);')
@@ -790,8 +790,22 @@ function buildItem(inst,opt={}){
   out.VP=new Float32Array(VP);out.VU=new Float32Array(VU);out.VC=new Int16Array(VC)}
  return out}
 function freeBuilt(b){if(!b)return;b.inner.parent&&b.inner.parent.remove(b.inner);b.meshes.forEach(m=>{m.geometry.dispose();m.material.dispose()});b.base.dispose();b.texs.forEach(t=>t.dispose())}
+/* 95% 이후 찾기 어려운 남은 때: 위치에 빛나는 표식을 띄운다(물건을 돌려도 따라감, 뒤쪽이어도 보임) */
+const MK=[];const mkTex=canvasTex(64,64,c=>{c.strokeStyle='#ffd27a';c.lineWidth=5;c.beginPath();c.arc(32,32,24,0,7);c.stroke();c.fillStyle='#ffb347';c.beginPath();c.arc(32,32,8,0,7);c.fill();c.strokeStyle='rgba(255,210,122,.5)';c.lineWidth=2;c.beginPath();c.arc(32,32,30,0,7);c.stroke()});
+for(let i=0;i<8;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:mkTex,depthTest:false,transparent:true}));sp.renderOrder=11;sp.visible=false;sp.userData.ph=i*.7;pivot.add(sp);MK.push(sp)}
+let spotN=0;
+function hideMarks(){MK.forEach(m=>m.visible=false);spotN=0}
+function residueSpots(){if(!cur||!cur.VU)return hideMarks();const acc=new Uint8Array(MS*MS);
+ cur.cvs.forEach(c=>{pctx.clearRect(0,0,MS,MS);pctx.drawImage(c,0,0,MS,MS);const d=pctx.getImageData(0,0,MS,MS).data;for(let i=0;i<MS*MS;i++)if(cur.mask[i]&&d[i*4+3]>8&&d[i*4+3]>acc[i])acc[i]=d[i*4+3]});
+ const px=[];for(let i=0;i<MS*MS;i++)if(acc[i])px.push(i);const used=new Uint8Array(px.length),cl=[];
+ for(let a=0;a<px.length&&cl.length<80;a++){if(used[a])continue;const ax=px[a]%MS,ay=px[a]/MS|0;let sx=0,sy=0,n=0;for(let b=a;b<px.length;b++){if(used[b])continue;const bx=px[b]%MS,by=px[b]/MS|0;if(Math.abs(bx-ax)<=5&&Math.abs(by-ay)<=5){used[b]=1;sx+=bx;sy+=by;n++}}cl.push([(sx/n+.5)*cur.size/MS,(sy/n+.5)*cur.size/MS,n])}
+ cl.sort((p,q)=>q[2]-p[2]);const total=cl.length;cl.length=Math.min(cl.length,8);
+ spotN=total;const VU=cur.VU,VP=cur.VP,inv=cur.inner;
+ MK.forEach((m,k)=>{if(k>=cl.length){m.visible=false;return}const[ux,uy]=cl[k];let best=-1,bd=1e9;for(let i=0;i<VU.length/2;i++){const dx=VU[i*2]-ux,dy=VU[i*2+1]-uy,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}}
+  if(best<0){m.visible=false;return}m.position.set(VP[best*3],VP[best*3+1],VP[best*3+2]).multiplyScalar(1.03);m.visible=true})}
+function updMarks(t){MK.forEach(m=>{if(!m.visible)return;const s=.075+.02*Math.sin(t*5+m.userData.ph);m.scale.set(s,s,1)})}
 function layerLeft(){if(!cur)return[0,0,0];return cur.cvs.map(c=>alphaSum(c,cur.mask))}
-function dispose(){finishing=0;if(!cur)return;freeBuilt(cur);cur=null}
+function dispose(){finishing=0;hideMarks();if(!cur)return;freeBuilt(cur);cur=null}
 
 /* ---------- 썸네일: 진짜 3D 모형을 작게 찍어 아이콘으로 ---------- */
 const tr=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});tr.setSize(128,128,false);tr.toneMapping=THREE.ACESFilmicToneMapping;tr.toneMappingExposure=1.15;
@@ -867,7 +881,7 @@ function card(){const inst=loc==='work'?benchInst():null;$('#card').hidden=!inst
  const tEl=$('#ctier');if(inst.rev){tEl.textContent=TIERS[v.tier].n;tEl.style.background=TIERS[v.tier].c;$('#cname').textContent=v.name;$('#cmeta').textContent=v.an+' · '+matName(v.mat);$('#cdesc').textContent=v.desc;$('#cval').textContent='≈ '+won(v.value*mult(inst.clean))}
  else{tEl.textContent='감정 전';tEl.style.background='';$('#cname').textContent=inst.label||'정체 모를 물건';$('#cmeta').textContent='60% 이상 닦으면 정체가 드러납니다';$('#cdesc').textContent='';$('#cval').textContent='감정 불가'}
  const pct=inst.clean>=1?100:Math.min(99,Math.floor(inst.clean*100));$('#cbar').style.width=pct+'%';$('#cpct').textContent=pct+'%';$('#cpaid').textContent=inst.paid?won(inst.paid):'물려받은 물건';
- $('#clay').innerHTML=inst.clean>=1?'<span>티끌 하나 없습니다</span>':layerInfo.map((x,i)=>x>0?`<span><i style="background:${LAYC[i]}"></i>${LAYN[i]} 남음</span>`:'').join('');
+ $('#clay').innerHTML=inst.clean>=1?'<span>티끌 하나 없습니다</span>':layerInfo.map((x,i)=>x>0?`<span><i style="background:${LAYC[i]}"></i>${LAYN[i]} 남음</span>`:'').join('')+(inst.clean>=.9&&spotN?`<span style="color:#8a4f10;font-weight:700">● 남은 곳 ${spotN>=80?"80군데 이상":spotN+"군데"} 표시 중</span>`:'');
  const off=inst.off>Date.now(),ok=inst.clean>=1;$('#bsell').disabled=off||!ok;$('#bsell').textContent=!ok?'100% 닦아야 판매':off?'손님은 1분 뒤에':'손님 부르기'}
 let lamp=false;
 function renderNz(){let h=S.nz.map(i=>`<button class="${S.nzSel===i?'on':''}" data-nz="${i}" style="--nc:${NOZ[i].col}" title="${NOZ[i].desc}"><span class="nzi">${NOZIC[i]}</span><span>${NOZ[i].n}</span><kbd>${i+1}</kbd></button>`).join('');
@@ -1147,7 +1161,7 @@ function measure(now){const inst=canClean()?benchInst():null;if(!inst||finishing
  layerInfo=layerLeft();const left=(layerInfo[0]+layerInfo[1]+layerInfo[2])/cur.baseline;const c=clamp(1-left,0,1);inst.clean=Math.max(inst.clean,Math.min(c,.999));
  if(c>.08)tutEv('rub');
  if(!inst.rev&&inst.clean>=.6)reveal(inst);
- if(left<=.004)finishing=1;
+ if(left<=.004){finishing=1;hideMarks()}else if(inst.clean>=.9)residueSpots();else hideMarks();
  card();if(panel==='inv')renderPanel()}
 function reveal(inst){inst.rev=true;const v=ITEMS[inst.id];const isNew=!(v.id in S.col);S.col[v.id]=(S.col[v.id]||0)+1;const T=TIERS[v.tier];
  const cEl=$('#card');cEl.style.setProperty('--gc',T.c);cEl.classList.add('glow');setTimeout(()=>cEl.classList.remove('glow'),1600);
@@ -1191,7 +1205,8 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/
   cur.texs.forEach(x=>x.needsUpdate=true)}
  else if(cur&&cur.texs.length)cur.texs.forEach((x,i)=>{if(tDirty[i]){x.needsUpdate=true;tDirty[i]=0}});
  measure(now);
- if(cur)cur.uni.hi.value=lamp&&canClean()?.55+.25*Math.sin(t*6):(inst&&inst.clean>.85&&inst.clean<1?.12+.12*Math.sin(t*4):0);
+ if(cur)cur.uni.hi.value=lamp&&canClean()?.6+.25*Math.sin(t*6):(inst&&inst.clean>=.9&&inst.clean<1?.38+.22*Math.sin(t*5):inst&&inst.clean>.8&&inst.clean<1?.15+.1*Math.sin(t*4):0);
+ updMarks(t);
  if(nGain&&AC){const N=NOZ[S.nzSel];const g=mode==='rub'&&pressHit&&canClean()?(N.spray?.18:Math.min(.32,.03+rubSpeed*.012)):0;nGain.gain.setTargetAtTime(g,AC.currentTime,.05);nFilt.frequency.setTargetAtTime(N.spray?4200:(S.nzSel===2?400+rubSpeed*20:700+rubSpeed*30+(inst?inst.clean:0)*1600),AC.currentTime,.08)}
  rubSpeed*=Math.pow(.001,dt);
  for(let i=0;i<PN;i++){if(pl[i]<=0)continue;pl[i]-=dt;pv[i*3+1]-=pgr[i]*dt;pp[i*3]+=pv[i*3]*dt;pp[i*3+1]+=pv[i*3+1]*dt;pp[i*3+2]+=pv[i*3+2]*dt;if(pp[i*3+1]<.01){pp[i*3+1]=.01;pv[i*3]*=.5;pv[i*3+2]*=.5}if(pl[i]<=0)pp[i*3+1]=-9}
