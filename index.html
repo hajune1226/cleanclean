@@ -197,6 +197,7 @@ body.op #lp,body.op #lpl{visibility:hidden}
   <button data-p="book" title="도감 (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 19V4a1 1 0 011-1h13v16H7a2 2 0 00-2 2" fill="currentColor" fill-opacity=".22"/><path d="M5 19V4a1 1 0 011-1h13v16H7a2 2 0 100 4h12v-4"/><path d="M14 3v7l-2-1.5L10 10V3" fill="currentColor"/></svg>도감<kbd class="dk">B</kbd></button>
   <button id="goshop" title="도구상 (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 11h16v9H4z" fill="currentColor" fill-opacity=".22"/><path d="M3 4h18l1 5a2.5 2.5 0 01-5 0 2.5 2.5 0 01-5 0 2.5 2.5 0 01-5 0 2.5 2.5 0 01-5 0zM4 11v9h16v-9M10 20v-5h4v5"/></svg>도구상<kbd class="dk">T</kbd></button>
   <button id="gohome" title="이사 (H)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 11v9h14v-9" fill="currentColor" fill-opacity=".22"/><path d="M3 12l9-8 9 8M5 11v9h14v-9M10 20v-5h4v5M16 6V4h2v4"/></svg>이사<kbd class="dk">H</kbd></button>
+  <button id="godisp" title="진열 (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="3" width="16" height="10" rx="1" fill="currentColor" fill-opacity=".22"/><path d="M4 3h16v10H4zM7 10l3-3 2 2 2-3 3 4M3 17h18M6 17v4M18 17v4M9 17v-2h2v2M14 17v-3h2v3"/></svg>진열</button>
   <button id="gorank" title="랭킹 (K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 21V11h6v10M3 21v-6h6M15 21v-8h6v8" fill="currentColor" fill-opacity=".22"/><path d="M2 21h20M12 3l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 9l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></svg>랭킹</button>
   <span class="sep"></span>
   <button id="gomk" title="장터 지도 (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10h16v10H4z" fill="currentColor" fill-opacity=".22"/><path d="M3 10l2-6h14l2 6M3 10c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M5 13v7h14v-7M10 20v-4h4v4"/></svg>장터<span class="cnt" id="nmk"></span><kbd class="dk">M</kbd></button>
@@ -378,11 +379,20 @@ body.op #pz,body.op #hud,body.op #dock,body.op #nz,body.op #empty,body.op #hint,
 #copen{flex-basis:100%;white-space:nowrap;display:flex;align-items:center;justify-content:space-between;margin-top:6px;min-height:34px;padding:0 12px;border-radius:9px;border:1px solid rgba(70,45,20,.3);background:rgba(255,255,255,.45);color:#3a2410;font:500 12.5px "IBM Plex Sans KR",sans-serif;cursor:pointer}#copen b{font:600 11px "IBM Plex Sans KR";padding:2px 7px;border-radius:5px;border:1px solid rgba(70,45,20,.35);color:#6a4a2a}#copen:hover{background:rgba(255,255,255,.7)}
 </style>
 <div id="curtain"><div class="cl"></div><div class="cr"></div><div class="val"></div></div>
-<div id="goals" class="mdl"><div class="shb2" style="width:min(480px,94vw)"><header><div><div class="plq">가게 일지<small>하나씩 이루면 보상이 들어옵니다</small></div></div><div class="wal">달성<b id="gcount"></b></div></header><button class="shx2" id="gx" aria-label="닫기">×</button><ol id="glist"></ol></div></div>
-<style>#goal{position:fixed;left:108px;top:64px;z-index:6;max-width:min(360px,60vw);display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:rgba(20,12,6,.72);border:1px solid rgba(240,211,138,.3);color:#f1e1c0;font:500 12.5px "IBM Plex Sans KR";cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#goal:hover{border-color:#f0d38a}#goal i{font-style:normal;color:#c9a45a;font-size:11px}#goal em{font-style:normal;color:#f0d38a;font-weight:600}
-#glist{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:60vh;overflow:auto}#glist li{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04);color:#f1e1c0;font:14px "IBM Plex Sans KR"}#glist li.ok{color:#8a7a5e;text-decoration:line-through}#glist li span{color:#f0d38a}#glist em{font-style:normal;color:#f0d38a;font:600 13px "Hahmlet",serif}
-body.op #goal,body.cut #goal{visibility:hidden}</style>
-<button id="goal"></button>
+
+<div id="disp" class="mdl"><div class="shb2" style="width:min(820px,96vw)"><header><div><div class="plq">진열실<small>걸고 놓은 만큼 명성이 오릅니다</small></div></div><div class="wal">진열 명성<b id="dsv"></b></div></header><button class="shx2" id="dsx" aria-label="닫기">×</button><div id="dsc"></div></div></div>
+<style>
+#dsc{margin-top:14px;display:flex;flex-direction:column;gap:18px;max-height:68vh;overflow:auto;padding-right:4px}
+.dsh{display:flex;align-items:baseline;justify-content:space-between;font:600 15px "Hahmlet",serif;color:#f0d38a;margin-bottom:8px}.dsh small{font:12px "IBM Plex Sans KR";color:#a8957a}
+.dsg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.dsg.lp{grid-template-columns:repeat(2,minmax(0,170px))}
+.dss{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;padding:10px 8px;border-radius:12px;border:1px solid rgba(201,164,90,.4);background:rgba(255,255,255,.05);color:#f1e1c0;cursor:pointer;text-align:center;transition:.15s}
+.dss:hover{border-color:#f0d38a;background:rgba(240,211,138,.1)}
+.dss.empty{border:2px dashed rgba(240,211,138,.4);background:none;color:#c9a45a}.dss.empty b{font:300 34px/1 serif}.dss.empty span{font:12px "IBM Plex Sans KR"}
+.dss.lock{border:1px dashed rgba(255,255,255,.12);color:#6a5a44;cursor:default;background:rgba(0,0,0,.15)}.dss.lock:hover{background:rgba(0,0,0,.15);border-color:rgba(255,255,255,.12)}
+.dss img,.dss svg{width:76px;height:76px}.dss .nm{font:600 13px/1.3 "Hahmlet",serif}.dss .vv{font:11.5px "IBM Plex Sans KR";color:#a8957a}
+.dss .dn{position:absolute;right:6px;top:6px;font:11px "IBM Plex Sans KR";padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.4);color:#d8c4a0;opacity:0;transition:.15s}.dss:hover .dn{opacity:1}
+@media(max-width:640px){.dsg{grid-template-columns:repeat(3,1fr)}}
+</style>
 <div id="pick" class="mdl"><div class="shb2" style="width:min(560px,94vw)"><header><div><div class="plq" id="pkt">고르기<small>보관함에서 골라 진열합니다</small></div></div></header><button class="shx2" id="pkx" aria-label="닫기">×</button><div id="pkc" style="display:flex;flex-direction:column;gap:6px;margin-top:14px;max-height:56vh;overflow:auto"></div></div></div>
 <style>.pkr{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:10px;border:1px solid rgba(201,164,90,.3);background:rgba(255,255,255,.04);color:#f1e1c0;text-align:left;cursor:pointer}.pkr:hover{border-color:#f0d38a;background:rgba(240,211,138,.1)}.pkr img,.pkr svg{width:52px;height:52px;flex:none}.pkr b{display:block;font:600 15px "Hahmlet",serif}.pkr small{color:#a8957a;font-size:12px}</style>
 <div id="cutbox"><i class="lb t"></i><i class="lb b"></i><div class="cap"><small>오늘, 문을 엽니다</small><b id="cutn"></b></div></div>
@@ -1557,7 +1567,7 @@ function card(){const inst=loc==='work'?benchInst():null;if(inst){const tp=docum
  else{tEl.textContent='감정 전';tEl.style.background='';$('#cname').textContent=inst.label||'정체 모를 물건';$('#cmeta').textContent='60% 이상 닦으면 정체가 드러납니다';$('#cdesc').textContent='';$('#cval').textContent=S.loupe?'≈ '+estTxt(inst.lucky&&inst.oid!=null?inst.oid:inst.id,inst.seed):'감정 불가'}
  const pct=inst.clean>=1?100:Math.min(99,Math.floor(inst.clean*100));$('#cbar').style.width=pct+'%';$('#cpct').textContent=pct+'%';$('#cpaid').textContent=inst.paid?won(inst.paid):'물려받은 물건';
  $('#clay').innerHTML=inst.clean>=1?`<span>티끌 하나 없습니다</span>`:(pullsLeft(inst)?`<span style="color:#8a4f10;font-weight:700">✋ 꾹 눌러 뽑을 것 ${pullsLeft(inst)}개</span>`:'')+layerInfo.map((x,i)=>x>0?`<span><i style="background:${LAYC[i]}"></i>${LAYN[i]} 남음</span>`:'').join('')+(cur&&cur.hinges&&cur.hinges.length&&inst.clean<1?`<button id="copen"><span>${cur.openT?'닫기':lockLeft(inst)?'나사 '+lockLeft(inst)+'개 풀고 열기':'열어서 안쪽 닦기'}</span><b>O</b></button>`:'')+(inst.clean>=.9&&!fin98&&!finishing&&!pullsLeft(inst)?`<button id="cpass"><span>장인에게 맡기고 마무리</span><b>₩50,000</b></button>`:'')+(fin98?`<span style="color:#8a4f10;font-weight:700">✦ 거의 다 됐습니다 · ${Math.max(1,Math.ceil((5000-(Date.now()-fin98))/1000))}초 뒤 마무리</span>`:'');
- const off=inst.off>Date.now(),ok=inst.clean>=1;$('#bsell').disabled=off||!ok;{const hb=$('#bhang');if(ok&&(isArt(v)||v.disp))tipOnce('disp',isArt(v)?'다 닦은 그림은 <b>벽에 걸어</b> 명성을 올릴 수 있습니다. 벽의 점선 칸을 눌러도 됩니다':'기묘한 진열품은 <b>선반에 진열</b>하면 명성이 1.5배로 오릅니다');if(hb){hb.style.display=ok&&(isArt(v)||v.disp)?'':'none';hb.textContent=isArt(v)?'벽에 걸기':'진열하기'}}$('#bsell').textContent=!ok?'다 닦으면 판매':off?'손님은 1분 뒤에':'손님 부르기'}
+ const off=inst.off>Date.now(),ok=inst.clean>=1;$('#bsell').disabled=off||!ok;{const hb=$('#bhang');if(ok&&(isArt(v)||v.disp))tipOnce('disp',isArt(v)?'다 닦은 그림은 <b>벽에 걸어</b> 명성을 올릴 수 있습니다 · 아래 <b>진열</b> 메뉴(V)에서도 됩니다':'기묘한 진열품은 <b>선반에 진열</b>하면 명성이 1.5배로 오릅니다 · <b>진열</b> 메뉴(V)');if(hb){hb.style.display=ok&&(isArt(v)||v.disp)?'':'none';hb.textContent=isArt(v)?'벽에 걸기':'진열하기'}}$('#bsell').textContent=!ok?'다 닦으면 판매':off?'손님은 1분 뒤에':'손님 부르기'}
 $('#clay').addEventListener('click',e=>{if(e.target.closest('#copen')){toggleOpen();return}if(!e.target.closest('#cpass'))return;const inst=benchInst();if(!inst||inst.clean<.9||inst.clean>=1||finishing)return;if(S.money<50000){sfx.bad();toast('마무리 비용 ₩50,000이 모자랍니다');return}S.money-=50000;finishing=1;hud(true);sfx.coin();toast('손 닿지 않는 곳은 단골 장인에게 맡겼습니다 · ₩50,000');save()});
 function toggleOpen(){if(!cur||!cur.hinges||!cur.hinges.length||loc!=='work')return;const lk=lockLeft(benchInst());if(lk&&!cur.openT){sfx.bad();toast(`나사 <b>${lk}개</b>를 먼저 풀어야 열 수 있습니다 · 나사를 꾹 누르고 있으세요`,2800);return}cur.openT=cur.openT?0:1;audio();if(AC&&!muted){const t=AC.currentTime;for(let i=0;i<9;i++)grain(t+i*.035+Math.random()*.01,280+i*25+Math.random()*60,9,.03,.05);hit(t+(cur.openT?.32:.3),cur.openT?420:260,'wood',.12,.12)}card()}
 let lamp=false;
@@ -2097,16 +2107,16 @@ function applyGallery(){dispFix();dispBuilt.splice(0).forEach(b=>freeBuilt(b));f
  const tag=(o,type,i,filled)=>o.traverse(q=>{q.userData.ds={type,i,filled}});
  // 그림
  for(let i=0;i<artSlots();i++){const [x,y]=PSLOT[i],w=.74,h=.54,g=S.gal[i];const grp=new THREE.Group();grp.position.set(x,y,-2.1);
-  if(!g){grp.add(slotMesh(dashTex('그림 걸기'),w,h))}else{const v=ITEMS[g.id];const t=canvasTex(512,375,(c,W,H)=>drawArt(c,0,0,W,H,v.pat.slice(4),mul(g.seed>>>0)));grp.add(mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.75}),[0,0,.02],0,false));
+  if(!g){continue}else{const v=ITEMS[g.id];const t=canvasTex(512,375,(c,W,H)=>drawArt(c,0,0,W,H,v.pat.slice(4),mul(g.seed>>>0)));grp.add(mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.75}),[0,0,.02],0,false));
    const gold=v.tier>=3&&!['art_sansu','art_minhwa','art_flower'].includes(v.pat);const fr=std(gold?'#d9b058':'#5a3a20',gold?.3:.6,gold?1:0);grp.add(mesh(BX(w+.09,.055,.05),fr,[0,h/2+.02,0],0,false),mesh(BX(w+.09,.055,.05),fr,[0,-h/2-.02,0],0,false),mesh(BX(.055,h+.09,.05),fr,[-w/2-.02,0,0],0,false),mesh(BX(.055,h+.09,.05),fr,[w/2+.02,0,0],0,false))}
   tag(grp,'art',i,!!g);galDeco.add(grp)}
  // 진열품(아래 선반)
  CSLOT.forEach((x,i)=>{const g=S.disp[i];const grp=new THREE.Group();grp.position.set(x,1.08,-1.95);
-  if(!g){const m=slotMesh(dashTex('진열하기',200,200),.34,.34);m.position.y=.17;grp.add(m)}else{const b=buildItem({uid:-6,id:g.id,seed:g.seed,clean:1},{size:256,clean:true,display:true,thumb:true});dispBuilt.push(b);const bb=new THREE.Box3().setFromObject(b.inner),sz=bb.getSize(new THREE.Vector3());const k=.36/Math.max(sz.x,sz.y,sz.z);b.inner.scale.setScalar(k);b.inner.position.set(-(bb.min.x+bb.max.x)/2*k,-bb.min.y*k,-(bb.min.z+bb.max.z)/2*k);b.inner.rotation.y=-.3;grp.add(b.inner)}
+  if(!g){return}else{const b=buildItem({uid:-6,id:g.id,seed:g.seed,clean:1},{size:256,clean:true,display:true,thumb:true});dispBuilt.push(b);const bb=new THREE.Box3().setFromObject(b.inner),sz=bb.getSize(new THREE.Vector3());const k=.36/Math.max(sz.x,sz.y,sz.z);b.inner.scale.setScalar(k);b.inner.position.set(-(bb.min.x+bb.max.x)/2*k,-bb.min.y*k,-(bb.min.z+bb.max.z)/2*k);b.inner.rotation.y=-.3;grp.add(b.inner)}
   tag(grp,'cur',i,!!g);galDeco.add(grp)});
  // LP(선반 양 끝에 세워 둔 판)
  LSLOT.forEach((x,i)=>{const li=S.lpw[i];const grp=new THREE.Group();grp.position.set(x,1.08,-1.95);
-  if(li==null){const m=slotMesh(dashTex('LP',200,200),.3,.3);m.position.y=.16;grp.add(m)}else{const t=TRACKS[li];const sl=canvasTex(256,256,(c,W,H)=>{c.fillStyle=t.col;c.fillRect(0,0,W,H);c.fillStyle='rgba(0,0,0,.25)';for(let k=0;k<6;k++)c.fillRect(0,k*44,W,20);c.fillStyle='#f6ead0';c.font='700 26px serif';c.textAlign='center';c.fillText(t.n.slice(0,9),W/2,H-30)});
+  if(li==null){return}else{const t=TRACKS[li];const sl=canvasTex(256,256,(c,W,H)=>{c.fillStyle=t.col;c.fillRect(0,0,W,H);c.fillStyle='rgba(0,0,0,.25)';for(let k=0;k<6;k++)c.fillRect(0,k*44,W,20);c.fillStyle='#f6ead0';c.font='700 26px serif';c.textAlign='center';c.fillText(t.n.slice(0,9),W/2,H-30)});
    grp.add(mesh(BX(.3,.3,.012),std('#fff',.7,0,{map:sl}),[0,.15,0],[-.12,0,0],false));grp.add(mesh(CY(.13,.13,.006,48),std('#141210',.3),[.1,.17,.02],[RX-.12,0,0],false));grp.add(mesh(CY(.045,.045,.008,24),std(t.col,.5),[.1,.17,.026],[RX-.12,0,0],false))}
   tag(grp,'lp',i,li!=null);galDeco.add(grp)})}
 // 고르기 창
@@ -2116,10 +2126,22 @@ function openPick(type,i){const box=$('#pkc');let list=[];
  $('#pkt').firstChild.textContent=type==='art'?'벽에 걸 그림 고르기':type==='cur'?'선반에 놓을 진열품 고르기':'선반에 세울 LP 고르기';
  box.innerHTML=list.length?list.map(o=>o.lp!=null?`<button class="pkr" data-lp="${o.lp}">${disc(TRACKS[o.lp].col,false)}<span><b>${esc(TRACKS[o.lp].n)}</b><small>${esc(TRACKS[o.lp].g)}</small></span></button>`:`<button class="pkr" data-uid="${o.uid}">${thImg(o.id)}<span><b>${esc(ITEMS[o.id].name)}</b><small>${TIERS[ITEMS[o.id].tier].n} · 명성 +${num(ITEMS[o.id].value*(type==='cur'?1.5:1))}</small></span></button>`).join(''):`<div class="rkh">${type==='art'?'100% 닦은 그림이 보관함에 없습니다. 그림은 북촌 화랑 경매·세계 비밀 경매에서 나옵니다.':type==='cur'?'100% 닦은 진열품이 없습니다. 진열품은 달빛 야시장에서만 나옵니다.':'세울 LP가 없습니다.'}</div>`;
  box.onclick=e=>{const b=e.target.closest('.pkr');if(!b)return;if(b.dataset.lp!=null){S.lpw[i]=+b.dataset.lp}else{const it=S.inv.find(x=>x.uid===+b.dataset.uid);if(!it)return;if(S.bench===it.uid){dispose();S.bench=null}S.inv=S.inv.filter(x=>x!==it);(type==='art'?S.gal:S.disp)[i]={id:it.id,seed:it.seed,paid:it.paid}}
-  $('#pick').classList.remove('on');applyGallery();card();hud(true);save();sfx.chime();rankPush(true);toast(type==='lp'?'LP를 선반에 세웠습니다':type==='art'?'그림을 벽에 걸었습니다':'진열품을 선반에 놓았습니다')};
+  $('#pick').classList.remove('on');applyGallery();if($('#disp').classList.contains('on'))renderDisp();card();hud(true);save();sfx.chime();rankPush(true);toast(type==='lp'?'LP를 선반에 세웠습니다':type==='art'?'그림을 벽에 걸었습니다':'진열품을 선반에 놓았습니다')};
  $('#pick').classList.add('on');audio();sfx.pop()}
+
+// 진열실 창: 칸마다 카드. 빈 칸은 점선 카드, 누르면 보관함에서 고르기. 채운 칸은 누르면 내리기
+function openDisp(){dispFix();renderDisp();$('#disp').classList.add('on');audio();sfx.pop()}
+function closeDisp(){$('#disp').classList.remove('on')}
+function renderDisp(){dispFix();const n=artSlots();$('#dsv').textContent=num(galVal());
+ const card=(type,i,filled,lock,inner)=>lock?`<div class="dss lock"><span>${HOMES[[0,1,2,3,4].find(h=>[1,2,3,4,5][h]>i)].n}<br>이사 후 열림</span></div>`:filled?`<button class="dss" data-t="${type}" data-i="${i}">${inner}<span class="dn">내리기</span></button>`:`<button class="dss empty" data-t="${type}" data-i="${i}"><b>+</b><span>${type==='art'?'그림 걸기':type==='cur'?'진열하기':'LP 세우기'}</span></button>`;
+ const itemInner=(g,k)=>{const v=ITEMS[g.id];return`${thImg(g.id)}<span class="nm">${esc(v.name)}</span><span class="vv">명성 +${num(v.value*k)}</span>`};
+ $('#dsc').innerHTML=`<section><div class="dsh">벽 그림<small>가게를 넓힐수록 칸이 늘어납니다 · ${n}/5칸</small></div><div class="dsg">${[0,1,2,3,4].map(i=>card('art',i,!!S.gal[i],i>=n,S.gal[i]&&itemInner(S.gal[i],1))).join('')}</div></section>
+ <section><div class="dsh">선반 진열품<small>야시장의 기묘한 진열품 · 명성 1.5배</small></div><div class="dsg">${[0,1,2,3,4].map(i=>card('cur',i,!!S.disp[i],false,S.disp[i]&&itemInner(S.disp[i],1.5))).join('')}</div></section>
+ <section><div class="dsh">LP<small>선반 양 끝에 세워 둡니다 · 한 장당 명성 +1,000,000</small></div><div class="dsg lp">${[0,1].map(i=>card('lp',i,S.lpw[i]!=null,false,S.lpw[i]!=null&&`${disc(TRACKS[S.lpw[i]].col,false)}<span class="nm">${esc(TRACKS[S.lpw[i]].n)}</span><span class="vv">${esc(TRACKS[S.lpw[i]].g)}</span>`)).join('')}</div></section>`}
+$('#dsc').addEventListener('click',e=>{const b=e.target.closest('.dss[data-t]');if(!b)return;const t=b.dataset.t,i=+b.dataset.i;if(b.classList.contains('empty'))openPick(t,i);else{takeDownSlot(t,i);renderDisp()}});
+$('#dsx').onclick=closeDisp;$('#disp').addEventListener('click',e=>{if(e.target.id==='disp')closeDisp()});
 function takeDownSlot(type,i){if(type==='lp'){S.lpw[i]=null}else{const arr=type==='art'?S.gal:S.disp,g=arr[i];if(!g)return;if(S.inv.length>=capN()){sfx.bad();toast('보관함이 가득 찼습니다');return}arr[i]=null;S.inv.push({uid:S.uid++,id:g.id,seed:g.seed,clean:1,rev:true,paid:g.paid||0,label:ITEMS[g.id].name,mo:0,cr:0,off:-1})}applyGallery();closeBub();hud(true);save();sfx.pop();toast('보관함으로 내렸습니다')}
-function hangPainting(){dispFix();const inst=benchInst();if(!inst)return;const v=ITEMS[inst.id];const type=isArt(v)?'art':v.disp?'cur':null;if(!type||inst.clean<1)return;const arr=type==='art'?S.gal:S.disp,max=type==='art'?artSlots():5;let i=arr.findIndex((x,k)=>!x&&k<max);if(i<0){sfx.bad();toast(type==='art'?`벽 자리(${max}칸)가 가득 찼습니다 · 벽의 그림을 눌러 내릴 수 있습니다`:'선반 진열 칸이 가득 찼습니다');return}
+function hangPainting(){dispFix();const inst=benchInst();if(!inst)return;const v=ITEMS[inst.id];const type=isArt(v)?'art':v.disp?'cur':null;if(!type||inst.clean<1)return;const arr=type==='art'?S.gal:S.disp,max=type==='art'?artSlots():5;let i=arr.findIndex((x,k)=>!x&&k<max);if(i<0){sfx.bad();toast(type==='art'?`벽 자리(${max}칸)가 가득 찼습니다 · 진열 메뉴(V)에서 내릴 수 있습니다`:'선반 진열 칸이 가득 찼습니다');return}
  arr[i]={id:inst.id,seed:inst.seed,paid:inst.paid};S.inv=S.inv.filter(x=>x.uid!==inst.uid);dispose();S.bench=null;applyGallery();card();hud(true);save();sfx.chime();setTimeout(()=>toast(`<b>${esc(v.name)}</b>을(를) ${type==='art'?'벽에 걸었습니다':'선반에 진열했습니다'}`,2600),200);rankPush(true)}
 /* ---------- 컷신: 간판이 작업대에 내려앉으며 가게 문을 연다 ---------- */
 let cutT=-1;const plateHome=new THREE.Vector3();
@@ -2146,30 +2168,7 @@ setInterval(cfCheck,3000);
 
 function tipOnce(k,html,ms=4200){S.tips=S.tips||{};if(S.tips[k])return;S.tips[k]=1;save();setTimeout(()=>toast('💡 '+html,ms),1100)}
 
-/* ---------- 가게 일지: 다음에 할 일 하나를 늘 보여 주고, 이루면 보상 ---------- */
-const GOALS=[
- ['fin1','물건 하나를 100% 닦기',()=>(S.fin||0)>=1,10000],
- ['sold1','손님에게 첫 물건 팔기',()=>(S.sold||0)>=1,15000],
- ['buy1','장터에서 물건 사 오기',()=>(S.buys||0)>=1,10000],
- ['lv3','가게 Lv3 되기',()=>lvl()>=3,30000],
- ['col10','도감 10종 채우기',()=>Object.keys(S.col||{}).length>=10,50000],
- ['nz2','노즐 하나 더 갖추기',()=>(S.nz||[]).length>=2,50000],
- ['home1','골목 모퉁이 가게로 이사',()=>(S.home||0)>=1,60000],
- ['earn1m','누적 매출 100만 원',()=>(S.earned||0)>=1e6,100000],
- ['col30','도감 30종 채우기',()=>Object.keys(S.col||{}).length>=30,200000],
- ['home2','시장통 2층 가게로 이사',()=>(S.home||0)>=2,300000],
- ['earn10m','누적 매출 1천만 원',()=>(S.earned||0)>=1e7,1000000],
- ['lux1','사치품 하나 들이기',()=>(S.lux||[]).length>=1,500000],
- ['home3','번화가 골동품 갤러리로 이사',()=>(S.home||0)>=3,2000000],
- ['disp1','선반이나 벽에 무언가 진열하기',()=>(S.gal||[]).some(x=>x)||(S.disp||[]).some(x=>x),1000000],
- ['home4','북촌 한옥 화랑으로 이사',()=>(S.home||0)>=4,5000000],
- ['cf3','색면 추상 3점 모으기',()=>CFIDS.filter(id=>S.col[id]).length>=3,5000000],
- ['earn2b','누적 매출 20억 원 · 세계 비밀 경매 초대',()=>(S.earned||0)>=2e9,0],
- ['uniq1','「유일」 등급 하나 손에 넣기',()=>Object.keys(S.uq||{}).length>=1,0]];
-function goalTick(){if(!S.started||opening)return;S.gd=S.gd||{};let changed=false;for(const g of GOALS){if(S.gd[g[0]])continue;if(g[2]()){S.gd[g[0]]=1;changed=true;if(g[3])S.money+=g[3];setTimeout(()=>{sfx.chime();toast(`📒 목표 달성 · <b>${g[1]}</b>${g[3]?' · 보상 '+won(g[3]):''}`,3200);hud(true)},300)}}renderGoal();if(changed)save()}
-function renderGoal(){const el=$('#goal');if(!el)return;S.gd=S.gd||{};const g=GOALS.find(x=>!S.gd[x[0]]);el.innerHTML=g?`<i>다음 목표</i>${g[1]}${g[3]?`<em>${won(g[3])}</em>`:''}`:'<i>가게 일지</i>모든 목표를 이뤘습니다';}
-function openGoals(){S.gd=S.gd||{};const done=GOALS.filter(g=>S.gd[g[0]]).length;$('#glist').innerHTML=GOALS.map(g=>`<li class="${S.gd[g[0]]?'ok':''}"><span>${S.gd[g[0]]?'✓':'·'}</span>${g[1]}${g[3]?`<em>${won(g[3])}</em>`:''}</li>`).join('');$('#gcount').textContent=done+' / '+GOALS.length;$('#goals').classList.add('on');sfx.pop()}
-setInterval(goalTick,1000);
+
 /* ---------- 명성 랭킹 ---------- */
 // 명성 = 누적 매출 + 사치품 값×1.5 + 도감 1종당 2만
 const fame=()=>Math.round((S.earned||0)+luxVal()*1.5+galVal()+Object.keys(S.col||{}).length*20000);
@@ -2193,8 +2192,7 @@ function renderRank(){const f=fame(),t=titleOf(f),ti=TITLES.indexOf(t),nx=TITLES
 function openRank(){closeShop();closeHome();closeSign();openPanel(null);renderRank();$('#rank').classList.add('on');audio();sfx.pop();rankPush(true)}
 function closeRank(){$('#rank').classList.remove('on')}
 $('#rkb').addEventListener('click',e=>{if(e.target.closest('#rkx'))closeRank()});$('#rank').addEventListener('click',e=>{if(e.target.id==='rank')closeRank()});
-$('#gorank').onclick=openRank;
-$('#goal').onclick=openGoals;$('#gx').onclick=()=>$('#goals').classList.remove('on');$('#goals').addEventListener('click',e=>{if(e.target.id==='goals')$('#goals').classList.remove('on')});
+$('#gorank').onclick=openRank;$('#godisp').onclick=openDisp;
 $('#pkx').onclick=()=>$('#pick').classList.remove('on');$('#pick').addEventListener('click',e=>{if(e.target.id==='pick')$('#pick').classList.remove('on')});
 $('#pzsg').onclick=()=>{pause(false);setTimeout(()=>openSign(false),120)};
 
@@ -2245,7 +2243,7 @@ function pickWorld(e){setRay(e);const h=ray.intersectObjects(picks,false)[0];ret
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{audio();if(AC&&AC.state==='suspended')AC.resume();if(panel)openPanel(null);
  if(loc!=='work'){const d=pickWorld(e);if(d)selectPick(d);else{closeBub();focus=null;if(loc==='shop')bubAt(keeperHead,`<b class="who">도구상 주인</b><p>천천히 보게. 좋은 연장이 일을 반으로 줄이지.</p>`)}return}
- cv.setPointerCapture(e.pointerId);lastX=e.clientX;lastY=e.clientY;if(e.button===0&&loc==='work'){setRay(e);const gh=ray.intersectObjects(galDeco.children,true)[0];const ih=cur?ray.intersectObjects(cur.meshes,false)[0]:null;if(gh&&gh.object.userData.ds&&(!ih||ih.distance>gh.distance)){const ds=gh.object.userData.ds;if(!ds.filled){openPick(ds.type,ds.i);return}const w=new THREE.Vector3();gh.object.getWorldPosition(w);w.y+=.25;let nm,ds2;if(ds.type==='lp'){nm=TRACKS[S.lpw[ds.i]].n;ds2='선반에 세운 LP'}else{const g=(ds.type==='art'?S.gal:S.disp)[ds.i];nm=ITEMS[g.id].name;ds2=ds.type==='art'?'벽에 건 그림':'선반의 진열품'}bubAt(w,`<div class="who">${ds2}</div><h4>${esc(nm)}</h4><div class="btns"><button class="btn" id="gdown">${ds.type==='lp'?'선반에서 치우기':'보관함으로 내리기'}</button></div>`);$('#gdown').onclick=()=>takeDownSlot(ds.type,ds.i);return}}if(e.button===0&&canClean()&&cur.pulls&&cur.pulls.length){setRay(e);const ph=ray.intersectObjects(cur.pulls,true)[0];if(ph){mode='pull';const g=ph.object.userData.pull;if(pullObj!==g){pullObj=g;pullP=0}return}}if(e.button===0&&canClean()){mode='rub';lastHit=null;const h=pick(e);if(h)rub(h,0)}else if((e.button===2||e.button===1)&&loc==='work'){mode='pan'}});
+ cv.setPointerCapture(e.pointerId);lastX=e.clientX;lastY=e.clientY;if(e.button===0&&canClean()&&cur.pulls&&cur.pulls.length){setRay(e);const ph=ray.intersectObjects(cur.pulls,true)[0];if(ph){mode='pull';const g=ph.object.userData.pull;if(pullObj!==g){pullObj=g;pullP=0}return}}if(e.button===0&&canClean()){mode='rub';lastHit=null;const h=pick(e);if(h)rub(h,0)}else if((e.button===2||e.button===1)&&loc==='work'){mode='pan'}});
 let lookX=0,lookY=0;
 // 마우스 움직임은 모아 두었다가 한 프레임에 한 번만 처리한다(빠른 마우스에서 렉 방지)
 let pmQ=null,pmDx=0,pmDy=0,pmN=0;
@@ -2269,9 +2267,10 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.target.tagName==
   if(k==='i'&&loc==='work'){closeShop();closeHome();openPanel('inv');return}
   if(k==='b'){closeShop();closeHome();openPanel('book');return}
   if(k==='o'){toggleOpen();return}
+  if(k==='v'){$('#disp').classList.contains('on')?closeDisp():openDisp();return}
   if(k==='k'){$('#rank').classList.contains('on')?closeRank():openRank();return}
   if(e.key==='Escape'&&loc==='market'&&!anyOpen&&!focus&&!bubAnchor){$('#locgo').click();return}}
- keys[k]=true;if(e.key==='Escape'){closeShop();closeHome();closeSign();closeRank();$('#dp').classList.remove('on');openPanel(null);if(offer)closeOffer();$('#help').classList.remove('on');closeBub();focus=null}
+ keys[k]=true;if(e.key==='Escape'){closeShop();closeHome();closeSign();closeRank();closeDisp();$('#pick').classList.remove('on');$('#dp').classList.remove('on');openPanel(null);if(offer)closeOffer();$('#help').classList.remove('on');closeBub();focus=null}
  if(canClean()){if(k==='q'&&!e.repeat)cycleTool();if(k==='e'&&!e.repeat)toggleLamp();if(/^[1-4]$/.test(k))selNz(+k-1)}if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 const nrm=new THREE.Vector3();
