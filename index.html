@@ -189,7 +189,7 @@ body:not([data-loc=work]) #tray{display:none}body.op #tray{visibility:hidden}
 body[data-loc=work] #notes{bottom:80px}
 body.op #lp,body.op #lpl{visibility:hidden}
 </style>
-<div id="lp"><button id="lpd" title="LP 고르기" aria-label="LP 고르기"></button><div class="lpi"><b id="lpt">—</b><span id="lpg"></span></div><button class="lb" id="lpp" aria-label="재생/멈춤"></button><button class="lb" id="lpn" aria-label="다음 곡"><svg viewBox="0 0 24 24"><path d="M6 5.5v13l9-6.5zM16 5.5h2.4v13H16z" fill="currentColor"/></svg></button></div>
+<div id="lp"><button id="lpd" title="LP 고르기" aria-label="LP 고르기"></button><div class="lpi"><b id="lpt">—</b><span id="lpg"></span></div><button class="lb" id="lpp" aria-label="재생/멈춤"></button><button class="lb" id="lplb" aria-label="LP 목록" title="LP 목록"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="lb" id="lpn" aria-label="다음 곡"><svg viewBox="0 0 24 24"><path d="M6 5.5v13l9-6.5zM16 5.5h2.4v13H16z" fill="currentColor"/></svg></button></div>
 <div id="lpl" class="paper"></div>
 <div id="nz"></div>
 <nav id="dock">
@@ -373,6 +373,7 @@ body.op #pz,body.op #hud,body.op #dock,body.op #nz,body.op #empty,body.op #hint,
 #nz .tslot{position:relative}#nz .tslot .tsn{position:absolute;left:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:#2a1906;color:#f0d38a;font:700 11px/18px "Hahmlet",serif;text-align:center;border:1px solid rgba(240,211,138,.6)}#nz .tslot:not(.on){opacity:.72}
 .eq2{display:flex;gap:6px}.eq2 .buy{flex:1;font-size:12.5px}
 #db .sm.del{background:none;border-color:rgba(160,60,40,.35);color:#a04a30;margin-left:4px}#db .sm.del:hover{border-color:#b04a30;background:rgba(176,74,48,.08)}#db .sm.del.arm{background:#a83a28;border-color:#7a2414;color:#fff6e8}
+#lpl .lpr.sp{background:linear-gradient(90deg,rgba(201,164,90,.25),transparent);border-left:3px solid #c9a24a}#lpl .lpr.sp b::after{content:' ★ 소장판';font:600 10.5px 'IBM Plex Sans KR';color:#9a6a10}
 #card .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}#card .btns .btn{font-size:12.5px;padding:0 6px;white-space:nowrap;min-width:0}
 #cpass{flex-basis:100%;white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;min-height:36px;padding:0 12px;border-radius:9px;border:1px dashed rgba(122,84,24,.6);background:rgba(201,164,90,.14);color:#5a3a14;font:500 12.5px "IBM Plex Sans KR",sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
 #cpass b{font:700 13px "Hahmlet",serif;color:#7a4a10;padding:3px 9px;border-radius:99px;background:rgba(255,248,230,.8);border:1px solid rgba(122,84,24,.35)}
@@ -1973,7 +1974,7 @@ const TRACKS=[
  {n:'골목 브라스',g:'펑크',up:'funk',bpm:98,meter:4,key:'major',swing:0,inst:'ep',seed:2203,col:'#ffd060',d:'골목 끝까지 울리는 브라스 섹션',prog:ch('C7 C7 F7 C7 G7 F7 C7 G7')},
  {n:'경매장 슬랩',g:'펑크',up:'funk',bpm:112,meter:4,key:'minor',swing:0,inst:'ep',seed:2204,col:'#c03ac0',d:'낙찰봉 소리에 맞춰 튀는 슬랩 베이스',prog:ch('Am7 Am7 D9 D9 Am7 Am7 E7 D9')},
  {n:'반짝 구두',g:'펑크',up:'funk',bpm:116,meter:4,key:'major',swing:0,inst:'ep',seed:2205,col:'#40d0ff',d:'광낸 구두로 미끄러지는 디스코 펑크',prog:ch('Gm7 C9 Gm7 C9 Ebmaj7 D7 Gm7 C9')},
- {n:'마지막 무대',g:'보컬 소울',up:'vocal',gift:1,bpm:70,meter:4,key:'major',swing:0,inst:'vox',seed:1000,col:'#f0d060',d:'한 번도 발매되지 않은 전설의 보컬. 숨소리까지 금빛인 소울 발라드',prog:ch('Cmaj7 Am7 Dm7 G7 Em7 A7 Dm7 G7')},
+ {n:'마지막 무대',g:'퍼플 펑크 소울',up:'purple',voxUp:12,gift:1,bpm:108,meter:4,key:'minor',swing:0,inst:'vox',seed:1000,col:'#8a3ad0',d:'보라빛 조명 아래 가성으로 울부짖는 전설의 보컬. 드럼 머신, 신스 브라스, 기타가 뒤엉킨 미발매 마스터',prog:ch('Dm7 G7 Dm7 G7 Bbmaj7 A7 Dm7 A7')},
  {n:'1980 · 들꽃 포크',g:'1980년대 포크',up:'folk',gift:1,bpm:96,meter:4,key:'major',swing:0,inst:'ep',seed:1980,col:'#7ab070',d:'통기타와 하모니카 같은 노래. 한 시대를 울린 포크 전설의 초판',prog:ch('G D Em C G D C D')},
  {n:'색면의 시간',g:'앰비언트 재즈',gift:1,bpm:62,meter:4,key:'minor',swing:0,inst:'ep',seed:1010,col:'#c8402a',d:'색면 추상 열 점을 모두 모은 사람에게만 주어지는 판',prog:ch('Am9 Fmaj7 Dm9 Em7 Am9 Fmaj7 Bm7b5 E7')},
  {n:'1947 · 달빛 무도회',g:'1940년대 빅밴드',up:'bigband',rare:1,bpm:156,meter:4,key:'major',swing:1,inst:'pno',seed:1947,col:'#e8c060',d:'금박 라벨의 SP판. 관악기와 피아노가 함께 춤춘다. 판매가 +25%',prog:ch('C Am7 Dm7 G7 Em7 A7 Dm7 G7')}];
@@ -1996,7 +1997,7 @@ function note(t,m,v,dur,kind){if(!MB)return;const f=hz(m);const g=AC.createGain(
   [o1,o2,o3].forEach(o=>{o.start(t);o.stop(t+dur+1)})}
  else if(kind==='ep'){const c=AC.createOscillator(),mo=AC.createOscillator(),mg=AC.createGain();c.type='sine';c.frequency.value=f;mo.type='sine';mo.frequency.value=f;mg.gain.setValueAtTime(f*1.6,t);mg.gain.exponentialRampToValueAtTime(f*.08,t+.5);mo.connect(mg).connect(c.frequency);c.connect(g);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.3,t+.004);g.gain.exponentialRampToValueAtTime(v*.12,t+.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur+1.1);c.start(t);mo.start(t);c.stop(t+dur+1.2);mo.stop(t+dur+1.2)}
- else if(kind==='vox'){const o=AC.createOscillator(),o2=AC.createOscillator(),vb=AC.createOscillator(),vg=AC.createGain();o.type='sawtooth';o2.type='sawtooth';o.frequency.value=f;o2.frequency.value=f*1.004;vb.frequency.value=5.2;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f*.014,t+Math.min(.5,dur*.6));vb.connect(vg);vg.connect(o.frequency);vg.connect(o2.frequency);
+ else if(kind==='vox'){const f0=f*(mTr&&mTr.voxUp?2:1);const o=AC.createOscillator(),o2=AC.createOscillator(),vb=AC.createOscillator(),vg=AC.createGain();o.type='sawtooth';o2.type='sawtooth';o.frequency.setValueAtTime(f0*.97,t);o.frequency.linearRampToValueAtTime(f0,t+.06);o2.frequency.value=f0*1.004;vb.frequency.value=5.6;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f0*.016,t+Math.min(.45,dur*.6));if(mTr&&mTr.voxUp){const br=AC.createBufferSource();br.buffer=wn();const bf=AC.createBiquadFilter();bf.type='bandpass';bf.frequency.value=f0*3;bf.Q.value=1.5;const bg=AC.createGain();bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(v*.05,t+.05);bg.gain.exponentialRampToValueAtTime(.0001,t+dur+.2);br.connect(bf).connect(bg).connect(g);br.start(t,Math.random()*.5);br.stop(t+dur+.25)}vb.connect(vg);vg.connect(o.frequency);vg.connect(o2.frequency);
   const vw=[[730,1090,2440],[570,840,2410],[530,1840,2480],[660,1700,2400]][(m+Math.round(t*2))%4];const mix=AC.createGain();mix.gain.value=1.6;vw.forEach((ff,k)=>{const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=ff;bp.Q.value=[5,7,9][k];const gg=AC.createGain();gg.gain.value=[1,.55,.25][k];o.connect(bp);o2.connect(bp);bp.connect(gg).connect(mix)});const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3600;mix.connect(lp).connect(g);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.55,t+.09);g.gain.setValueAtTime(v*.5,t+Math.max(.1,dur*.85));g.gain.exponentialRampToValueAtTime(.0001,t+dur+.3);[o,o2,vb].forEach(x=>{x.start(t);x.stop(t+dur+.35)})}
  else if(kind==='gtr'){const o=AC.createOscillator(),o2=AC.createOscillator(),lp=AC.createBiquadFilter();o.type='sawtooth';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2.003;lp.type='lowpass';lp.Q.value=.7;lp.frequency.setValueAtTime(Math.min(8000,f*7),t);lp.frequency.exponentialRampToValueAtTime(Math.max(200,f*1.1),t+.45);o.connect(lp);o2.connect(lp);lp.connect(g);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.13,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.6);o.start(t);o2.start(t);o.stop(t+dur+.7);o2.stop(t+dur+.7)}
@@ -2020,6 +2021,11 @@ function upBar(tr,bar,t0,beat,root,q,nxt,fade,sw,sec){const st=tr.up,M=tr.meter,
  const ch3=[mid(0),mid(1),mid(2)];const sh=b=>b%1?sw:0;
  if(st==='boogie'){const pat=[0,4,7,9,10,9,7,4];pat.forEach((iv,k)=>note(t0+k*beat*.5+sh(k*.5),36+root+iv,.42*f,beat*.45,'pno'));if(!intro)[1,3].forEach(b=>ch3.forEach(m=>note(t0+b*beat,m+(q.length>3?0:0),.2*f,beat*.3,'pno')));if(!intro&&bar%2)ch3.forEach(m=>note(t0+2.5*beat+sw,m+12,.14*f,beat*.25,'pno'));
   for(let b=0;b<M;b++){hat(t0+b*beat,.7*f);hat(t0+b*beat+beat*.5+sw,.45*f);if(b%2===0)kick(t0+b*beat,.7*f);else if(!intro)snare(t0+b*beat,.55*f)}}
+ else if(st==='purple'){const sx=beat/4;
+  [[0,0,.6],[3,12,.4],[6,0,.45],[8,0,.55],[10,10,.4],[11,12,.35],[14,7,.45]].forEach(([k,iv,v])=>note(t0+k*sx,36+root+iv,v*f,sx*1.5,'bass'));
+  if(!intro){[[2,.5],[7,.45],[10,.5]].forEach(([k,v])=>ch3.forEach((m,i)=>note(t0+k*sx,m+(i===0?12:0),v*f,sx*1.2,'brass')));ch3.forEach(m=>note(t0,m-12,.4*f,beat*M*.95,'pad'));
+   if(bar%2)[[13,0],[14,2],[15,4]].forEach(([k,d])=>note(t0+k*sx,60+tones[0]+d+12,.18*f,sx*.9,'gtr'))}
+  for(let k=0;k<16;k++){hat(t0+k*sx,(k%4===2?.45:.22)*f,k===6);if(k===0||k===6||k===8)kick(t0+k*sx,.75*f);if((k===4||k===12)&&!intro){snare(t0+k*sx,.75*f);snare(t0+k*sx+.012,.35*f);hat(t0+k*sx,.6*f,true)}}}
  else if(st==='vocal'){note(t0,36+root,.4*f,beat*M*.95,'bass');ch3.forEach(m=>note(t0,m-12,.35*f,beat*M*.95,'pad'));for(let e=0;e<8;e++)note(t0+e*beat*.5,ch3[[0,1,2,1][e%4]]+(e>3?12:0),.16*f,beat*.9,'pno');
   if(!intro){for(let b=0;b<M;b++){kick(t0+b*beat,(b%2?0:.35)*f);if(b%2)snare(t0+b*beat,.22*f);hat(t0+b*beat+beat*.5,.25*f)}}}
  else if(st==='citypop'){const bp=[[0,0,.5],[.75,0,.3],[1.5,12,.4],[2,7,.45],[2.75,10,.3],[3.5,12,.35]];bp.forEach(([b,iv,v])=>note(t0+b*beat,36+root+iv,v*f,beat*.4,'bass'));
@@ -2082,9 +2088,9 @@ function sweepTick(dt){if(sweepT<0)return;sweepT+=dt;const k=sweepT/1.8;if(k>=1)
 function dropLP(){S.fin=(S.fin||0)+1;const left=[...TRACKS.keys()].filter(i=>!S.lps.includes(i)&&!TRACKS[i].rare&&!TRACKS[i].gift);if(!left.length)return;if(!(S.fin===2||S.fin===6||Math.random()<.14))return;
  const ups=left.filter(k=>TRACKS[k].up);const i=(S.fin===2&&ups.length?ups:left)[Math.random()*(S.fin===2&&ups.length?ups:left).length|0];S.lps.push(i);save();setTimeout(()=>{sfx.legend();const t=TRACKS[i];const box=$('#notes');const el=document.createElement('div');el.className='nt gold';el.innerHTML=`<span style="width:44px;height:44px;flex:none">${disc(t.col,true)}</span><div class="nb"><b>LP 발견!</b><span>물건 속에서 「${t.n}」(${t.g})가 나왔습니다</span></div><button class="sm pri">틀기</button>`;
   el.querySelector('button').onclick=()=>{el.remove();audio();mOn=true;musPlay(i)};box.prepend(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),450)},9000);renderLP()},1800)}
-function renderLPList(){$('#lpl').innerHTML=`<div class="lph">내 LP <small>닦다 보면 물건 속에서 나옵니다</small></div>`+S.lps.map(i=>`<button class="lpr ${i===S.lp?'on':''}" data-lp="${i}">${disc(TRACKS[i].col,i===S.lp&&mOn)}<span><b>${TRACKS[i].n}</b><small>${TRACKS[i].g} · ${TRACKS[i].d}</small></span></button>`).join('')}
+function renderLPList(){$('#lpl').innerHTML=`<div class="lph">내 LP <small>닦다 보면 물건 속에서 나옵니다</small></div>`+[...S.lps].sort((a,b)=>((TRACKS[b].gift||TRACKS[b].rare)?1:0)-((TRACKS[a].gift||TRACKS[a].rare)?1:0)).map(i=>`<button class="lpr ${i===S.lp?'on':''} ${TRACKS[i].gift||TRACKS[i].rare?'sp':''}" data-lp="${i}">${disc(TRACKS[i].col,i===S.lp&&mOn)}<span><b>${TRACKS[i].n}</b><small>${TRACKS[i].g} · ${TRACKS[i].d}</small></span></button>`).join('')}
 $('#lpp').onclick=()=>{audio();musInit();if(!mTr)musPlay(S.lp);else musToggle()};$('#lpn').onclick=()=>{audio();musPlay(pickNext())};
-$('#lpd').onclick=()=>{const l=$('#lpl');l.classList.toggle('on');if(l.classList.contains('on'))renderLPList()};
+const lpOpen=()=>{const l=$('#lpl');l.classList.toggle('on');if(l.classList.contains('on'))renderLPList()};$('#lpd').onclick=lpOpen;$('#lplb').onclick=lpOpen;document.querySelector('#lp .lpi').onclick=lpOpen;document.querySelector('#lp .lpi').style.cursor='pointer';
 $('#lpl').addEventListener('click',e=>{const b=e.target.closest('[data-lp]');if(!b)return;audio();mOn=true;musPlay(+b.dataset.lp);$('#lpl').classList.remove('on')});
 
 
