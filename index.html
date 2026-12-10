@@ -418,6 +418,9 @@ body.cut #hud,body.cut #topr,body.cut #card,body.cut #tray,body.cut #lp,body.cut
 #curtain .cl::after,#curtain .cr::after{content:"";position:absolute;bottom:0;left:0;right:0;height:16px;background:repeating-linear-gradient(90deg,#c9a24a 0 6px,#8a5e1c 6px 8px);box-shadow:0 -2px 8px rgba(0,0,0,.4)}
 #curtain .val{position:absolute;left:0;right:0;top:0;height:9vh;background:repeating-linear-gradient(90deg,#6a1018 0,#a02228 4%,#6a1018 8%),linear-gradient(180deg,#3a060a,#7a141c);background-blend-mode:multiply;border-bottom:6px solid #c9a24a;box-shadow:0 8px 24px rgba(0,0,0,.6);border-radius:0 0 50% 50%/0 0 30% 30%;transition:transform 2.4s .3s cubic-bezier(.65,0,.25,1)}
 #curtain.open .cl{transform:translateX(-96%) scaleX(.35)}#curtain.open .cr{transform:translateX(96%) scaleX(.35)}#curtain.open .val{transform:translateY(-110%)}
+/* UX: 창이 열려 있으면 튜토리얼 말풍선은 숨기고, 알림은 창 제목을 가리지 않게 아래로 */
+body:has(.mdl.on) #coach,body:has(#shop.on) #coach,body:has(#home.on) #coach,body:has(#pause.on) #coach,body:has(#help.on) #coach,body:has(#drawer.on) #coach,body:has(.mdl.on) #ring,body:has(#shop.on) #ring,body:has(#home.on) #ring,body:has(#pause.on) #ring{display:none!important}
+body:has(.mdl.on) #toast,body:has(#shop.on) #toast,body:has(#home.on) #toast,body:has(#drawer.on) #toast{top:auto;bottom:96px;z-index:40}
 #cutbox{position:fixed;inset:0;pointer-events:none;z-index:14}#cutbox .lb{position:absolute;left:0;right:0;height:0;background:#050302;transition:height .9s cubic-bezier(.2,.8,.2,1)}#cutbox .t{top:0}#cutbox .b{bottom:0}
 #cutbox.on .lb{height:11vh}#cutbox .cap{position:absolute;left:0;right:0;bottom:15vh;text-align:center;opacity:0;transform:translateY(10px);transition:opacity 1s 2.2s,transform 1s 2.2s;color:#f0d38a}
 #cutbox.on .cap{opacity:1;transform:none}#cutbox .cap small{display:block;font:500 14px "IBM Plex Sans KR",sans-serif;letter-spacing:.3em;color:#d8c4a0;margin-bottom:8px}#cutbox .cap b{font:700 44px "Hahmlet",serif;text-shadow:0 4px 24px rgba(0,0,0,.7)}
@@ -1177,25 +1180,33 @@ function genDirt(inst,specs,size,R){
    for(let i=0;i<18;i++){c.fillStyle=R()<.5?'rgba(200,140,80,.6)':'rgba(40,20,8,.6)';c.beginPath();c.arc(cx+(R()-.5)*cr*1.2,cy+(R()-.5)*cr*1.2,1+R()*cr*.12,0,7);c.fill()}}c.restore()}});
  return L}
 const HS=128;
-// 삼각형 단위 가시성: 26+34 방향에서 실제로 보이는 삼각형만 '닦을 곳'으로 친다(표본 구멍이 생기지 않음)
-function visMask(meshes,inner,cm,hinges){const N=360,rt=new THREE.WebGLRenderTarget(N,N),sc=new THREE.Scene(),buf=new Uint8Array(N*N*4);
+// 텍셀 단위 가시성: 60방향에서 깊이 지도를 찍고, 텍스처 공간에서 텍셀마다 '그 방향에서 가려지지 않았는지'를 비교한다.
+// 블록이 맞닿은 면·안쪽에 묻힌 면은 어느 방향에서도 가려지므로 닦을 곳에서 빠진다.
+function visMask(meshes,inner,cm,hinges){const N=512,VS=256;
+ const drt=new THREE.WebGLRenderTarget(N,N);drt.depthTexture=new THREE.DepthTexture(N,N);drt.depthTexture.type=THREE.UnsignedIntType;
+ const urt=new THREE.WebGLRenderTarget(VS,VS);const sc=new THREE.Scene();
  (hinges||[]).forEach(h=>h.grp.rotation[h.ax]=h.a);
- const mat=new THREE.ShaderMaterial({vertexShader:'attribute vec3 tid;varying vec3 vI;varying vec3 vN;void main(){vI=tid;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vI;varying vec3 vN;void main(){float f=gl_FrontFacing?vN.z:-vN.z;gl_FragColor=vec4(vI,f>.22?1.:0.);}',side:THREE.DoubleSide});
- const g=new THREE.Group(),tris=[];let base=1;
- meshes.forEach(m=>{m.updateMatrix();const ng=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();const n=ng.attributes.position.count/3|0;const id=new Float32Array(n*9);
-  for(let t=0;t<n;t++){const k=base+t,r=(k&255)/255,gg=((k>>8)&255)/255,b=((k>>16)&255)/255;for(let v=0;v<3;v++){id[t*9+v*3]=r;id[t*9+v*3+1]=gg;id[t*9+v*3+2]=b}}
-  ng.setAttribute('tid',new THREE.BufferAttribute(id,3));tris.push({ng,b0:base,n});base+=n;
-  const c=new THREE.Mesh(ng,mat);c.matrixAutoUpdate=false;const hg=(hinges||[]).find(h=>h.grp===m.parent);if(hg){hg.grp.updateMatrix();c.matrix.multiplyMatrices(hg.grp.matrix,m.matrix)}else c.matrix.copy(m.matrix);g.add(c)});
- g.scale.copy(inner.scale);g.position.copy(inner.position);sc.add(g);
- const cam=new THREE.OrthographicCamera(-.75,.75,.75,-.75,.01,10),prevC=new THREE.Color();renderer.getClearColor(prevC);const prevA=renderer.getClearAlpha();renderer.setClearColor(0x000000,0);
- const seen=new Uint8Array(base+1);const dirs=[];for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)if(x||y||z)dirs.push(new THREE.Vector3(x,y,z).normalize());for(let i=0;i<34;i++){const yy=1-(i+.5)/34*2,r=Math.sqrt(1-yy*yy),a=i*2.39996;dirs.push(new THREE.Vector3(Math.cos(a)*r,yy,Math.sin(a)*r))}
- for(const d of dirs){cam.position.copy(d).multiplyScalar(3);const pole=Math.abs(d.y)>.98;cam.up.set(pole?1:0,pole?0:1,0);cam.lookAt(0,0,0);cam.updateMatrixWorld();
-  renderer.setRenderTarget(rt);renderer.clear();renderer.render(sc,cam);renderer.readRenderTargetPixels(rt,0,0,N,N,buf);
-  for(let i=0;i<N*N;i++){if(buf[i*4+3]<128)continue;const k=buf[i*4]|(buf[i*4+1]<<8)|(buf[i*4+2]<<16);if(k<base)seen[k]=1}}
- renderer.setRenderTarget(null);renderer.setClearColor(prevC,prevA);rt.dispose();mat.dispose();(hinges||[]).forEach(h=>h.grp.rotation[h.ax]=0);
- const VS=256,mc=mkCanvas(VS),x=mc.getContext('2d',{willReadFrequently:true});x.fillStyle=x.strokeStyle='#fff';x.lineWidth=1.6;x.lineJoin='round';
- tris.forEach(({ng,b0,n})=>{const uv=ng.attributes.uv;for(let t=0;t<n;t++){if(!seen[b0+t])continue;x.beginPath();for(let v=0;v<3;v++){const q=t*3+v,u=uv.getX(q)*VS,w=(1-uv.getY(q))*VS;v?x.lineTo(u,w):x.moveTo(u,w)}x.closePath();x.fill();x.stroke()}ng.dispose()});
- const dd=x.getImageData(0,0,VS,VS).data,out=new Uint8Array(MS*MS),f=VS/MS;for(let y=0;y<VS;y++)for(let x2=0;x2<VS;x2++)if(dd[(y*VS+x2)*4+3]>40)out[(y/f|0)*MS+(x2/f|0)]=1;out.canvas=mc;return out}
+ const dmat=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});
+ const umat=new THREE.ShaderMaterial({uniforms:{uPV:{value:new THREE.Matrix4()},uDir:{value:new THREE.Vector3()},uD:{value:drt.depthTexture}},side:THREE.DoubleSide,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,transparent:true,
+  vertexShader:'uniform mat4 uPV;varying vec3 vP;varying vec3 vN;void main(){vec4 wp=modelMatrix*vec4(position,1.);vec4 cp=uPV*wp;vP=cp.xyz/cp.w;vN=normalize(mat3(modelMatrix)*normal);gl_Position=vec4(uv*2.-1.,0.,1.);}',
+  fragmentShader:'uniform sampler2D uD;uniform vec3 uDir;varying vec3 vP;varying vec3 vN;void main(){vec2 s=vP.xy*.5+.5;if(s.x<0.||s.y<0.||s.x>1.||s.y>1.)discard;float z=vP.z*.5+.5;float d=texture2D(uD,s).x;float f=abs(dot(normalize(vN),uDir));if(z>d+.0025||f<.2)discard;gl_FragColor=vec4(1.);}'});
+ const g=new THREE.Group(),cl=[];
+ meshes.forEach(m=>{m.updateMatrix();const c=new THREE.Mesh(m.geometry,dmat);c.matrixAutoUpdate=false;const hg=(hinges||[]).find(h=>h.grp===m.parent);if(hg){hg.grp.updateMatrix();c.matrix.multiplyMatrices(hg.grp.matrix,m.matrix)}else c.matrix.copy(m.matrix);c.frustumCulled=false;g.add(c);cl.push(c)});
+ g.scale.copy(inner.scale);g.position.copy(inner.position);sc.add(g);sc.updateMatrixWorld(true);
+ const cam=new THREE.OrthographicCamera(-.8,.8,.8,-.8,1,5),prevC=new THREE.Color();renderer.getClearColor(prevC);const prevA=renderer.getClearAlpha(),prevAuto=renderer.autoClear;renderer.setClearColor(0x000000,0);
+ renderer.setRenderTarget(urt);renderer.clear();
+ const dirs=[];for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)if(x||y||z)dirs.push(new THREE.Vector3(x,y,z).normalize());for(let i=0;i<34;i++){const yy=1-(i+.5)/34*2,r=Math.sqrt(1-yy*yy),a=i*2.39996;dirs.push(new THREE.Vector3(Math.cos(a)*r,yy,Math.sin(a)*r))}
+ for(const d of dirs){cam.position.copy(d).multiplyScalar(3);const pole=Math.abs(d.y)>.98;cam.up.set(pole?1:0,pole?0:1,0);cam.lookAt(0,0,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();
+  cl.forEach(c=>c.material=dmat);renderer.autoClear=true;renderer.setRenderTarget(drt);renderer.clear();renderer.render(sc,cam);
+  umat.uniforms.uPV.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);umat.uniforms.uDir.value.copy(d);
+  cl.forEach(c=>c.material=umat);renderer.autoClear=false;renderer.setRenderTarget(urt);renderer.render(sc,cam)}
+ const buf=new Uint8Array(VS*VS*4);renderer.readRenderTargetPixels(urt,0,0,VS,VS,buf);
+ renderer.setRenderTarget(null);renderer.autoClear=prevAuto;renderer.setClearColor(prevC,prevA);drt.depthTexture.dispose();drt.dispose();urt.dispose();dmat.dispose();umat.dispose();(hinges||[]).forEach(h=>h.grp.rotation[h.ax]=0);
+ // 1칸 넓혀(경계 한 줄이 남지 않게) 캔버스로
+ const vis=new Uint8Array(VS*VS);for(let r=0;r<VS;r++)for(let x=0;x<VS;x++)if(buf[(r*VS+x)*4]>10)vis[(VS-1-r)*VS+x]=1;
+ const mc=mkCanvas(VS),cx=mc.getContext('2d'),id=cx.createImageData(VS,VS),out=new Uint8Array(MS*MS),f=VS/MS;
+ for(let y=0;y<VS;y++)for(let x=0;x<VS;x++){let v=0;for(let dy=-1;dy<=1&&!v;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<VS&&Y<VS&&vis[Y*VS+X]){v=1;break}}if(v){id.data[(y*VS+x)*4+3]=255}if(vis[y*VS+x])out[(y/f|0)*MS+(x/f|0)]=1}
+ cx.putImageData(id,0,0);out.canvas=mc;return out}
 // 안 보이는 곳의 때는 처음부터 없앤다: 보이지 않는데 닦으라고 하는 일이 없도록
 function precleanHidden(cvs,mc,size){cvs.forEach(c=>{const g=c.getContext('2d');g.save();g.globalCompositeOperation='destination-in';g.imageSmoothingEnabled=true;g.drawImage(mc,0,0,size,size);g.restore()})}
 function uvMask(meshes){const mc=mkCanvas(MS),x=mc.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.strokeStyle='#fff';x.lineWidth=.6;
@@ -1469,7 +1480,7 @@ function card(){const inst=loc==='work'?benchInst():null;if(inst){const tp=docum
  else{tEl.textContent='감정 전';tEl.style.background='';$('#cname').textContent=inst.label||'정체 모를 물건';$('#cmeta').textContent='60% 이상 닦으면 정체가 드러납니다';$('#cdesc').textContent='';$('#cval').textContent=S.loupe?'≈ '+estTxt(inst.lucky&&inst.oid!=null?inst.oid:inst.id,inst.seed):'감정 불가'}
  const pct=inst.clean>=1?100:Math.min(99,Math.floor(inst.clean*100));$('#cbar').style.width=pct+'%';$('#cpct').textContent=pct+'%';$('#cpaid').textContent=inst.paid?won(inst.paid):'물려받은 물건';
  $('#clay').innerHTML=inst.clean>=1?`<span>티끌 하나 없습니다</span>`:(pullsLeft(inst)?`<span style="color:#8a4f10;font-weight:700">✋ 꾹 눌러 뽑을 것 ${pullsLeft(inst)}개</span>`:'')+layerInfo.map((x,i)=>x>0?`<span><i style="background:${LAYC[i]}"></i>${LAYN[i]} 남음</span>`:'').join('')+(cur&&cur.hinges&&cur.hinges.length&&inst.clean<1?`<button id="copen"><span>${cur.openT?'닫기':'열어서 안쪽 닦기'}</span><b>O</b></button>`:'')+(inst.clean>=.9&&!fin98&&!finishing&&!pullsLeft(inst)?`<button id="cpass"><span>장인에게 맡기고 마무리</span><b>₩50,000</b></button>`:'')+(fin98?`<span style="color:#8a4f10;font-weight:700">✦ 거의 다 됐습니다 · ${Math.max(1,Math.ceil((5000-(Date.now()-fin98))/1000))}초 뒤 마무리</span>`:'');
- const off=inst.off>Date.now(),ok=inst.clean>=1;$('#bsell').disabled=off||!ok;$('#bsell').textContent=!ok?'100% 닦아야 판매':off?'손님은 1분 뒤에':'손님 부르기'}
+ const off=inst.off>Date.now(),ok=inst.clean>=1;$('#bsell').disabled=off||!ok;$('#bsell').textContent=!ok?'다 닦으면 판매':off?'손님은 1분 뒤에':'손님 부르기'}
 $('#clay').addEventListener('click',e=>{if(e.target.closest('#copen')){toggleOpen();return}if(!e.target.closest('#cpass'))return;const inst=benchInst();if(!inst||inst.clean<.9||inst.clean>=1||finishing)return;if(S.money<50000){sfx.bad();toast('마무리 비용 ₩50,000이 모자랍니다');return}S.money-=50000;finishing=1;hud(true);sfx.coin();toast('손 닿지 않는 곳은 단골 장인에게 맡겼습니다 · ₩50,000');save()});
 function toggleOpen(){if(!cur||!cur.hinges||!cur.hinges.length||loc!=='work')return;cur.openT=cur.openT?0:1;audio();if(AC&&!muted){const t=AC.currentTime;for(let i=0;i<9;i++)grain(t+i*.035+Math.random()*.01,280+i*25+Math.random()*60,9,.03,.05);hit(t+(cur.openT?.32:.3),cur.openT?420:260,'wood',.12,.12)}card()}
 let lamp=false;
