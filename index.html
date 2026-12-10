@@ -347,7 +347,7 @@ body.op #pz,body.op #hud,body.op #dock,body.op #nz,body.op #empty,body.op #hint,
 <div id="home"><div id="hmb" class="shb2"><header><div><div class="plq">이사<small>가게를 키우면 새 장터가 열립니다</small></div></div><div class="wal">지갑<b id="hmm"></b></div></header><button id="hmx" class="shx2" aria-label="닫기">×</button><div class="cards" id="hmc" style="margin-top:16px"></div></div></div>
 <style>
 #home{position:fixed;inset:0;display:none;place-items:center;background:rgba(8,5,3,.62);backdrop-filter:blur(3px);z-index:14;padding:12px}#home.on{display:grid}
-.shb2{position:relative;width:min(860px,100%);max-height:calc(100vh - 24px);overflow:auto;border-radius:18px;padding:22px 24px 24px;color:#f3e6c8;background:radial-gradient(ellipse at 50% -10%,#4a3550,#20142a 62%,#140c1a);box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 0 0 1px #c9a45a,inset 0 0 0 7px #1a1022,inset 0 0 0 8px rgba(201,164,90,.45)}
+.shb2{position:relative;width:min(860px,100%);max-height:calc(100vh - 24px);overflow:auto;border-radius:18px;padding:22px 24px 24px;color:#f3e6c8;background:radial-gradient(ellipse at 50% -10%,#4a3220,#22160c 62%,#150d07);box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 0 0 1px #c9a45a,inset 0 0 0 7px #1a1008,inset 0 0 0 8px rgba(201,164,90,.45)}
 .shb2 header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 40px 14px 4px;border-bottom:1px solid rgba(201,164,90,.35)}
 .shx2{position:absolute;right:16px;top:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,164,90,.6);background:rgba(0,0,0,.25);color:#f0d38a;font-size:20px;line-height:1}
 #hmc .icn{background:radial-gradient(circle at 50% 38%,#5a4466,#1a1022 75%)}
@@ -372,6 +372,7 @@ body.op #pz,body.op #hud,body.op #dock,body.op #nz,body.op #empty,body.op #hint,
 <style>
 #nz .tslot{position:relative}#nz .tslot .tsn{position:absolute;left:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:#2a1906;color:#f0d38a;font:700 11px/18px "Hahmlet",serif;text-align:center;border:1px solid rgba(240,211,138,.6)}#nz .tslot:not(.on){opacity:.72}
 .eq2{display:flex;gap:6px}.eq2 .buy{flex:1;font-size:12.5px}
+#db .sm.del{background:none;border-color:rgba(160,60,40,.35);color:#a04a30;margin-left:4px}#db .sm.del:hover{border-color:#b04a30;background:rgba(176,74,48,.08)}#db .sm.del.arm{background:#a83a28;border-color:#7a2414;color:#fff6e8}
 #card .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}#card .btns .btn{font-size:12.5px;padding:0 6px;white-space:nowrap;min-width:0}
 #cpass{flex-basis:100%;white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;min-height:36px;padding:0 12px;border-radius:9px;border:1px dashed rgba(122,84,24,.6);background:rgba(201,164,90,.14);color:#5a3a14;font:500 12.5px "IBM Plex Sans KR",sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
 #cpass b{font:700 13px "Hahmlet",serif;color:#7a4a10;padding:3px 9px;border-radius:99px;background:rgba(255,248,230,.8);border:1px solid rgba(122,84,24,.35)}
@@ -382,15 +383,23 @@ body.op #pz,body.op #hud,body.op #dock,body.op #nz,body.op #empty,body.op #hint,
 
 <div id="disp" class="mdl"><div class="shb2" style="width:min(820px,96vw)"><header><div><div class="plq">진열실<small>걸고 놓은 만큼 명성이 오릅니다</small></div></div><div class="wal">진열 명성<b id="dsv"></b></div></header><button class="shx2" id="dsx" aria-label="닫기">×</button><div id="dsc"></div></div></div>
 <style>
-#dsc{margin-top:14px;display:flex;flex-direction:column;gap:18px;max-height:68vh;overflow:auto;padding-right:4px}
-.dsh{display:flex;align-items:baseline;justify-content:space-between;font:600 15px "Hahmlet",serif;color:#f0d38a;margin-bottom:8px}.dsh small{font:12px "IBM Plex Sans KR";color:#a8957a}
-.dsg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.dsg.lp{grid-template-columns:repeat(2,minmax(0,170px))}
-.dss{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;padding:10px 8px;border-radius:12px;border:1px solid rgba(201,164,90,.4);background:rgba(255,255,255,.05);color:#f1e1c0;cursor:pointer;text-align:center;transition:.15s}
-.dss:hover{border-color:#f0d38a;background:rgba(240,211,138,.1)}
-.dss.empty{border:2px dashed rgba(240,211,138,.4);background:none;color:#c9a45a}.dss.empty b{font:300 34px/1 serif}.dss.empty span{font:12px "IBM Plex Sans KR"}
-.dss.lock{border:1px dashed rgba(255,255,255,.12);color:#6a5a44;cursor:default;background:rgba(0,0,0,.15)}.dss.lock:hover{background:rgba(0,0,0,.15);border-color:rgba(255,255,255,.12)}
-.dss img,.dss svg{width:76px;height:76px}.dss .nm{font:600 13px/1.3 "Hahmlet",serif}.dss .vv{font:11.5px "IBM Plex Sans KR";color:#a8957a}
-.dss .dn{position:absolute;right:6px;top:6px;font:11px "IBM Plex Sans KR";padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.4);color:#d8c4a0;opacity:0;transition:.15s}.dss:hover .dn{opacity:1}
+#disp .shb2{background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 7px),linear-gradient(180deg,#3a2818,#241709 70%,#1a1006);box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 0 0 1px #c9a45a,inset 0 0 0 6px #1a1008,inset 0 0 0 7px rgba(201,164,90,.35)}
+#dsc{margin-top:16px;display:flex;flex-direction:column;gap:22px;max-height:68vh;overflow:auto;padding:2px 4px 4px 2px}
+.dsh{display:flex;align-items:center;gap:12px;margin-bottom:10px;font:600 13px "IBM Plex Sans KR";letter-spacing:.28em;color:#d9b866}
+.dsh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,164,90,.55),transparent)}.dsh small{order:3;font:12px "IBM Plex Sans KR";letter-spacing:0;color:#9a8664}
+.dsg{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.dsg.lp{grid-template-columns:repeat(2,minmax(0,180px))}
+.dss{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:158px;padding:14px 10px 12px;border-radius:3px;border:0;cursor:pointer;text-align:center;color:#3a2614;
+ background:linear-gradient(180deg,#f3ead6,#e4d6b8);box-shadow:inset 0 0 0 7px #ebe0c8,inset 0 0 0 8px rgba(122,84,24,.28),inset 0 2px 6px rgba(80,50,20,.25),0 6px 14px rgba(0,0,0,.45);transition:transform .15s,box-shadow .15s}
+.dss:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 7px #ebe0c8,inset 0 0 0 8px rgba(122,84,24,.45),inset 0 2px 6px rgba(80,50,20,.25),0 10px 20px rgba(0,0,0,.5)}
+.dss img,.dss svg{width:72px;height:72px;padding:3px;background:#fff8ea;box-shadow:0 0 0 2px #b8913f,0 0 0 3px #6a4a18,0 3px 8px rgba(60,30,8,.35)}
+.dss[data-t=cur] img{box-shadow:0 3px 8px rgba(60,30,8,.3);background:radial-gradient(circle at 50% 40%,#fffaf0,#e8dcc0)}.dss[data-t=cur]::after{content:"";position:absolute;left:18%;right:18%;bottom:7px;height:5px;border-radius:2px;background:linear-gradient(180deg,#8a6a3a,#4a3218)}
+.dss[data-t=lp] svg{background:none;box-shadow:none;border-radius:50%}
+.dss .nm{font:600 13px/1.3 "Hahmlet",serif;color:#2b1d10}.dss .vv{font:11.5px "IBM Plex Sans KR";color:#7a5a30}
+.dss .dn{position:absolute;right:10px;top:10px;font:500 11px "IBM Plex Sans KR";padding:2px 8px;border-radius:99px;background:#3a2210;color:#f0d38a;opacity:0;transition:.15s}.dss:hover .dn{opacity:1}
+.dss.empty{background:linear-gradient(180deg,#e9dfc8,#d8c9a8);color:#8a6a3a}.dss.empty::before{content:"";position:absolute;inset:16px;border:1.5px dashed rgba(122,84,24,.45);border-radius:2px}
+.dss.empty b{font:300 30px/1 "Hahmlet",serif;color:#9a7a44}.dss.empty span{font:500 12px "IBM Plex Sans KR";color:#7a5a30}.dss.empty:hover{background:linear-gradient(180deg,#f3ead6,#e2d4b4)}
+.dss.lock{cursor:default;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(201,164,90,.15);color:#7a6a50;font:12px/1.5 "IBM Plex Sans KR"}.dss.lock:hover{transform:none}
+#pick .shb2{background:linear-gradient(180deg,#3a2818,#1e1308)}.pkr{border-radius:6px!important}
 @media(max-width:640px){.dsg{grid-template-columns:repeat(3,1fr)}}
 </style>
 <div id="pick" class="mdl"><div class="shb2" style="width:min(560px,94vw)"><header><div><div class="plq" id="pkt">고르기<small>보관함에서 골라 진열합니다</small></div></div></header><button class="shx2" id="pkx" aria-label="닫기">×</button><div id="pkc" style="display:flex;flex-direction:column;gap:6px;margin-top:14px;max-height:56vh;overflow:auto"></div></div></div>
@@ -1585,7 +1594,7 @@ let panel=null,bookF=-1,bookSel=null;
 function openPanel(p){panel=p===panel?null:p;document.querySelectorAll('#dock [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===panel));$('#drawer').classList.toggle('on',!!panel);if(panel)renderPanel()}
 function renderPanel(){const db=$('#db');let t='',s='',h='';
  if(panel==='inv'){t='보관함';s=S.inv.length+'/'+capN()+' 칸'+(loc==='work'?' · 누르면 작업대에 올립니다':'');
-  h=S.inv.length?S.inv.map(i=>{const v=ITEMS[i.id];return`<div class="li">${thImg(i.id,i.rev?'':'dirty')}<div class="lt"><b>${i.rev?`<span class="dot" style="background:${TIERS[v.tier].c}"></span>`:''}${esc(i.rev?v.name:i.label)}${i.mo?'<span class="tg m">곰팡이</span>':''}${i.cr?'<span class="tg c">딱지</span>':''}</b><span>세척 ${i.clean>=1?100:Math.min(99,i.clean*100|0)}% · ${i.rev?'≈ '+won(v.value*mult(i.clean)*bonusOf(i)):'감정 전'}</span></div><button class="sm ${i.uid===S.bench?'':'pri'}" data-bench="${i.uid}" ${i.uid===S.bench||loc!=='work'?'disabled':''}>${i.uid===S.bench?'작업 중':'올리기'}</button></div>`}).join(''):'<p class="note">보관함이 비었습니다.</p>'}
+  h=S.inv.length?S.inv.map(i=>{const v=ITEMS[i.id];return`<div class="li">${thImg(i.id,i.rev?'':'dirty')}<div class="lt"><b>${i.rev?`<span class="dot" style="background:${TIERS[v.tier].c}"></span>`:''}${esc(i.rev?v.name:i.label)}${i.mo?'<span class="tg m">곰팡이</span>':''}${i.cr?'<span class="tg c">딱지</span>':''}</b><span>세척 ${i.clean>=1?100:Math.min(99,i.clean*100|0)}% · ${i.rev?'≈ '+won(v.value*mult(i.clean)*bonusOf(i)):'감정 전'}</span></div><button class="sm ${i.uid===S.bench?'':'pri'}" data-bench="${i.uid}" ${i.uid===S.bench||loc!=='work'?'disabled':''}>${i.uid===S.bench?'작업 중':'올리기'}</button><button class="sm del" data-del="${i.uid}" title="보관함에서 버리기">버리기</button></div>`}).join(''):'<p class="note">보관함이 비었습니다.</p>'}
  else if(panel==='book'){const got=Object.keys(S.col).length;t='골동품 도감';s=`${got}/${ITEMS.length} 수집 · 판매 ${S.sold}건 · 누적 매출 ${won(S.earned)}`;
   const selV=bookSel!=null?ITEMS[bookSel]:null;
   h=`<div class="fl"><button data-f="-1" class="${bookF<0?'on':''}">전체</button>${TIERS.map((T,i)=>`<button data-f="${i}" class="${bookF===i?'on':''}"><span class="dot" style="background:${T.c}"></span>${T.n} ${ITEMS.filter(x=>x.tier===i&&S.col[x.id]).length}/${BYTIER[i].length}</button>`).join('')}</div>
@@ -1593,6 +1602,8 @@ function renderPanel(){const db=$('#db');let t='',s='',h='';
   <div class="gr">${ITEMS.filter(x=>!x.hidden&&(bookF<0||x.tier===bookF)).map(x=>S.col[x.id]?`<button class="gc ${bookSel===x.id?'sel':''}" data-bk="${x.id}" title="${esc(x.name)}"><img data-th="${x.id}" src="${thumb(x.id)}" alt=""><i style="background:${TIERS[x.tier].c}"></i></button>`:`<button class="gc ${bookSel===x.id?'sel':''}" data-bk="${x.id}" title="미발견"><img class="th sil" style="width:100%;height:100%;background:none;box-shadow:none" data-th="${FIRST[x.a]}" src="${thumb(FIRST[x.a])}" alt=""></button>`).join('')}</div>`}
  $('#dt').textContent=t;$('#ds').textContent=s;db.innerHTML=h}
 $('#db').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.del!=null){const uid=+b.dataset.del;if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='정말 버릴까요?';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='버리기'}},2600);return}
+  const it=S.inv.find(x=>x.uid===uid);if(!it)return;if(S.bench===uid){dispose();S.bench=null}live.delete(uid);S.inv=S.inv.filter(x=>x!==it);sfx.bad();toast(`<b>${esc(it.rev?ITEMS[it.id].name:it.label)}</b>을(를) 버렸습니다`);hud(true);card();save();renderPanel();return}
  if(b.dataset.bench!=null){setBench(+b.dataset.bench);openPanel(null)}
  else if(b.dataset.f!=null){bookF=+b.dataset.f;renderPanel()}
  else if(b.dataset.bk!=null){bookSel=+b.dataset.bk;renderPanel()}});
