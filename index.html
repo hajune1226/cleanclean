@@ -369,12 +369,22 @@ body.op #pz,body.op #hud,body.op #dock,body.op #nz,body.op #empty,body.op #hint,
 </style>
 <style>#oname,#pzname{min-height:44px;border-radius:10px;border:1px solid rgba(240,211,138,.45);background:rgba(0,0,0,.35);color:#f6e2b8;font:16px "Hahmlet",serif;padding:0 14px;width:200px;outline:none}#oname:focus,#pzname:focus{border-color:#f0d38a}#pzname{flex:1;width:auto}</style>
 <style>
+#nz .tslot{position:relative}#nz .tslot .tsn{position:absolute;left:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:#2a1906;color:#f0d38a;font:700 11px/18px "Hahmlet",serif;text-align:center;border:1px solid rgba(240,211,138,.6)}#nz .tslot:not(.on){opacity:.72}
+.eq2{display:flex;gap:6px}.eq2 .buy{flex:1;font-size:12.5px}
+#card .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}#card .btns .btn{font-size:12.5px;padding:0 6px;white-space:nowrap;min-width:0}
 #cpass{flex-basis:100%;white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;min-height:36px;padding:0 12px;border-radius:9px;border:1px dashed rgba(122,84,24,.6);background:rgba(201,164,90,.14);color:#5a3a14;font:500 12.5px "IBM Plex Sans KR",sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
 #cpass b{font:700 13px "Hahmlet",serif;color:#7a4a10;padding:3px 9px;border-radius:99px;background:rgba(255,248,230,.8);border:1px solid rgba(122,84,24,.35)}
 #cpass:hover{background:rgba(201,164,90,.26);border-style:solid}
 #copen{flex-basis:100%;white-space:nowrap;display:flex;align-items:center;justify-content:space-between;margin-top:6px;min-height:34px;padding:0 12px;border-radius:9px;border:1px solid rgba(70,45,20,.3);background:rgba(255,255,255,.45);color:#3a2410;font:500 12.5px "IBM Plex Sans KR",sans-serif;cursor:pointer}#copen b{font:600 11px "IBM Plex Sans KR";padding:2px 7px;border-radius:5px;border:1px solid rgba(70,45,20,.35);color:#6a4a2a}#copen:hover{background:rgba(255,255,255,.7)}
 </style>
 <div id="curtain"><div class="cl"></div><div class="cr"></div><div class="val"></div></div>
+<div id="goals" class="mdl"><div class="shb2" style="width:min(480px,94vw)"><header><div><div class="plq">가게 일지<small>하나씩 이루면 보상이 들어옵니다</small></div></div><div class="wal">달성<b id="gcount"></b></div></header><button class="shx2" id="gx" aria-label="닫기">×</button><ol id="glist"></ol></div></div>
+<style>#goal{position:fixed;left:108px;top:64px;z-index:6;max-width:min(360px,60vw);display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:rgba(20,12,6,.72);border:1px solid rgba(240,211,138,.3);color:#f1e1c0;font:500 12.5px "IBM Plex Sans KR";cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#goal:hover{border-color:#f0d38a}#goal i{font-style:normal;color:#c9a45a;font-size:11px}#goal em{font-style:normal;color:#f0d38a;font-weight:600}
+#glist{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:60vh;overflow:auto}#glist li{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04);color:#f1e1c0;font:14px "IBM Plex Sans KR"}#glist li.ok{color:#8a7a5e;text-decoration:line-through}#glist li span{color:#f0d38a}#glist em{font-style:normal;color:#f0d38a;font:600 13px "Hahmlet",serif}
+body.op #goal,body.cut #goal{visibility:hidden}</style>
+<button id="goal"></button>
+<div id="pick" class="mdl"><div class="shb2" style="width:min(560px,94vw)"><header><div><div class="plq" id="pkt">고르기<small>보관함에서 골라 진열합니다</small></div></div></header><button class="shx2" id="pkx" aria-label="닫기">×</button><div id="pkc" style="display:flex;flex-direction:column;gap:6px;margin-top:14px;max-height:56vh;overflow:auto"></div></div></div>
+<style>.pkr{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:10px;border:1px solid rgba(201,164,90,.3);background:rgba(255,255,255,.04);color:#f1e1c0;text-align:left;cursor:pointer}.pkr:hover{border-color:#f0d38a;background:rgba(240,211,138,.1)}.pkr img,.pkr svg{width:52px;height:52px;flex:none}.pkr b{display:block;font:600 15px "Hahmlet",serif}.pkr small{color:#a8957a;font-size:12px}</style>
 <div id="cutbox"><i class="lb t"></i><i class="lb b"></i><div class="cap"><small>오늘, 문을 엽니다</small><b id="cutn"></b></div></div>
 <style>
 body.cut #hud,body.cut #topr,body.cut #card,body.cut #tray,body.cut #lp,body.cut #nz,body.cut #dock,body.cut #coach,body.cut #ring,body.cut #empty{visibility:hidden}
@@ -396,6 +406,7 @@ body.cut #hud,body.cut #topr,body.cut #card,body.cut #tray,body.cut #lp,body.cut
 #pzb .pzr .pbtn kbd{font:600 11px "IBM Plex Sans KR";padding:2px 7px;border-radius:5px;border:1px solid rgba(42,25,6,.4)}
 #pzb .pzr .pbtn.ghost{background:none;border-color:transparent;color:#a8957a;min-height:40px}#pzb .pzr .pbtn.ghost:hover{color:#f1e1c0}
 #pzb .ft{margin-top:6px!important;text-align:center}
+.pzvol{display:grid;gap:8px;padding:10px 4px 2px}.pzvol label{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:10px;font:500 13px "IBM Plex Sans KR";color:#d8c4a0}.pzvol input{accent-color:#f0d38a;width:100%}
 @media(max-width:640px){#pzb{grid-template-columns:1fr}#pzb .pzl{border-radius:14px 14px 0 0}#pzb .pzr{border-radius:0 0 14px 14px}#pzb .pzl::after{display:none}}
 
 #op .ttl{top:auto!important;bottom:calc(11vh + 70px);left:7vw!important;right:auto!important;align-items:flex-start!important;text-align:left;max-width:min(560px,86vw)}
@@ -459,7 +470,7 @@ body:has(.mdl.on) #toast,body:has(#shop.on) #toast,body:has(#home.on) #toast,bod
 #pring.hot{background:conic-gradient(#ff8a4a var(--p,0deg),rgba(20,12,6,.45) 0);animation:prh .12s infinite alternate}@keyframes prh{to{transform:scale(1.08)}}
 </style>
 <div id="pause"><div id="pzb"><div class="pzl"><div class="pzk">잠시 멈춤</div><div class="pzimg"><img id="pzsimg" alt=""></div><h2 id="pzshop"></h2><div class="pztt" id="pztt"></div><dl class="pzst" id="pzst"></dl><p id="pzi"></p></div>
-<div class="pzr"><button class="pbtn pri" id="pzc"><span>계속하기</span><kbd>P</kbd></button><button class="pbtn" id="pzh"><span>조작법 보기</span></button><button class="pbtn" id="pzs"><span>소리 끄기</span></button><button class="pbtn" id="pzsg"><span>간판 다시 만들기</span></button><button class="pbtn" id="pzr"><span>주인 이름 바꾸기</span></button><div id="pzn" style="display:none;gap:6px;margin-top:8px"><input id="pzname" maxlength="12" placeholder="새 이름"><button class="pbtn pri" id="pzok" style="margin:0;width:auto;padding:0 14px">저장</button></div><button class="pbtn ghost" id="pzt"><span>처음 화면으로</span></button><div class="ft">멈춘 동안에는 매물 시간도 멈춥니다</div></div></div></div>
+<div class="pzr"><button class="pbtn pri" id="pzc"><span>계속하기</span><kbd>P</kbd></button><button class="pbtn" id="pzh"><span>조작법 보기</span></button><button class="pbtn" id="pzs"><span>소리 끄기</span></button><button class="pbtn" id="pzsg"><span>간판 다시 만들기</span></button><button class="pbtn" id="pzr"><span>주인 이름 바꾸기</span></button><div id="pzn" style="display:none;gap:6px;margin-top:8px"><input id="pzname" maxlength="12" placeholder="새 이름"><button class="pbtn pri" id="pzok" style="margin:0;width:auto;padding:0 14px">저장</button></div><div class="pzvol"><label><span>음악</span><input type="range" id="vm" min="0" max="100"></label><label><span>효과음</span><input type="range" id="vs" min="0" max="100"></label></div><button class="pbtn ghost" id="pzt"><span>처음 화면으로</span></button><div class="ft">멈춘 동안에는 매물 시간도 멈춥니다</div></div></div></div>
 <div id="dp"><div id="dpb"></div></div>
 <div id="modal"><div id="mb"></div></div>
 <div id="help"><h4>조작법</h4><ol>
@@ -886,8 +897,31 @@ const UNIQ=[['crown','신라 황금 보관','gold','#f4d060','#3ab07a','scales',
  ['jar','백자 달항아리 「만월」','porcelain','#f8f4ea','#efe6d4','crackle','두 사발을 이어 붙인 자국이 허리에 남은 달항아리. 이보다 둥근 것은 없다는 평을 받았다.'],
  ['globe','혼천의 「천상열차」','bronze','#4a5a40','#e8c860','map','하늘의 별자리를 고리 여섯 겹으로 돌리는 천문 기구. 임금의 서재에서 사라진 지 이백 년 만에 나타났다.']].map(([key,name,mat,col,acc,pat,desc])=>{const ai=ARCH.findIndex(a=>a[0]===key);const T=TIERS[6];const h=(hash(name)%1000)/1000;const it={id:ITEMS.length,a:ai,key,an:ARCH[ai][1],em:ARCH[ai][2],name,tier:6,mat,col,acc,pat,desc,uniq:1,value:Math.round((T.min+(T.max-T.min)*h)/100)*100};ITEMS.push(it);return it});
 const RECORD={id:ITEMS.length,a:ARCH.findIndex(a=>a[0]==='record'),key:'record',an:'SP판',em:'💿',name:'금박 라벨 SP판',tier:5,mat:'paper',col:'#3a2a1a',acc:'#e8c060',pat:'stripes',desc:'1940년대에 찍은 SP판. 라벨에 금박으로 곡 이름이 박혀 있다.',hidden:1,value:3000000};ITEMS.push(RECORD);
+
+// ---- 색면 추상 시리즈 10점: 모두 모으면 LP 한 장 ----
+const CFP=[['#7a1a14','#c8402a','#e8a040','붉은 숨'],['#14203a','#2f5f9a','#9ac0e0','밤의 수면'],['#2a1a10','#6a3a1a','#d8a050','흙의 기억'],['#3a0a2a','#a02a6a','#f0a0c0','저녁의 장미'],['#0a2a1a','#2a7a4a','#c8e0a0','이끼와 빛'],['#1a1a1a','#3a3a3a','#e8e0d0','회색 침묵'],['#5a2a0a','#e07a1a','#f8e0a0','한낮의 사막'],['#10102a','#4a2a8a','#e8c060','보랏빛 종'],['#2a0a0a','#1a0a0a','#a01a1a','검은 불'],['#e8dcc0','#f0c040','#2a5aa0','마지막 여름']];
+ARCH.push(['cfield','색면 추상','🟥',[]]);const CF_A=ARCH.length-1;
+const CFIDS=CFP.map((c,i)=>{const T=TIERS[i<6?4:5],h=(hash('cf'+i)%1000)/1000;const it={id:ITEMS.length,a:CF_A,key:'cfield',an:'색면 추상',em:'🟥',name:`색면 추상 No.${i+1} 「${c[3]}」`,tier:i<6?4:5,mat:'paper',col:c[0],acc:'#c9a24a',pat:'art_cf'+i,desc:`열 점짜리 색면 연작의 ${i+1}번. 색 두 덩어리가 숨 쉬듯 번진다. 열 점을 모두 모은 사람은 아직 없다.`,value:Math.round((T.min+(T.max-T.min)*h)/100)*100};ITEMS.push(it);return it.id});
+// ---- 야시장의 괴상한 진열품 5종(진열장에 놓을 수 있다) ----
+ARCH.push(['curio','기묘한 진열품','🦜',[]]);const CU_A=ARCH.length-1;
+[['박제 앵무새','cu_parrot','wood','#3aa060','#e04030','횃대 위에서 고개를 갸웃하는 박제 앵무새. 밤이면 눈알이 굴러간다는 소문이 있다.'],
+ ['두개골 회중시계','cu_skull','ivory','#e8dcc0','#c9a24a','이마에 시계를 박은 두개골 장식. 초침 소리가 유난히 크다.'],
+ ['병 속의 범선','cu_bottle','glass','#cfe8e0','#8a5a30','좁은 병 주둥이로 어떻게 넣었는지 아무도 모르는 범선.'],
+ ['심벌즈 원숭이 인형','cu_monkey','leather','#8a5a30','#e0b850','태엽을 감으면 심벌즈를 친다. 가끔은 감지 않아도 친다.'],
+ ['점술사의 수정 구슬','cu_crystal','gem','#dff0ff','#5a2a6a','들여다보면 내일 장터에 무엇이 나올지 보인다고 한다.']].forEach(([name,pat,mat,col,acc,desc])=>{const T=TIERS[3],h=(hash(name)%1000)/1000;ITEMS.push({id:ITEMS.length,a:CU_A,key:'curio',an:'기묘한 진열품',em:'🦜',name,tier:3,mat,col,acc,pat,desc,disp:1,value:Math.round((T.min+(T.max-T.min)*h)/100)*100})});
+// ---- 세계 비밀 경매 전용: 세계적 보물·비밀·괴상한 작품 ----
+const ELITE=[];
+[['egg','황제의 보석 달걀','🥚',[['겨울 궁전 달걀','gold','#e8c060','#4a8ae0','floral','황제가 황후에게 바친 달걀. 열면 다이아몬드로 짠 겨울 숲이 들어 있다.',5],['장미 넝쿨 달걀','enamel','#e88aa0','#e8c060','floral','분홍 법랑 위로 금 넝쿨이 감긴 달걀. 지난 세기에 사라졌다.',5],['청금석 대관식 달걀','enamel','#2a4aa0','#e8c060','grid','대관식 마차가 들어 있던 달걀. 마차만 박물관에 있다.',5],['백조 호수 달걀','silver','#e0e8f0','#7ad0e0','waves','은빛 백조가 호수를 미끄러지는 자동인형 달걀.',5],['비밀 시계 달걀','gold','#d8b048','#b02a3a','clock','열두 시가 되면 황제의 초상이 솟아오르는 달걀.',5]]],
+ ['knot','괴상한 작품','🌀',[['끝없는 매듭','bronze','#5a6a4a','#e0c060','none','어디서 시작해 어디서 끝나는지 모르는 청동 조각. 보고 있으면 어지럽다.',4],['울고 웃는 매듭','plastic','#e04a8a','#40e0d0','dots','방향에 따라 웃는 얼굴과 우는 얼굴이 번갈아 보이는 작품.',4],['은하 매듭','gem','#3a2a8a','#f0e0ff','dots','유리 속에 별가루를 섞어 꼬아 올린 작품.',5],['녹아내린 시간','silver','#c8ccd0','#3a3a3a','none','시계를 녹여 매듭으로 꼰 작품. 작가는 끝내 이름을 밝히지 않았다.',5],['검은 뫼비우스','iron','#1a1a1a','#c03a3a','bands','안과 밖이 하나인 무쇠 띠. 경매마다 낙찰자가 일주일 안에 되판다.',5]]],
+ ['sealed','봉인된 상자','📦',[['해적의 봉인 상자','wood','#3a2414','#8a8a80','grid','밀랍 봉인이 일곱 개 붙은 상자. 열어 본 사람은 말이 없다.',4],['왕실 기밀 문서함','leather','#3a1a1a','#d4a93a','floral','왕실 문장이 찍힌 가죽 문서함. 자물쇠 구멍이 없다.',5],['연금술사의 함','bronze','#4a5a40','#e0c060','keys','뚜껑에 행성 기호가 새겨진 함. 안에서 가끔 쇳소리가 난다.',5],['남극 탐험대의 상자','tin','#9aa0a4','#c03a2a','stripes','얼음 속에서 발견된 탐험대 상자. 마지막 일지가 들어 있다고 한다.',4],['이름 없는 검은 함','lacquer','#050505','#f0f0f0','none','어느 경매 기록에도 없는 함. 들어 올리면 미세하게 떨린다.',5]]]
+].forEach(([key,an,em,vs])=>{ARCH.push([key,an,em,[]]);const ai=ARCH.length-1;vs.forEach(([name,mat,col,acc,pat,desc,t])=>{const T=TIERS[t],h=(hash(name)%1000)/1000;const it={id:ITEMS.length,a:ai,key,an,em,name,tier:t,mat,col,acc,pat,desc,elite:1,value:Math.round((T.min+(T.max-T.min)*h)*1.6/100)*100};ITEMS.push(it);ELITE.push(it)})});
+// ---- 화학 재료(도구가 된다) ----
+const CHEM=[11,12,13].map((ti,k)=>{const it={id:ITEMS.length,a:ARCH.findIndex(a=>a[0]==='record'),key:'chem',an:'화학 재료',em:'⚗️',name:['왕수 세척제','효소 곰팡이 분해제','나노 연마 용액'][k],tier:4,mat:'glass',col:['#ffd040','#8af0a0','#d0a0ff'][k],acc:'#2a1a10',pat:'none',desc:'세계 비밀 경매에서만 구할 수 있는 세척 약품. 사면 바로 도구로 쓸 수 있다.',hidden:1,tool:ti,value:[30000000,25000000,50000000][k]};ITEMS.push(it);return it});
+// ---- 1980년 포크 전설 앨범 ----
+const RECORD2={...RECORD,id:ITEMS.length,name:'1980 포크 전설 앨범',desc:'통기타 하나로 한 시대를 울린 포크 앨범 초판. 재킷에 작은 들꽃이 그려져 있다.',col:'#e8dcc0',acc:'#3a7a4a',value:1500000};ITEMS.push(RECORD2);
 const FIRST={};ITEMS.forEach(i=>{if(FIRST[i.a]==null)FIRST[i.a]=i.id});
-const BYTIER=TIERS.map((_,t)=>ITEMS.filter(i=>i.tier===t&&i.key!=='painting'&&!i.uniq&&!i.hidden));const ARTBY=TIERS.map((_,t)=>ITEMS.filter(i=>i.tier===t&&i.key==='painting'));
+const isArt=v=>v&&(v.key==='painting'||v.key==='cfield');
+const BYTIER=TIERS.map((_,t)=>ITEMS.filter(i=>i.tier===t&&!isArt(i)&&!i.uniq&&!i.hidden&&!i.elite&&!i.disp));const ARTBY=TIERS.map((_,t)=>ITEMS.filter(i=>i.tier===t&&i.key==='painting'));
 
 /* ---------- 형태 ---------- */
 const V2=THREE.Vector2;
@@ -1007,6 +1041,16 @@ const BUILD={
   P(new THREE.PlaneGeometry(.9,.66),'a',[0,.86,.022],0,0,v.pat),P(BX(.92,.68,.018),{m:'wood',c:'#4a3420'},[0,.86,0],0,0,'none'),
   P(BX(1.04,.08,.05),fr,[0,1.23,.01],0,0,'none'),P(BX(1.04,.08,.05),fr,[0,.49,.01],0,0,'none'),P(BX(.08,.82,.05),fr,[-.49,.86,.01],0,0,'none'),P(BX(.08,.82,.05),fr,[.49,.86,.01],0,0,'none'),
   P(CY(.022,.026,1.5,10),ez,[0,.72,-.22],[-.22,0,0],0,'none'),P(CY(.022,.026,1.25,10),ez,[-.36,.6,-.07],[.1,0,.2],0,'none'),P(CY(.022,.026,1.25,10),ez,[.36,.6,-.07],[.1,0,-.2],0,'none'),P(BX(.96,.05,.1),ez,[0,.43,.02],0,0,'none')]},
+ cfield:v=>BUILD.painting(v),
+ chem:v=>[P(LA([[0,0],[.22,0],[.24,.04],[.24,.5],[.12,.62],[.08,.66],[.08,.78],[.1,.8],[0,.8]],40),{m:'glass',c:'col'},[0,0,0],0,0,'none'),P(CY(.11,.11,.1,24),{m:'wood',c:'#3a2414'},[0,.85,0],0,0,'none'),P(BX(.3,.18,.01),{m:'paper',c:'#f2e6c8'},[0,.28,.24],0,0,'stripes')],
+ egg:()=>[P(LA([[0,0],[.18,.03],[.3,.16],[.34,.36],[.3,.6],[.2,.78],[0,.86]],56),'a',[0,.18,0],0,0),P(TO(.34,.02,10,56),'b',[0,.54,0],[RX,0,0],0,'none'),P(CY(.12,.2,.18,32),'b',[0,.09,0],0,0,'none'),P(SP(.04,16,12),{m:'gem',c:'acc'},[0,1.06,0])],
+ knot:()=>[P(new THREE.TorusKnotGeometry(.32,.09,220,24,2,3),'a',[0,.62,0],0,0),P(CY(.22,.26,.12,40),{m:'stone',c:'#2a2a2a'},[0,.06,0],0,0,'none')],
+ sealed:()=>[P(BX(.8,.5,.55),'a',[0,.25,0]),...[[-.25,.52,0],[.25,.52,0],[0,.52,.2],[.38,.3,.2],[-.38,.3,.2],[0,.3,.28],[0,.52,-.2]].map(p=>P(CY(.06,.06,.02,20),{m:'plastic',c:'#a01a1a'},p,[p[2]>.25?RX:0,0,0],0,'none')),P(BX(.84,.04,.59),'b',[0,.38,0],0,0,'none')],
+ curio:v=>{const k=v.pat;if(k==='cu_parrot')return[P(CY(.015,.015,.5,8),{m:'wood',c:'#4a2a14'},[0,.25,0],0,0,'none'),P(CY(.012,.012,.36,8),{m:'wood',c:'#4a2a14'},[0,.5,0],[0,0,RX],0,'none'),P(SP(.11,24,16),'a',[0,.66,0],0,[1,1.4,.9],'none'),P(SP(.08,20,14),'a',[.02,.84,0],0,0,'none'),P(CY(0,.03,.08,10),{m:'ivory',c:'#2a2a2a'},[.11,.82,0],[0,0,-RX-.4],0,'none'),P(BX(.06,.3,.02),{m:'wood',c:'acc'},[-.06,.46,0],[0,0,.25],0,'none'),P(SP(.02,10,8),{m:'gem',c:'#f0d040'},[.07,.87,.05]),P(SP(.02,10,8),{m:'gem',c:'#f0d040'},[.07,.87,-.05]),P(CY(.14,.16,.04,24),{m:'wood',c:'#3a2414'},[0,.02,0],0,0,'none')];
+  if(k==='cu_skull')return[P(SP(.26,32,24),'a',[0,.42,0],0,[1,1.05,1.1],'none'),P(BX(.3,.14,.24),'a',[0,.2,.06],0,0,'none'),P(SP(.075,16,12),{m:'plastic',c:'#140e0a'},[-.1,.42,.21],0,[1,1,.5]),P(SP(.075,16,12),{m:'plastic',c:'#140e0a'},[.1,.42,.21],0,[1,1,.5]),P(CY(.08,.08,.03,32),{m:'porcelain',c:'#f4eedf'},[0,.6,.19],[RX-.6,0,0],0,'clock'),P(TO(.085,.014,8,32),'b',[0,.6,.2],[-.6,0,0],0,'none'),P(CY(.2,.22,.05,32),{m:'wood',c:'#2a1a10'},[0,.025,0],0,0,'none')];
+  if(k==='cu_bottle')return[P(LA([[0,0],[.18,0],[.2,.04],[.2,.62],[.12,.74],[.06,.8],[.06,.95],[0,.95]],40),'g',[-.45,.24,0],[0,0,-RX],0,'none'),P(LA([[0,0],[.06,.01],[.09,.05],[.09,.08],[0,.08]],20),{m:'wood',c:'acc'},[-.12,.1,0],0,[3,1,1.2],'none'),P(BX(.012,.18,.14),{m:'paper',c:'#f2e8cc'},[-.17,.24,0],0,0,'none'),P(BX(.012,.14,.1),{m:'paper',c:'#f2e8cc'},[-.02,.22,0],0,0,'none'),P(CY(.004,.004,.22,6),{m:'wood',c:'#3a2414'},[-.17,.22,0],0,0,'none'),P(BX(.7,.04,.2),{m:'wood',c:'#3a2414'},[0,.02,0],0,0,'none'),P(CY(.065,.065,.06,20),{m:'wood',c:'#8a5a30'},[.53,.24,0],[0,0,RX],0,'none'),P(BX(.06,.06,.18),{m:'wood',c:'#3a2414'},[-.35,.06,0],0,0,'none'),P(BX(.06,.06,.18),{m:'wood',c:'#3a2414'},[.25,.06,0],0,0,'none')];
+  if(k==='cu_monkey')return[P(SP(.14,24,16),'a',[0,.3,0],0,[1,1.2,.9],'none'),P(SP(.11,24,16),'a',[0,.52,0],0,0,'none'),P(SP(.07,16,12),{m:'leather',c:'#e0b890'},[0,.5,.07],0,[1,.8,.6],'none'),P(SP(.04,12,10),'a',[-.11,.56,0]),P(SP(.04,12,10),'a',[.11,.56,0]),P(CY(.03,.03,.2,10),'a',[-.17,.34,.05],[0,0,1.2],0,'none'),P(CY(.03,.03,.2,10),'a',[.17,.34,.05],[0,0,-1.2],0,'none'),P(CY(.08,.08,.012,24),{m:'brass',c:'acc'},[-.26,.38,.08],[0,0,RX],0,'none'),P(CY(.08,.08,.012,24),{m:'brass',c:'acc'},[.26,.38,.08],[0,0,RX],0,'none'),P(CY(.04,.03,.06,16),{m:'plastic',c:'#b02a2a'},[0,.66,0],0,0,'none'),P(CY(.14,.16,.12,24),{m:'plastic',c:'#b02a2a'},[0,.1,0],0,0,'stripes')];
+  return[P(SP(.22,40,28),'a',[0,.5,0],0,0,'none'),P(LA([[0,0],[.2,0],[.22,.04],[.1,.12],[.13,.2],[.16,.26],[0,.26]],32),{m:'bronze',c:'#6a4a2a'},[0,0,0],0,0,'none'),...ring(3,.12,.3,(x,y,z)=>P(CY(.015,.02,.16,8),{m:'gold',c:'#d4a93a'},[x,y,z],0,0,'none'))]},
  record:()=>[P(BX(.86,.86,.025),'a',[0,.45,0],[-.08,0,0],0,'stripes'),P(CY(.4,.4,.01,64),{m:'plastic',c:'#141210'},[.22,.5,.03],[RX-.08,0,0],0,'bands'),P(CY(.13,.13,.012,48),{m:'paper',c:'acc'},[.22,.5,.035],[RX-.08,0,0],0,'none'),P(BX(.9,.04,.12),{m:'wood',c:'#3a2414'},[0,.02,.04],0,0,'none')],
  mbox:()=>[P(BX(.7,.35,.5),'a',[0,.175,0]),H(P(BX(.72,.05,.52),'a',[0,.375,0]),'lid',[0,.35,-.26],'x',-1.35),P(CY(.05,.08,.2),'b',[0,.45,0]),P(SP(.05),'b',[0,.59,0]),P(CY(.02,.02,.16),'b',[.42,.2,0],[0,0,RX])]
 };
@@ -1049,6 +1093,7 @@ function drawArt(c,x,y,w,h,k,R){const X=f=>x+f*w,Y=f=>y+f*h;c.save();c.lineCap=c
  else if(k==='flower'){c.fillStyle='#efe4c8';c.fillRect(x,y,w,h);c.strokeStyle='#5a4a2a';c.lineWidth=w*.012;c.beginPath();c.moveTo(X(.5),Y(1));c.bezierCurveTo(X(.45),Y(.7),X(.6),Y(.5),X(.5),Y(.2));c.stroke();
   for(let i=0;i<14;i++){c.fillStyle=['#3a6a3a','#4a7a3a'][i%2];c.beginPath();c.ellipse(X(.35+R()*.3),Y(.25+R()*.6),w*.06,h*.025,R()*3,0,7);c.fill()}
   [[.48,.22,.09],[.62,.45,.075],[.38,.55,.07],[.55,.72,.06]].forEach(([fx,fy,r])=>{for(let L=0;L<3;L++){c.fillStyle=['#c83a5a','#e86a8a','#f8b0c0'][L];for(let p=0;p<7;p++){const a=p/7*PI*2+L;c.beginPath();c.ellipse(X(fx)+Math.cos(a)*w*r*.45*(1-L*.3),Y(fy)+Math.sin(a)*w*r*.35*(1-L*.3),w*r*.4*(1-L*.25),w*r*.28*(1-L*.25),a,0,7);c.fill()}}c.fillStyle='#e8c040';c.beginPath();c.arc(X(fx),Y(fy),w*r*.15,0,7);c.fill()});seal(.86,.08)}
+ else if(k.startsWith('cf')){const p=CFP[+k.slice(2)]||CFP[0],vert=+k.slice(2)%3===2;c.fillStyle=p[0];c.fillRect(x,y,w,h);c.filter=`blur(${Math.max(1,w*.008)}px)`;if(vert){c.fillStyle=p[1];c.fillRect(X(.08),Y(.08),w*.38,h*.84);c.fillStyle=p[2];c.fillRect(X(.54),Y(.08),w*.38,h*.84)}else{c.fillStyle=p[1];c.fillRect(X(.08),Y(.07),w*.84,h*.42);c.fillStyle=p[2];c.fillRect(X(.08),Y(.56),w*.84,h*.34);if(+k.slice(2)%4===1){c.fillStyle=p[0];c.fillRect(X(.08),Y(.48),w*.84,h*.03)}}c.filter='none';strokes(220,()=>[p[1]+'22',p[2]+'22','rgba(0,0,0,.12)'][R()*3|0],.09,w*.02,[.08,.07,.84,.84])}
  else{c.fillStyle='#7a2a1a';c.fillRect(x,y,w,h);c.filter=`blur(${Math.max(1,w*.006)}px)`;c.fillStyle='#c8402a';c.fillRect(X(.1),Y(.08),w*.8,h*.38);c.fillStyle='#e8a040';c.fillRect(X(.1),Y(.55),w*.8,h*.36);c.filter='none';strokes(200,()=>['rgba(255,200,120,.12)','rgba(80,10,5,.15)'][R()*2|0],.08,w*.02,[.1,.08,.8,.84])}
  // 캔버스 결·바니시 갈라짐(오래된 유화일수록)
  c.globalAlpha=.07;c.fillStyle='#000';for(let i=0;i<h;i+=3)c.fillRect(x,y+i,w,1);for(let i=0;i<w;i+=3)c.fillRect(x+i,y,1,h);c.globalAlpha=.12;c.strokeStyle='#2a1a0c';c.lineWidth=.6;for(let i=0;i<30;i++){let px=X(R()),py=Y(R());c.beginPath();c.moveTo(px,py);for(let j=0;j<5;j++){px+=(R()-.5)*w*.05;py+=(R()-.5)*h*.05;c.lineTo(px,py)}c.stroke()}
@@ -1116,7 +1161,7 @@ let workWall=null;const homeDeco=new THREE.Group();G.work.add(homeDeco);
  const feltTex=canvasTex(256,256,(c,w,h)=>{const R=mul(3);c.fillStyle='#24402f';c.fillRect(0,0,w,h);for(let i=0;i<3000;i++){c.fillStyle=`rgba(255,255,255,${R()*.04})`;c.fillRect(R()*w,R()*h,1,1)}});
  g.add(mesh(CY(.95,.95,.012,64),std('#fff',1,0,{map:feltTex}),[0,.006,0],0,false));
  workWall=mesh(new THREE.PlaneGeometry(14,7),std('#3d2b1e',1),[0,2,-2.2],0,false);g.add(workWall);
- const R=mul(11);for(const y of[1.05,1.95]){g.add(mesh(BX(5,.06,.4),std('#3a2516',.8),[0,y,-2]));for(let i=0;i<9;i++){const pr=[PROF.jar,PROF.vase,PROF.bottle,PROF.maebyeong][R()*4|0];const m=mesh(LA(pr,20),std(new THREE.Color().setHSL(.06+R()*.06,.25+R()*.15,.07+R()*.07),.5),[-2.3+i*.58+R()*.1,y+.03,-2+(R()-.5)*.1]);m.scale.setScalar(.25+R()*.25);g.add(m)}}
+ const R=mul(11);for(const y of[1.05,1.95]){g.add(mesh(BX(5,.06,.4),std('#3a2516',.8),[0,y,-2]));for(let i=0;i<(y>1.5?9:0);i++){const pr=[PROF.jar,PROF.vase,PROF.bottle,PROF.maebyeong][R()*4|0];const m=mesh(LA(pr,20),std(new THREE.Color().setHSL(.06+R()*.06,.25+R()*.15,.07+R()*.07),.5),[-2.3+i*.58+R()*.1,y+.03,-2+(R()-.5)*.1]);m.scale.setScalar(.25+R()*.25);g.add(m)}}
  const rag=mesh(BX(.55,.03,.32),std('#c8b48e',1),[-1.45,.015,.55],[0,.5,0]);g.add(rag);
  g.add(mesh(LA([[0,0],[.12,0],[.12,.3],[.05,.38],[.05,.45],[0,.45]],24),std('#7a2a1a',.3),[-1.0,0,-1.75]));
  g.add(mesh(SP(.07),new THREE.MeshBasicMaterial({color:'#ffd9a0'}),[1.5,3.3,1.8],0,false));}
@@ -1346,7 +1391,7 @@ const HOMES=[{n:'골목 끝 작은 가게',pr:0,cap:8,bonus:1,d:'할아버지가
  {n:'시장통 2층 가게',pr:1000000,cap:12,bonus:1.1,d:'사람 많은 시장통. 손님이 늘어 판매가가 10% 오르고 보관함이 12칸이 됩니다. 항구 도깨비시장과 산사 앞 노점이 열립니다.'},
  {n:'번화가 골동품 갤러리',pr:10000000,cap:16,bonus:1.25,d:'조명 아래 진열하는 갤러리. 판매가가 25% 오르고 보관함이 16칸이 됩니다. 국제 경매장과 왕릉 마을 고가 정리가 열립니다.'},
  {n:'북촌 한옥 화랑',pr:50000000,cap:20,bonus:1.4,d:'대청마루에 그림을 거는 한옥 화랑. 판매가가 40% 오르고 보관함이 20칸이 되며, 그림을 사고파는 화랑 경매가 열립니다.'}];
-const capN=()=>HOMES[S.home||0].cap;const homeOK=p=>(S.home||0)>=(p.home||0);const openP=p=>lvl()>=p.lv&&homeOK(p);
+const capN=()=>HOMES[S.home||0].cap;const homeOK=p=>(S.home||0)>=(p.home||0);const earnOK=p=>!p.earn||(S.earned||0)>=p.earn;const openP=p=>lvl()>=p.lv&&homeOK(p)&&earnOK(p);
 const TOOLS=[
  {n:'헌 걸레',pw:1,sz:.085,pr:0,col:'#f0d38a',hm:1,ef:[1,1,1],snd:{f:700,q:.9,g:1,k:30}},
  {n:'면 융',pw:1.15,sz:.09,pr:15000,col:'#fff4e0',hm:1.1,ef:[1,1,1],snd:{f:1100,q:.7,g:.8,k:25}},
@@ -1358,8 +1403,11 @@ const TOOLS=[
  {n:'사슴 가죽 섀미',pw:1.9,sz:.13,pr:900000,col:'#e0a878',hm:2,ef:[1.15,1,1],snd:{f:900,q:.5,g:.6,k:15},home:2},
  {n:'초음파 세척기',pw:2.3,sz:.12,pr:6000000,col:'#7ae0ff',hm:4,ef:[1.1,1.4,1.4],snd:{f:2600,q:6,g:.5,k:10,buzz:1},home:3},
  {n:'금박 붓',pw:2.1,sz:.16,pr:9000000,col:'#ffd86a',hm:1.4,ef:[1.2,1.3,1.3],snd:{f:6500,q:.6,g:.7,k:30},home:3},
- {n:'미술품 전문 세척액',pw:1.8,sz:.12,pr:20000000,col:'#bfe6ff',hm:1.6,ef:[1.15,1.25,1.2],snd:{f:1400,q:.5,g:.45,k:10},home:4,art:1}];
-const TDESC=['손에 익은 낡은 걸레.','부드러운 면 융. 꾹 누를 때 조금 더 잘 닦입니다.','먼지를 잡아채는 극세사. 일반 때에 조금 강합니다.','거친 때를 갈아 내는 패드. 딱지에 강하고 소리가 거칩니다.','장인이 쓰던 솔. 고르게 강합니다.','좁지만 세게 긁는 철수세미. 딱지에 아주 강하고 곰팡이엔 약합니다.','뻣뻣한 돼지털 솔. 넓고, 곰팡이를 잘 털어 냅니다.','시장통 상인에게만 파는 섀미. 아주 넓고, 누르고만 있어도 잘 닦입니다.','갤러리 단골에게만 파는 기계. 대고만 있어도 웅웅 떨며 때를 털어 냅니다.','금박을 다루던 장인의 붓. 가장 넓고 모든 때에 강합니다.','물감층은 건드리지 않고 묵은 때와 누런 바니시만 녹여 내는 세척액. 그림은 이것으로만 닦을 수 있습니다.'];
+ {n:'미술품 전문 세척액',pw:1.8,sz:.12,pr:20000000,col:'#bfe6ff',hm:1.6,ef:[1.15,1.25,1.2],snd:{f:1400,q:.5,g:.45,k:10},home:4,art:1},
+ {n:'왕수 세척제',pw:2.5,sz:.12,pr:30000000,col:'#ffd040',hm:2,ef:[1.2,1.1,2.6],snd:{f:3400,q:2,g:.6,k:18},elite:1},
+ {n:'효소 곰팡이 분해제',pw:2.3,sz:.14,pr:25000000,col:'#8af0a0',hm:2.4,ef:[1.1,2.8,1.1],snd:{f:900,q:.6,g:.5,k:12},elite:1},
+ {n:'나노 연마 용액',pw:2.9,sz:.15,pr:50000000,col:'#d0a0ff',hm:2.2,ef:[1.6,1.4,1.4],snd:{f:5200,q:.8,g:.55,k:22},elite:1,art:1}];
+const TDESC=['손에 익은 낡은 걸레.','부드러운 면 융. 꾹 누를 때 조금 더 잘 닦입니다.','먼지를 잡아채는 극세사. 일반 때에 조금 강합니다.','거친 때를 갈아 내는 패드. 딱지에 강하고 소리가 거칩니다.','장인이 쓰던 솔. 고르게 강합니다.','좁지만 세게 긁는 철수세미. 딱지에 아주 강하고 곰팡이엔 약합니다.','뻣뻣한 돼지털 솔. 넓고, 곰팡이를 잘 털어 냅니다.','시장통 상인에게만 파는 섀미. 아주 넓고, 누르고만 있어도 잘 닦입니다.','갤러리 단골에게만 파는 기계. 대고만 있어도 웅웅 떨며 때를 털어 냅니다.','금박을 다루던 장인의 붓. 가장 넓고 모든 때에 강합니다.','물감층은 건드리지 않고 묵은 때와 누런 바니시만 녹여 내는 세척액. 그림은 이것으로만 닦을 수 있습니다.','금속을 녹이는 산을 묽게 탄 약품. 딱지와 녹을 순식간에 벗깁니다.','곰팡이만 골라 먹는 효소 겔. 누르고 있으면 곰팡이가 사라집니다.','나노 입자 연마액. 무엇이든 가장 빠르게, 그림까지 닦을 수 있습니다.'];
 const NOZ=[{n:'기본 걸레',eff:[1,.45,.3],rad:1,hold:.03,pr:0,col:'#f0d38a',desc:'일반 때에 강합니다'},
  {n:'곰팡이 분무 노즐',eff:[.5,2.2,.3],rad:1.15,hold:.06,spray:1,pr:80000,col:'#a8e890',desc:'누르고만 있어도 곰팡이가 녹습니다'},
  {n:'딱지 긁개 노즐',eff:[.6,.4,2],rad:.8,hold:.015,pr:90000,col:'#f0a060',desc:'좁게 박박 문질러 딱지를 떼어 냅니다'},
@@ -1379,11 +1427,12 @@ PLACES.push(
  {k:'port',home:2,n:'항구 도깨비시장',lv:4,d:'밤마다 서는 항구 시장. 배를 타고 들어온 이국의 물건이 섞여 있습니다. 국보가 아주 드물게 나옵니다.',w:[.18,.36,.3,.12,.035,.004],cnt:5,pr:[.3,.5],dirty:1.3,acc:.6,hag:.5,col:'#2a5a7a',sky:['#0b1424','#3a5a7a']},
  {k:'temple',home:2,n:'산사 앞 노점',lv:6,d:'오래된 절 앞 노점. 불교 미술과 공예품이 많습니다. 국보가 아주 드물게 나옵니다.',w:[.1,.32,.35,.18,.045,.006],cnt:4,pr:[.3,.5],dirty:1.1,acc:.65,hag:.5,col:'#8a6a2a',sky:['#1a2016','#a07a4a']},
  {k:'intl',home:3,indoor:1,n:'국제 경매장',lv:8,d:'해외 수집가들이 모이는 경매. 감정이 정확하고, 국보급 물건이 드물게 나옵니다.',w:[0,.05,.3,.4,.22,.03],cnt:4,pr:[.55,.75],dirty:.6,acc:.95,hag:.25,col:'#232a5a',sky:['#07070f','#1a1a3a']},
+ {k:'elite',elite:1,indoor:1,earn:2000000000,n:'세계 비밀 경매',lv:1,d:'누적 매출 20억 원을 넘긴 가게만 초대받는 비공개 경매. 세계적 보물, 봉인된 비밀, 괴상한 작품, 전설의 세척 약품이 나옵니다.',w:[0,0,0,0,.6,.4],cnt:4,pr:[.5,.7],dirty:1,acc:1,hag:.2,col:'#0a0a14',sky:['#020205','#14142a']},
  {k:'night',night:1,n:'달빛 야시장',lv:5,d:'밤에만 서는 노점 골목. 대부분 바가지 씌운 싸구려지만, 아주 드물게 세상에 하나뿐인 물건과 1940년대 SP판이 섞여 나옵니다.',w:[.72,.28,0,0,0],cnt:5,pr:[.25,.45],dirty:1.4,acc:.2,hag:.15,col:'#4a1a5a',sky:['#05030a','#2a1440']},
  {k:'gallery',home:4,indoor:1,art:1,n:'북촌 화랑 경매',lv:1,d:'한옥 화랑에서 열리는 그림 경매. 그림만 나오며, 미술품 전문 세척액이 있어야 닦을 수 있습니다.',w:[0,0,.34,.34,.24,.08],cnt:4,pr:[.45,.65],dirty:.8,acc:.9,hag:.3,col:'#2a3440',sky:['#0c0e12','#2a3440']},
  {k:'royal',home:3,n:'왕릉 마을 고가 정리',lv:10,d:'왕릉 곁 종가의 수장고를 정리합니다. 때가 지독하지만 보물이 잠들어 있습니다.',w:[0,.1,.35,.33,.18,.04],cnt:5,pr:[.3,.5],dirty:2.2,acc:.5,hag:.45,col:'#6a2a3a',sky:['#120c14','#5a3a4a']});
-const PLI=['<path d="M3 12h18M5 12v6M19 12v6M4 9h16l-2-4H6z"/>','<path d="M3 10l3-6h12l3 6zM5 10v10h14V10M9 20v-5h6v5"/>','<path d="M4 20l3-9 5 4 4-8 4 13zM2 20h20"/>','<path d="M3 9l9-6 9 6M5 9v11h14V9M9 13h6"/>','<path d="M4 21V8l4-4 4 4v13M12 21V11l4-3 4 3v10M7 11h2M15 13h2"/>','<path d="M2 11l10-7 10 7M5 10v10h14V10M3 20h18M10 20v-5h4v5"/>','<path d="M14 4l6 6-3 3-6-6zM11 9l-8 8 3 3 8-8M2 22h9"/>'];PLI.push('<path d="M12 3c-4 3-4 9 0 12 4-3 4-9 0-12zM4 21l2-6h12l2 6zM7 15V9M17 15V9"/>');PLI.push('<path d="M4 5h16v12H4zM7 14l3-4 3 3 2-2 3 3M2 21h20M8 17l-2 4M16 17l2 4"/>');PLI.push('<path d="M3 17c3 2 6 2 9 0s6-2 9 0M6 14l2-6h8l2 6M12 8V3l4 2-4 2"/>','<path d="M12 3l8 6H4zM6 9v11M18 9v11M3 20h18M10 20v-6h4v6"/>','<path d="M12 3v3M5 21h14M7 21V10h10v11M9 10V7h6v3M10 14h4"/>','<path d="M3 20c2-6 5-9 9-9s7 3 9 9zM12 11V6M9 6h6"/>');
-const PM={night:1,gallery:2.1,shop:.9,flea:1,junk:.85,five:1.15,street:1.45,estate:1.25,auction:1.9,port:1.3,temple:1.4,intl:2.4,royal:1.8};
+const PLI=['<path d="M3 12h18M5 12v6M19 12v6M4 9h16l-2-4H6z"/>','<path d="M3 10l3-6h12l3 6zM5 10v10h14V10M9 20v-5h6v5"/>','<path d="M4 20l3-9 5 4 4-8 4 13zM2 20h20"/>','<path d="M3 9l9-6 9 6M5 9v11h14V9M9 13h6"/>','<path d="M4 21V8l4-4 4 4v13M12 21V11l4-3 4 3v10M7 11h2M15 13h2"/>','<path d="M2 11l10-7 10 7M5 10v10h14V10M3 20h18M10 20v-5h4v5"/>','<path d="M14 4l6 6-3 3-6-6zM11 9l-8 8 3 3 8-8M2 22h9"/>'];PLI.push('<path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 14.6 7.1 17.2 8 11.7 4 7.8 9.5 7zM5 22h14"/>');PLI.push('<path d="M12 3c-4 3-4 9 0 12 4-3 4-9 0-12zM4 21l2-6h12l2 6zM7 15V9M17 15V9"/>');PLI.push('<path d="M4 5h16v12H4zM7 14l3-4 3 3 2-2 3 3M2 21h20M8 17l-2 4M16 17l2 4"/>');PLI.push('<path d="M3 17c3 2 6 2 9 0s6-2 9 0M6 14l2-6h8l2 6M12 8V3l4 2-4 2"/>','<path d="M12 3l8 6H4zM6 9v11M18 9v11M3 20h18M10 20v-6h4v6"/>','<path d="M12 3v3M5 21h14M7 21V10h10v11M9 10V7h6v3M10 14h4"/>','<path d="M3 20c2-6 5-9 9-9s7 3 9 9zM12 11V6M9 6h6"/>');
+const PM={elite:3,night:1,gallery:2.1,shop:.9,flea:1,junk:.85,five:1.15,street:1.45,estate:1.25,auction:1.9,port:1.3,temple:1.4,intl:2.4,royal:1.8};
 const SELLERS=[['이삿짐 싸던 새댁','이사 가는데 짐이 너무 많아서요. 이거 사실래요?'],['할머니 유품 정리하던 손자','할머니 다락에서 나왔어요. 저는 뭔지 잘 몰라서….'],['동네 고물 수거 아저씨','오늘 리어카에서 제일 그럴싸한 놈이오.'],['등산복 차림 아저씨','시골 창고 정리하다 들고 왔어요. 값만 맞으면 드리죠.'],['대학생','자취방 정리하다 나왔는데 혹시 사세요?'],['단골 할아버지','자네 할아버지랑 바꾸려던 물건일세. 자네가 가져가게.']];
 const VENDORS=['좌판 할머니','허리 굽은 상인','말 많은 고물상','깐깐한 노점상','젊은 리셀러','과묵한 사장님'];
 const VLINES=['보는 눈이 있으시네.','이건 오늘 처음 꺼낸 물건이오.','먼지만 털면 새것이지.','깎아 달란 말은 마시오.','이 물건 사연이 길어요.','오늘 마수걸이 좀 해 주쇼.'];
@@ -1398,13 +1447,21 @@ const roll=w=>{let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let t=0;t<w.length
 const PREF={dust:['먼지 쌓인','흙 묻은','때 탄'],rust:['녹슨','시뻘겋게 녹슨'],tarn:['시커멓게 변색된','거뭇한'],verd:['푸른 녹이 핀','얼룩덜룩한'],grime:['기름때 낀','그을린','끈적한']};
 const HINTS=['고물로 보인다','쓸 만해 보인다','제법 공들인 물건 같다','예사롭지 않은 기운이 있다','손이 떨린다…'];
 function pickItem(t){const pool=BYTIER[t];const fr=pool.filter(i=>!S.seen[i.id]);const src=fr.length&&Math.random()<.75?fr:pool;return src[Math.random()*src.length|0]}
-function makeLot(P){if(!P.night)return makeLot0(P);const l=makeLot0(P),r=Math.random();
+function makeLot(P){if(P.elite)return eliteLot(P);if(!P.night)return makeLot0(P);const l=makeLot0(P),r=Math.random();
  const taken=id=>Object.values(S.mk).some(a=>a.some(x=>x.id===id))||S.inv.some(x=>x.id===id)||(S.gal||[]).some(x=>x.id===id);
  const left=UNIQ.filter(u=>!(S.uq||{})[u.id]&&!taken(u.id));
  if(r<.012&&left.length){const u=left[Math.random()*left.length|0];l.id=u.id;l.hint=4;l.price=Math.round(u.value*(.28+Math.random()*.12)/100000)*100000;l.label='천에 싸인 '+u.an;l.mo=0;l.cr=.6;l.who='말 없는 노인';l.say='…값은 묻지 마시오. 이건 주인을 알아보오.';return l}
- if(r<.02&&!S.lps.includes(TRACKS.findIndex(t=>t.rare))&&!taken(RECORD.id)){l.id=RECORD.id;l.hint=4;l.price=3000000;l.label='먼지 쌓인 SP판';l.mo=0;l.cr=0;l.who='레코드 수집가';l.say='할아버지가 일본에서 들고 온 판이라오. 아무 데서나 못 구해.';return l}
+ if(r>=.012&&r<.022){const fi=TRACKS.findIndex(t=>t.up==='folk');if(!S.lps.includes(fi)&&!taken(RECORD2.id)){l.id=RECORD2.id;l.hint=4;l.price=1500000;l.label='들꽃 그려진 LP';l.mo=0;l.cr=0;l.who='통기타 멘 청년';l.say='형님이 아끼던 초판이에요. 진짜 좋은 판인데….';return l}}
+ if(r>=.022&&r<.085){const cs=ITEMS.filter(i=>i.disp);const u=cs[Math.random()*cs.length|0];l.id=u.id;l.hint=3;l.price=Math.round(u.value*(.8+Math.random()*.6)/1000)*1000;l.label='기묘한 '+['물건','장식품','골동품'][Math.random()*3|0];l.mo=Math.random()*.5;l.cr=0;l.who='눈이 하나 가린 상인';l.say='이건 진짜로 이상한 물건이오. 진열하면 손님들이 몰려들 거요.';return l}
+ if(r>=.085&&r<.093&&!S.lps.includes(TRACKS.findIndex(t=>t.rare))&&!taken(RECORD.id)){l.id=RECORD.id;l.hint=4;l.price=3000000;l.label='먼지 쌓인 SP판';l.mo=0;l.cr=0;l.who='레코드 수집가';l.say='할아버지가 일본에서 들고 온 판이라오. 아무 데서나 못 구해.';return l}
  // 나머지는 바가지: 싸구려를 귀한 척 비싸게
  const v=ITEMS[l.id];l.price=Math.max(30000,Math.round(v.value*(7+Math.random()*12)/1000)*1000);l.hint=Math.random()<.55?3:2;l.say=['진품이오, 진품! 오늘만 이 값이오.','이거 박물관에서 탐내던 물건이오.','눈이 높으시네, 딱 하나 남았소.','이 값이면 거저요 거저.'][Math.random()*4|0];return l}
+
+function eliteLot(P){const l=makeLot0({...P,w:[0,0,0,0,.6,.4]});const r=Math.random();const taken=id=>Object.values(S.mk).some(a=>a.some(x=>x.id===id))||S.inv.some(x=>x.id===id);
+ const chems=CHEM.filter(c=>!S.tools.includes(c.tool)&&!taken(c.id));
+ if(r<.2&&chems.length){const c=chems[Math.random()*chems.length|0];l.id=c.id;l.hint=4;l.price=c.value;l.label=c.name;l.mo=0;l.cr=0;l.who='흰 장갑의 화학자';l.say='물감은 두고 세월만 녹이는 약이오. 단 한 병뿐이오.';return l}
+ if(r<.42){const cf=CFIDS.filter(id=>!taken(id));const id=cf[Math.random()*cf.length|0];if(id!=null){const v=ITEMS[id];l.id=id;l.hint=v.tier;l.price=Math.round(v.value*(.6+Math.random()*.3)/10000)*10000;l.label='색면 연작 '+v.name.split(' ')[2];l.who='연작을 쫓는 딜러';l.say='열 점이 한자리에 모인 적은 한 번도 없었소.';return l}}
+ const it=ELITE[Math.random()*ELITE.length|0];l.id=it.id;l.hint=4;l.price=Math.round(it.value*(.5+Math.random()*.3)/100000)*100000;l.label=['베일에 싸인 ','봉인된 ','출처 불명의 '][Math.random()*3|0]+it.an;l.who=['가면 쓴 경매사','익명의 대리인','외국인 수집가'][Math.random()*3|0];l.say=['이 물건의 출처는 묻지 않는 것이 규칙입니다.','오늘 밤이 지나면 다시는 볼 수 없습니다.','세상에 알려지지 않은 물건입니다.'][Math.random()*3|0];return l}
 function makeLot0(P){const t=roll(P.w);const it=P.art?(ARTBY[t].length?ARTBY[t]:ARTBY.find(a=>a.length))[Math.random()*(ARTBY[t].length||ARTBY.find(a=>a.length).length)|0]:pickItem(t);let h=Math.min(t,4);if(t<5&&Math.random()>P.acc)h=clamp(t+(Math.random()<.5?-1:1),0,4);
  const T=TIERS[h];const mid=(T.min+T.max)/2;const L=lvl();
  const mo=L>=2&&Math.random()<Math.min(.85,(L-1)*.12*P.dirty)?.3+Math.random()*.7:0;
@@ -1416,7 +1473,7 @@ function makeLot0(P){const t=roll(P.w);const it=P.art?(ARTBY[t].length?ARTBY[t]:
 /* ---------- 사운드 ---------- */
 let buzzO=null,buzzG=null;let AC=null,nGain,nFilt,muted=false;try{muted=localStorage.getItem(KEY+'-mute')==='1'}catch(e){}
 function audio(){if(AC||muted)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();const len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.08*w)/1.08;d[i]=last*3.2+w*.25}
- const src=AC.createBufferSource();src.buffer=buf;src.loop=true;nFilt=AC.createBiquadFilter();nFilt.type='bandpass';nFilt.Q.value=.9;nFilt.frequency.value=900;nGain=AC.createGain();nGain.gain.value=0;src.connect(nFilt).connect(nGain).connect(AC.destination);src.start();buzzO=AC.createOscillator();buzzO.type='sawtooth';buzzO.frequency.value=118;const bl=AC.createBiquadFilter();bl.type='lowpass';bl.frequency.value=900;buzzG=AC.createGain();buzzG.gain.value=0;buzzO.connect(bl).connect(buzzG).connect(AC.destination);buzzO.start();}catch(e){AC=null}}
+ const src=AC.createBufferSource();src.buffer=buf;src.loop=true;nFilt=AC.createBiquadFilter();nFilt.type='bandpass';nFilt.Q.value=.9;nFilt.frequency.value=900;nGain=AC.createGain();nGain.gain.value=0;src.connect(nFilt).connect(nGain).connect(sfxOut());src.start();buzzO=AC.createOscillator();buzzO.type='sawtooth';buzzO.frequency.value=118;const bl=AC.createBiquadFilter();bl.type='lowpass';bl.frequency.value=900;buzzG=AC.createGain();buzzG.gain.value=0;buzzO.connect(bl).connect(buzzG).connect(sfxOut());buzzO.start();}catch(e){AC=null}}
 
 // 뽑을 때: 버티는 마찰음(삐걱)이 힘을 줄수록 빨라지고 높아진다
 const PSND={nail:{r0:10,r1:42},screw:{r0:4,r1:13},gum:{r0:16,r1:34},tag:{r0:55,r1:190}};let pGT=0;
@@ -1444,9 +1501,10 @@ function popSnd(t){if(!AC||muted)return;const n=AC.currentTime;
   for(let i=0;i<26;i++)grain(n+i*.0045+Math.random()*.003,3000+Math.random()*4500,1.1,.004+Math.random()*.004,.06+.05*Math.sin(i/26*PI));
   grain(n+.13,900,1.2,.03,.04)}}
 // ---- 아날로그 효과음: 실제 물체처럼 '때리는 순간의 잡음 + 고르지 않은 배음 + 작은 방 울림' ----
-let SFXB=null,wnBuf=null;
-function sfxBus(){if(SFXB||!AC)return SFXB;SFXB=AC.createGain();SFXB.gain.value=1;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7500;lp.Q.value=.3;SFXB.connect(lp);lp.connect(AC.destination);
- const cv=AC.createConvolver(),L=AC.sampleRate*.55,ir=AC.createBuffer(2,L,AC.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3.2)*(i<AC.sampleRate*.012?.2:1)}cv.buffer=ir;const wet=AC.createGain();wet.gain.value=.16;lp.connect(cv).connect(wet).connect(AC.destination);return SFXB}
+let SFXB=null,wnBuf=null,SFXM=null,MV=null;let VOL={m:1,s:1};try{VOL={...VOL,...JSON.parse(localStorage.getItem(KEY+'-vol')||'{}')}}catch(e){}
+function sfxOut(){if(!SFXM&&AC){SFXM=AC.createGain();SFXM.gain.value=VOL.s;SFXM.connect(AC.destination)}return SFXM}
+function sfxBus(){if(SFXB||!AC)return SFXB;SFXB=AC.createGain();SFXB.gain.value=1;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7500;lp.Q.value=.3;SFXB.connect(lp);lp.connect(sfxOut());
+ const cv=AC.createConvolver(),L=AC.sampleRate*.55,ir=AC.createBuffer(2,L,AC.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3.2)*(i<AC.sampleRate*.012?.2:1)}cv.buffer=ir;const wet=AC.createGain();wet.gain.value=.16;lp.connect(cv).connect(wet).connect(sfxOut());return SFXB}
 function wn(){if(!wnBuf){wnBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=wnBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return wnBuf}
 // 잡음 알갱이: 문지름·삐걱임·종이 찢김·마찰의 재료
 function grain(t,f,q,dur,vol,type='bandpass'){if(!AC)return;const s=AC.createBufferSource();s.buffer=wn();const bp=AC.createBiquadFilter();bp.type=type;bp.frequency.value=f;bp.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.003,dur*.2));g.gain.exponentialRampToValueAtTime(.0004,t+dur);s.connect(bp).connect(g).connect(sfxBus());s.start(t,Math.random()*.8);s.stop(t+dur+.03)}
@@ -1499,17 +1557,19 @@ function card(){const inst=loc==='work'?benchInst():null;if(inst){const tp=docum
  else{tEl.textContent='감정 전';tEl.style.background='';$('#cname').textContent=inst.label||'정체 모를 물건';$('#cmeta').textContent='60% 이상 닦으면 정체가 드러납니다';$('#cdesc').textContent='';$('#cval').textContent=S.loupe?'≈ '+estTxt(inst.lucky&&inst.oid!=null?inst.oid:inst.id,inst.seed):'감정 불가'}
  const pct=inst.clean>=1?100:Math.min(99,Math.floor(inst.clean*100));$('#cbar').style.width=pct+'%';$('#cpct').textContent=pct+'%';$('#cpaid').textContent=inst.paid?won(inst.paid):'물려받은 물건';
  $('#clay').innerHTML=inst.clean>=1?`<span>티끌 하나 없습니다</span>`:(pullsLeft(inst)?`<span style="color:#8a4f10;font-weight:700">✋ 꾹 눌러 뽑을 것 ${pullsLeft(inst)}개</span>`:'')+layerInfo.map((x,i)=>x>0?`<span><i style="background:${LAYC[i]}"></i>${LAYN[i]} 남음</span>`:'').join('')+(cur&&cur.hinges&&cur.hinges.length&&inst.clean<1?`<button id="copen"><span>${cur.openT?'닫기':lockLeft(inst)?'나사 '+lockLeft(inst)+'개 풀고 열기':'열어서 안쪽 닦기'}</span><b>O</b></button>`:'')+(inst.clean>=.9&&!fin98&&!finishing&&!pullsLeft(inst)?`<button id="cpass"><span>장인에게 맡기고 마무리</span><b>₩50,000</b></button>`:'')+(fin98?`<span style="color:#8a4f10;font-weight:700">✦ 거의 다 됐습니다 · ${Math.max(1,Math.ceil((5000-(Date.now()-fin98))/1000))}초 뒤 마무리</span>`:'');
- const off=inst.off>Date.now(),ok=inst.clean>=1;$('#bsell').disabled=off||!ok;{const hb=$('#bhang');if(hb)hb.style.display=ok&&v.key==='painting'?'':'none'}$('#bsell').textContent=!ok?'다 닦으면 판매':off?'손님은 1분 뒤에':'손님 부르기'}
+ const off=inst.off>Date.now(),ok=inst.clean>=1;$('#bsell').disabled=off||!ok;{const hb=$('#bhang');if(ok&&(isArt(v)||v.disp))tipOnce('disp',isArt(v)?'다 닦은 그림은 <b>벽에 걸어</b> 명성을 올릴 수 있습니다. 벽의 점선 칸을 눌러도 됩니다':'기묘한 진열품은 <b>선반에 진열</b>하면 명성이 1.5배로 오릅니다');if(hb){hb.style.display=ok&&(isArt(v)||v.disp)?'':'none';hb.textContent=isArt(v)?'벽에 걸기':'진열하기'}}$('#bsell').textContent=!ok?'다 닦으면 판매':off?'손님은 1분 뒤에':'손님 부르기'}
 $('#clay').addEventListener('click',e=>{if(e.target.closest('#copen')){toggleOpen();return}if(!e.target.closest('#cpass'))return;const inst=benchInst();if(!inst||inst.clean<.9||inst.clean>=1||finishing)return;if(S.money<50000){sfx.bad();toast('마무리 비용 ₩50,000이 모자랍니다');return}S.money-=50000;finishing=1;hud(true);sfx.coin();toast('손 닿지 않는 곳은 단골 장인에게 맡겼습니다 · ₩50,000');save()});
 function toggleOpen(){if(!cur||!cur.hinges||!cur.hinges.length||loc!=='work')return;const lk=lockLeft(benchInst());if(lk&&!cur.openT){sfx.bad();toast(`나사 <b>${lk}개</b>를 먼저 풀어야 열 수 있습니다 · 나사를 꾹 누르고 있으세요`,2800);return}cur.openT=cur.openT?0:1;audio();if(AC&&!muted){const t=AC.currentTime;for(let i=0;i<9;i++)grain(t+i*.035+Math.random()*.01,280+i*25+Math.random()*60,9,.03,.05);hit(t+(cur.openT?.32:.3),cur.openT?420:260,'wood',.12,.12)}card()}
 let lamp=false;
-function renderNz(){const T=TOOLS[S.tool]||TOOLS[0];let h=`<button id="toolb" class="on" style="--nc:${T.col}" title="도구 바꾸기 (Q)"><span class="nzi">${TOOLIC[S.tool]}</span><span>${T.n}</span><kbd>Q</kbd></button>`+S.nz.map(i=>`<button class="${S.nzSel===i?'on':''}" data-nz="${i}" style="--nc:${NOZ[i].col}" title="${NOZ[i].desc}"><span class="nzi">${NOZIC[i]}</span><span>${NOZ[i].n}</span><kbd>${i+1}</kbd></button>`).join('');
+// 도구 칸 두 개: 1번·2번에 각각 장착해 두고 Q로 바꿔 든다
+function tslFix(){if(!S.tsl||S.tsl.length!==2){const o=(S.tools||[0]).find(x=>x!==S.tool);S.tsl=[S.tool||0,o!=null?o:(S.tool||0)];S.ts=0}S.tsl=S.tsl.map(x=>S.tools.includes(x)?x:S.tools[0]);if(S.ts!==0&&S.ts!==1)S.ts=0;S.tool=S.tsl[S.ts]}
+function renderNz(){tslFix();let h=[0,1].map(k=>{const ti=S.tsl[k],T=TOOLS[ti]||TOOLS[0];return`<button class="tslot ${S.ts===k?'on':''}" data-ts="${k}" style="--nc:${T.col}" title="${k+1}번 도구 · Q로 바꾸기"><span class="tsn">${k+1}</span><span class="nzi">${TOOLIC[ti]}</span><span>${T.n}</span>${S.ts===k?'':'<kbd>Q</kbd>'}</button>`}).join('')+S.nz.map(i=>`<button class="${S.nzSel===i?'on':''}" data-nz="${i}" style="--nc:${NOZ[i].col}" title="${NOZ[i].desc}"><span class="nzi">${NOZIC[i]}</span><span>${NOZ[i].n}</span><kbd>${i+1}</kbd></button>`).join('');
  h+=`<button class="${lamp?'on':''}" id="lampb" style="--nc:#ffc66a" title="남은 때 비추기"><span class="nzi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">${LAMPI}</svg></span><span>남은 때 비추기</span><kbd>E</kbd></button>`;$('#nz').innerHTML=h}
-$('#nz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='toolb'){cycleTool();return}if(b.id==='lampb'){toggleLamp();return}selNz(+b.dataset.nz)});
+$('#nz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ts!=null){S.ts=+b.dataset.ts;tslFix();cursor.material.color.set(TOOLS[S.tool].col);renderNz();sfx.pop();save();return}if(b.id==='lampb'){toggleLamp();return}selNz(+b.dataset.nz)});
 function toggleLamp(){lamp=!lamp;renderNz();if(lamp)tutEv('lamp')}
 function selNz(i){if(!S.nz.includes(i))return;S.nzSel=i;cursor2.material.color.set(NOZ[i].col);renderNz();sfx.pop();save()}
-function selTool(i){if(!S.tools.includes(i))return;S.tool=i;cursor.material.color.set(TOOLS[i].col);renderNz();sfx.pop();save()}
-function cycleTool(){const o=[...S.tools].sort((a,b)=>a-b);const k=o.indexOf(S.tool);selTool(o[(k+1)%o.length]);toast(`도구: <b>${TOOLS[S.tool].n}</b>`,1200)}
+function selTool(i){if(!S.tools.includes(i))return;tslFix();S.tsl[S.ts]=i;S.tool=i;cursor.material.color.set(TOOLS[i].col);renderNz();sfx.pop();save()}
+function cycleTool(){tslFix();S.ts=1-S.ts;tslFix();cursor.material.color.set(TOOLS[S.tool].col);renderNz();sfx.pop();save();toast(`${S.ts+1}번 도구: <b>${TOOLS[S.tool].n}</b>`,1200)}
 
 let panel=null,bookF=-1,bookSel=null;
 function openPanel(p){panel=p===panel?null:p;document.querySelectorAll('#dock [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===panel));$('#drawer').classList.toggle('on',!!panel);if(panel)renderPanel()}
@@ -1559,7 +1619,7 @@ IC.sonic='<svg viewBox="0 0 64 64"><defs><linearGradient id="g_so" x1="0" y1="0"
 IC.goldb='<svg viewBox="0 0 64 64"><defs><linearGradient id="g_gb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5e1c"/><stop offset=".5" stop-color="#fbe7ae"/><stop offset="1" stop-color="#8a5e1c"/></linearGradient></defs><g transform="rotate(-35 32 32)"><rect x="29" y="4" width="6" height="34" rx="3" fill="#3a2210" stroke="#1a0e04" stroke-width="1.2"/><rect x="27" y="36" width="10" height="8" rx="1.5" fill="url(#g_gb)" stroke="#6a4612" stroke-width="1.2"/><path d="M27 44c-2 6 0 12 5 16 5-4 7-10 5-16z" fill="#f4e2b8" stroke="#8a6a3a" stroke-width="1.2"/><path d="M30 46c0 4 1 8 2 11" stroke="#c9a24a" stroke-width="1"/></g></svg>';
 IC.vip='<svg viewBox="0 0 64 64"><defs><radialGradient id="g_vp" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff6d0"/><stop offset=".5" stop-color="#e8b84a"/><stop offset="1" stop-color="#8a5a14"/></radialGradient></defs><path d="M20 4h10l4 16h-8zM44 4H34l-4 16h8z" fill="#8a1a2a" stroke="#4a0a14" stroke-width="1.2"/><circle cx="32" cy="40" r="18" fill="url(#g_vp)" stroke="#6a4410" stroke-width="2"/><circle cx="32" cy="40" r="13" fill="none" stroke="#7a5414" stroke-width="1.2" stroke-dasharray="2 2"/><text x="32" y="45" text-anchor="middle" font-family="serif" font-weight="700" font-size="13" fill="#4a2c08">VIP</text></svg>';
 IC.fluid='<svg viewBox="0 0 64 64"><defs><linearGradient id="g_fd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a8aa8"/><stop offset=".5" stop-color="#d8f2ff"/><stop offset="1" stop-color="#4a7a98"/></linearGradient></defs><path d="M22 26h20v28a4 4 0 01-4 4H26a4 4 0 01-4-4z" fill="url(#g_fd)" stroke="#1e3a4a" stroke-width="1.6"/><path d="M22 38h20" stroke="#1e3a4a" stroke-width="1" opacity=".5"/><rect x="25" y="40" width="14" height="10" rx="1" fill="#f6ead0" stroke="#7a5418"/><path d="M28 45h8" stroke="#7a5418" stroke-width="1.2"/><rect x="27" y="18" width="10" height="8" fill="#2a1a10"/><path d="M32 18V8" stroke="#2a1a10" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="7" rx="5" ry="4" fill="#3a2a1a"/><path d="M46 14c2 3 2 5 0 6-2-1-2-3 0-6z" fill="#9ad8ff"/></svg>';
-const TOOLIC=[IC.rag,IC.flannel,IC.micro,IC.pad,IC.brush,IC.steel,IC.boar,IC.chamois,IC.sonic,IC.goldb,IC.fluid],NOZIC=[IC.rag,IC.spray,IC.scraper,IC.buffer];
+const TOOLIC=[IC.rag,IC.flannel,IC.micro,IC.pad,IC.brush,IC.steel,IC.boar,IC.chamois,IC.sonic,IC.goldb,IC.fluid,IC.fluid,IC.fluid,IC.fluid],NOZIC=[IC.rag,IC.spray,IC.scraper,IC.buffer];
 
 let shopOpen=false;
 const KEEP=['어서 오게. 걸레 하나도 연장이지.','좋은 연장이 일을 반으로 줄이지.','곰팡이엔 분무, 딱지엔 긁개. 이건 공식일세.','자네 할아버지도 여기 단골이었네.'];
@@ -1568,7 +1628,7 @@ function closeShop(){if(!shopOpen)return;shopOpen=false;$('#shop').classList.rem
 const bar=(l,v,c)=>`<div class="sr"><span>${l}</span><i><i style="width:${Math.round(clamp(v,0,1)*100)}%;background:${c||''}"></i></i></div>`;
 function renderShop(){$('#shm').textContent=won(S.money);
 
- $('#sht').innerHTML=TOOLS.map((o,i)=>{const own=S.tools.includes(i),use=S.tool===i,lock=(o.home||0)>(S.home||0);return`<div class="cx ${own?'own':''}" style="${o.home?'border-color:'+o.col+';box-shadow:0 0 0 1px '+o.col+',0 10px 22px rgba(0,0,0,.35)':''}">${own?`<span class="rib">${use?'사용 중':'보유'}</span>`:o.home?'<span class="rib" style="background:linear-gradient(180deg,#3a6a8a,#1a3a5a)">특별</span>':''}<div class="icn">${TOOLIC[i]}</div><b><span class="dot" style="background:${o.col}"></span>${o.n}</b><p>${TDESC[i]}</p>${bar('세척력',o.pw/2.3)}${bar('크기',o.sz/.16)}${bar('누르기',o.hm/4)}<button class="buy" data-bt="${i}" ${own&&!use?'data-use="1"':''} ${(own&&use)||(!own&&(S.money<o.pr||lock))?'disabled':''}>${own?(use?'사용 중':'이걸로 바꾸기'):lock?HOMES[o.home].n+' 이사 후':won(o.pr)}</button></div>`}).join('');
+ $('#sht').innerHTML=TOOLS.map((o,i)=>{if(o.elite&&!S.tools.includes(i))return '';tslFix();const own=S.tools.includes(i),use=S.tsl.includes(i),lock=(o.home||0)>(S.home||0);return`<div class="cx ${own?'own':''}" style="${o.home?'border-color:'+o.col+';box-shadow:0 0 0 1px '+o.col+',0 10px 22px rgba(0,0,0,.35)':''}">${own?`<span class="rib">${use?(S.tsl[0]===i&&S.tsl[1]===i?'1·2번':S.tsl[0]===i?'1번 장착':'2번 장착'):'보유'}</span>`:o.home?'<span class="rib" style="background:linear-gradient(180deg,#3a6a8a,#1a3a5a)">특별</span>':''}<div class="icn">${TOOLIC[i]}</div><b><span class="dot" style="background:${o.col}"></span>${o.n}</b><p>${TDESC[i]}</p>${bar('세척력',o.pw/2.3)}${bar('크기',o.sz/.16)}${bar('누르기',o.hm/4)}<button class="buy" data-bt="${i}" ${own?'style="display:none"':''} ${(!own&&(S.money<o.pr||lock))?'disabled':''}>${lock?HOMES[o.home].n+' 이사 후':won(o.pr)}</button>${own?`<div class="eq2">${[0,1].map(k=>`<button class="buy" data-eq="${i}" data-s="${k}" ${S.tsl[k]===i?'disabled':''}>${k+1}번 ${S.tsl[k]===i?'장착됨':'장착'}</button>`).join('')}</div>`:''}</div>`}).join('');
  renderLux();$('#she').innerHTML=`<div class="cx ${S.vip?'own':''}" style="border-color:#e8b84a">${S.vip?'<span class="rib">보유</span>':'<span class="rib" style="background:linear-gradient(180deg,#8a1a2a,#4a0a14)">VIP</span>'}<div class="icn">${IC.vip}</div><b>장터 VIP 메달</b><p>장터에서 돈을 내고 매물을 한 번에 새로 들일 수 있습니다. 장터마다 ₩50,000~₩120,000.</p><button class="buy" data-vip="1" ${S.vip||S.money<VIP?'disabled':''}>${S.vip?'보유 중':won(VIP)}</button></div>`+`<div class="cx ${S.loupe?'own':''}">${S.loupe?'<span class="rib">보유</span>':''}<div class="icn">${IC.loupe}</div><b>감정 돋보기</b><p>장터 물건과 닦기 전 물건의 예상 시세를 보여 줍니다. 오차는 대략 ±10~20%입니다.</p><button class="buy" data-loupe="1" ${S.loupe||S.money<LOUPE?'disabled':''}>${S.loupe?'보유 중':won(LOUPE)}</button></div>`;
  $('#shn').innerHTML=NOZ.map((o,i)=>{if(!i)return'';const own=S.nz.includes(i);return`<div class="cx ${own?'own':''}">${own?'<span class="rib">보유</span>':''}<div class="icn">${NOZIC[i]}</div><b>${o.n}</b><p>${o.desc}. ${i+1}번 키로 바꿉니다.</p>${bar('때',o.eff[0]/2.2,'#b9862f')}${bar('곰팡이',o.eff[1]/2.2,'#5d8a3a')}${bar('딱지',o.eff[2]/2.2,'#b0602a')}<button class="buy" data-bn="${i}" ${own||S.money<o.pr?'disabled':''}>${own?'보유 중':won(o.pr)}</button></div>`}).join('')}
 $('#shb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.id==='shx'){closeShop();return}
@@ -1577,6 +1637,7 @@ $('#shb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
  if(b.dataset.loupe){if(S.loupe||S.money<LOUPE)return;S.money-=LOUPE;S.loupe=1;sfx.coin();setTimeout(sfx.chime,120);toast('<b>감정 돋보기</b>를 샀습니다 · 이제 예상 시세가 보입니다');hud(true);card();save();renderShop();return}
  if(b.dataset.lb!=null){const i=+b.dataset.lb,pr=LPPR[i]||30000;if(S.money<pr||S.lps.includes(i))return;S.money-=pr;S.lps.push(i);sfx.coin();toast(`LP <b>${TRACKS[i].n}</b>을(를) 샀습니다`);hud(true);mOn=true;audio();musPlay(i);save();renderShop();return}
  if(b.dataset.lplay!=null){audio();mOn=true;musPlay(+b.dataset.lplay);renderShop();return}
+ if(b.dataset.eq!=null){tslFix();S.tsl[+b.dataset.s]=+b.dataset.eq;tslFix();cursor.material.color.set(TOOLS[S.tool].col);renderNz();sfx.pop();save();renderShop();return}
  const isT=b.dataset.bt!=null,i=+(isT?b.dataset.bt:b.dataset.bn);if(isNaN(i))return;if(isT&&b.dataset.use){selTool(i);renderShop();return}if(isT&&(TOOLS[i].home||0)>(S.home||0))return;const o=isT?TOOLS[i]:NOZ[i];if(S.money<o.pr)return;S.money-=o.pr;if(isT){S.tools.push(i);selTool(i)}else{S.nz.push(i);S.nz.sort()}sfx.coin();setTimeout(sfx.chime,120);toast(`<b>${o.n}</b> 구입${isT?'':' · '+(i+1)+'번 키로 바꿉니다'}`);hud(true);save();renderShop()});
 $('#shop').addEventListener('click',e=>{if(e.target.id==='shop')closeShop()});
 $('#goshop').onclick=openShop;
@@ -1598,7 +1659,7 @@ function notify(P,l){const box=$('#notes');const el=document.createElement('div'
 function openMap(){if(offer)return;openPanel(null);closeShop();closeHome();closeBub();focus=null;const l=lvl();
  $('#dpb').innerHTML=`<h3>장터 지도</h3><p>매물은 30초마다 2개씩 새로 올라오고, 2분이 지나면 사라집니다. 장터마다 최대 5개입니다. 좋은 장터일수록 물건도 값도 높습니다.</p><div>${PLACES.map((p,i)=>`<button class="pl" data-pl="${p.k}" ${!openP(p)?'disabled':''}><span class="pi" style="background:${p.col}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${PLI[i]}</svg></span><span>${p.n}<small>${p.d}</small></span><em data-cnt="${p.k}"></em></button>`).join('')}</div><div class="btns"><button class="btn" id="dpx">닫기</button></div>`;
  mapCounts();$('#dp').classList.add('on');tutEv('map')}
-function mapCounts(){const l=lvl();document.querySelectorAll('[data-cnt]').forEach(e=>{const p=PLACES.find(q=>q.k===e.dataset.cnt);const a=S.mk[p.k]||[];const nw=a.filter(x=>Date.now()-x.t<TICK*1.2).length;e.textContent=!homeOK(p)?HOMES[p.home].n+'로 이사 필요':l<p.lv?'Lv'+p.lv+' 필요':`매물 ${a.length}${nw?' · 새 '+nw:''}`})}
+function mapCounts(){const l=lvl();document.querySelectorAll('[data-cnt]').forEach(e=>{const p=PLACES.find(q=>q.k===e.dataset.cnt);const a=S.mk[p.k]||[];const nw=a.filter(x=>Date.now()-x.t<TICK*1.2).length;e.textContent=!earnOK(p)?'누적 매출 '+(p.earn/1e8)+'억 필요 · 지금 '+((S.earned||0)/1e8).toFixed(1)+'억':!homeOK(p)?HOMES[p.home].n+'로 이사 필요':l<p.lv?'Lv'+p.lv+' 필요':`매물 ${a.length}${nw?' · 새 '+nw:''}`})}
 function goMarket(k){const P=PLACES.find(p=>p.k===k);if(!P||!openP(P)||offer)return;$('#dp').classList.remove('on');openPanel(null);closeShop();
  travel(()=>{if(loc==='market')clearLoc(G.market);S.place=k;buildMarket(P);setLoc('market');sfx.bell();tutEv('marketEnter')},P.n)}
 
@@ -1688,11 +1749,13 @@ function selectPick(d){sfx.pop();
   const w=new THREE.Vector3();d.holder.getWorldPosition(w);w.y+=.33;
   bubAt(w,`<div class="who">${esc(l.who)}</div><h4>${esc(l.label)}${l.mo?'<span class="tg m">곰팡이</span>':''}${l.cr?'<span class="tg c">딱지</span>':''}</h4><div class="stars">${'★'.repeat(l.hint+1)}${'☆'.repeat(4-l.hint)} ${HINTS[l.hint]}</div><p>“${esc(l.say)}”</p><div class="price">${won(l.price)}</div>${S.loupe?`<div class="stars" style="color:#3d6a2a;font-weight:700">🔍 감정가 ${estTxt(l.id,l.seed)}</div>`:""}<div class="stars" id="bexp" style="color:#a0401a">남은 시간 ${fmt(LIFE-(Date.now()-l.t))}</div><div class="btns"><button class="btn" id="bh" ${l.hag?'disabled':''}>흥정</button><button class="btn pri" id="bb" ${full||poor?'disabled':''}>${full?'보관함 가득':poor?'돈 부족':'산다'}</button></div><p style="font-size:11.5px;color:var(--mu)">W A S D로 돌려 볼 수 있습니다</p>`);
   $('#bh').onclick=()=>{l.hag=true;if(Math.random()<P.hag){l.price=Math.round(l.price*(.72+Math.random()*.16)/100)*100;sfx.squeak();relabelLot(d);selectPick(d);toast(`${esc(l.who)}: “에휴, ${won(l.price)}에 가져가쇼.”`)}else{sfx.bad();toast(`${esc(l.who)}: “그럼 안 팔아요.” 물건을 거둬들였습니다`);const A=S.mk[S.place]||[];A.splice(A.indexOf(l),1);removeLot(d);closeBub()}save()};
-  $('#bb').onclick=()=>{if(ITEMS[l.id].key==='record'){if(S.money<l.price)return;S.money-=l.price;{const A=S.mk[S.place]||[];A.splice(A.indexOf(l),1)}removeLot(d,true);closeBub();hud(true);locText();deliverRare(true);return}
+  $('#bb').onclick=()=>{if(ITEMS[l.id].key==='chem'){const c=ITEMS[l.id];if(S.money<l.price)return;S.money-=l.price;{const A=S.mk[S.place]||[];A.splice(A.indexOf(l),1)}removeLot(d,true);closeBub();if(!S.tools.includes(c.tool))S.tools.push(c.tool);sfx.coin();setTimeout(sfx.legend,200);toast(`<b>${esc(c.name)}</b>을(를) 손에 넣었습니다 · Q로 바꿔 쓰세요`,3600);hud(true);locText();save();return}
+   if(l.id===RECORD2.id){if(S.money<l.price)return;S.money-=l.price;{const A=S.mk[S.place]||[];A.splice(A.indexOf(l),1)}removeLot(d,true);closeBub();hud(true);locText();giveLP(TRACKS.findIndex(t=>t.up==='folk'),'💿 <b>1980 포크 전설 앨범</b>을 손에 넣었습니다');return}
+   if(ITEMS[l.id].key==='record'){if(S.money<l.price)return;S.money-=l.price;{const A=S.mk[S.place]||[];A.splice(A.indexOf(l),1)}removeLot(d,true);closeBub();hud(true);locText();deliverRare(true);return}
    if(S.money<l.price||S.inv.length>=capN())return;if(ITEMS[l.id].uniq){S.uq=S.uq||{};S.uq[l.id]=1;setTimeout(()=>{sfx.legend();toast(`세상에 하나뿐인 <b>${esc(ITEMS[l.id].name)}</b>을(를) 손에 넣었습니다`,4200)},400)}S.money-=l.price;tripBuys.push(S.uid);S.buys=(S.buys||0)+1;let bid=l.id,lucky=0;if(S.buys===5&&ITEMS[l.id].value<200000){const v=ITEMS[l.id],goal=300000+l.price;const near=a=>a.filter(x=>x.tier>=2&&x.tier<=3).sort((p,q)=>Math.abs(p.value-goal)-Math.abs(q.value-goal))[0];const same=near(ITEMS.filter(x=>x.a===v.a));const alt=same&&Math.abs(same.value-goal)<150000?same:near(ITEMS);bid=alt.id;lucky=1}S.inv.push({uid:S.uid++,id:bid,seed:l.seed,clean:0,rev:false,paid:l.price,label:l.label,mo:l.mo,cr:l.cr,off:-1,lucky,oid:l.id});{const A=S.mk[S.place]||[];A.splice(A.indexOf(l),1)}removeLot(d,true);closeBub();sfx.coin();toast(`<b>${esc(l.label)}</b>을(를) 샀습니다`);hud(true);locText();save();tutEv('bought')}}
  else{focus=d;yaw=0;pitch=0;const isT=d.kind==='tool',o=isT?TOOLS[d.i]:NOZ[d.i];const own=isT?S.tools.includes(d.i):S.nz.includes(d.i);const w=new THREE.Vector3();d.model.getWorldPosition(w);w.y+=.35;
   bubAt(w,`<div class="who">${isT?'세척 도구':'노즐'}</div><h4>${o.n}</h4><p>${isT?TDESC[d.i]+` 세척력 ×${o.pw}, 크기 ${Math.round(o.sz/.085*100)}%`:o.desc+` · 때 ×${o.eff[0]} 곰팡이 ×${o.eff[1]} 딱지 ×${o.eff[2]}`}</p><div class="price">${own?'보유 중':won(o.pr)}</div><div class="btns"><button class="btn pri" id="bt" ${own||S.money<o.pr?'disabled':''}>${own?'보유 중':S.money<o.pr?'돈 부족':'구입'}</button></div>`);
-  $('#bt').onclick=()=>{if(S.money<o.pr)return;S.money-=o.pr;if(isT){S.tools.push(d.i);S.tool=Math.max(...S.tools)}else{S.nz.push(d.i);S.nz.sort()}audio();sfx.chime();toast(`<b>${o.n}</b> 구입${isT?'':' · '+(d.i+1)+'번 키로 바꿉니다'}`);hud(true);save();d.tag.material.map=tagTex(['보유',o.n],'#c9c2b0');d.tag.material.needsUpdate=true;sparkle(w,'#ffe6a0',30,.3);selectPick(d)}}}
+  $('#bt').onclick=()=>{if(S.money<o.pr)return;S.money-=o.pr;if(isT){S.tools.push(d.i);selTool(d.i)}else{S.nz.push(d.i);S.nz.sort()}audio();sfx.chime();toast(`<b>${o.n}</b> 구입${isT?'':' · '+(d.i+1)+'번 키로 바꿉니다'}`);hud(true);save();d.tag.material.map=tagTex(['보유',o.n],'#c9c2b0');d.tag.material.needsUpdate=true;sparkle(w,'#ffe6a0',30,.3);selectPick(d)}}}
 
 /* ---------- 하루 흐름 ---------- */
 function morning(){S.phase='pick';dispose();setLoc('work');const l=lvl();
@@ -1722,12 +1785,12 @@ function showOffer(msg){const o=offer,v=ITEMS[o.inst.id];const line=msg||LINES[M
  <div class="btns"><button class="btn" id="mno">보류</button><button class="btn" id="mhag" ${o.hag?'disabled':''}>흥정하기</button><button class="btn pri" id="mok">판다</button></div>`;
  $('#modal').classList.add('on');$('#mok').focus();$('#mno').onclick=closeOffer;
  $('#mhag').onclick=()=>{o.hag=true;if(Math.random()<.55){o.price=Math.round(o.price*(1.1+Math.random()*.18)/100)*100;sfx.squeak();showOffer('허허, 장사 잘하시네. '+won(o.price)+'까지 드리지요.')}else{sfx.bad();$('#mb').innerHTML=`<h4>${esc(o.who)}</h4><p>“에이, 그럼 됐습니다.” 손님이 가게를 나갔습니다.</p><div class="sub">1분 뒤에 다른 손님이 옵니다.</div><div class="btns"><button class="btn pri" id="mno2">확인</button></div>`;$('#mno2').onclick=closeOffer}};
- $('#mok').onclick=()=>{const inst=o.inst;S.money+=o.price;S.earned+=o.price;S.sold++;setTimeout(()=>rankPush(true),500);const profit=o.price-inst.paid;if(!S.best||o.price>S.best.p)S.best={p:o.price,n:v.name};live.delete(inst.uid);S.inv=S.inv.filter(i=>i!==inst);if(S.bench===inst.uid){dispose();S.bench=null}sfx.coin();setTimeout(sfx.coin,140);$('#modal').classList.remove('on');offer=null;toast(`<b>${won(o.price)}</b>에 팔았습니다`);addXp(10+clamp(profit/4000,0,60));hud(true);card();save();if(panel)renderPanel();tutEv('sold');const nx=S.inv[0];if(nx)setTimeout(()=>{if(loc==='work'&&S.bench==null)setBench(nx.uid)},700)}}
+ $('#mok').onclick=()=>{const inst=o.inst;{const was=S.earned||0;S.money+=o.price;S.earned+=o.price;S.sold++;if(was<2e9&&S.earned>=2e9)setTimeout(()=>{sfx.legend();toast('✉️ <b>세계 비밀 경매</b>에서 초대장이 왔습니다 · 장터 지도에서 확인하세요',5000);const P=PLACES.find(p=>p.k==='elite');for(let j=0;j<3;j++)addListing(P,true)},1200)}setTimeout(()=>rankPush(true),500);const profit=o.price-inst.paid;if(!S.best||o.price>S.best.p)S.best={p:o.price,n:v.name};live.delete(inst.uid);S.inv=S.inv.filter(i=>i!==inst);if(S.bench===inst.uid){dispose();S.bench=null}sfx.coin();setTimeout(sfx.coin,140);$('#modal').classList.remove('on');offer=null;toast(`<b>${won(o.price)}</b>에 팔았습니다`);addXp(10+clamp(profit/4000,0,60));hud(true);card();save();if(panel)renderPanel();tutEv('sold');const nx=S.inv.find(i=>i.clean<1)||S.inv[0];if(nx)setTimeout(()=>{if(loc==='work'&&S.bench==null){setBench(nx.uid);toast('다음 물건을 작업대에 올렸습니다',1600)}},900)}}
 $('#bsell').onclick=callCustomer;
 $('#bhang').onclick=hangPainting;
 $('#bstore').onclick=()=>{if(!cur)return;dispose();S.bench=null;card();save();toast('보관함에 넣었습니다');if(panel)renderPanel()};
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&offer)closeOffer()});
-function setBench(uid){dispose();S.bench=uid;const inst=benchInst();if(inst){const vb=ITEMS[inst.id];const bs=vb.big?vb.bs:1;pivotY=.78+(bs-1)*.5;camBase=2.55*bs;camMax=3.8*bs;camDistT=camBase;panXT=panYT=0;cur=buildItem(inst,{edge:true,big:bs,size:(vb.big||vb.key==='painting')?1024:512});pivot.add(cur.inner);yaw=-.5;pitch=.12;yawV=0;pitchV=0;pop=0;layerInfo=layerLeft();
+function setBench(uid){dispose();S.bench=uid;const inst=benchInst();if(inst){const vb=ITEMS[inst.id];const bs=vb.big?vb.bs:1;pivotY=.78+(bs-1)*.5;camBase=2.55*bs;camMax=3.8*bs;camDistT=camBase;panXT=panYT=0;cur=buildItem(inst,{edge:true,big:bs,size:(vb.big||isArt(vb))?1024:512});pivot.add(cur.inner);yaw=-.5;pitch=.12;yawV=0;pitchV=0;pop=0;layerInfo=layerLeft();
   const sc0=scanDirt();const L=live.get(inst.uid);if(L&&!L.spBase){L.spBase=Array.from(sc0.sp);L.spDone=L.spBase.map((b,k)=>b<40)}cur.L=L;
   if(L)L.spDone=L.spDone.map((d,k)=>d||sc0.sp[k]<L.spBase[k]*.04);
 
@@ -1736,7 +1799,7 @@ function setBench(uid){dispose();S.bench=uid;const inst=benchInst();if(inst){con
   if(inst.pk&&cur.visHi)inst.pk.forEach(z=>{if(!z.d&&(z.v>=cur.VP.length/3||!visAt(z.v,1)))z.d=1});
   if(!inst.pk&&inst.clean<.2){const n=Math.random()<.25?0:1+(Math.random()<.45)+(Math.random()<.2);inst.pk=[];const VP=cur.VP,VN=cur.VN;const cand=[];for(let i=0;i<VP.length/3;i++){const dx=VP[i*3],dy=VP[i*3+1],dz=VP[i*3+2];if(VN[i*3]*dx+VN[i*3+1]*dy+VN[i*3+2]*dz>.02*Math.hypot(dx,dy,dz)&&dy>-.35&&VN[i*3+1]>-.5&&visAt(i))cand.push(i)}
    for(let k=0;k<n&&cand.length;k++){let v=cand[Math.random()*cand.length|0];if(inst.pk.some(z=>{const d=Math.hypot(VP[z.v*3]-VP[v*3],VP[z.v*3+1]-VP[v*3+1],VP[z.v*3+2]-VP[v*3+2]);return d<.15}))continue;inst.pk.push({t:['nail','gum','tag','nail','screw'][Math.random()*5|0],v,d:0})}}
-  buildPulls(inst)}card();hud();save()}
+  buildPulls(inst);if(cur.hinges&&cur.hinges.length){if(lockLeft(inst))tipOnce('screw','나사를 <b>꾹 누르고 있으면</b> 빙글빙글 풀립니다. 다 풀면 <b>O</b>로 열 수 있어요');else tipOnce('open','이 물건은 <b>O</b> 키로 열어 안쪽까지 닦아야 합니다')}else if((inst.pk||[]).some(z=>!z.d))tipOnce('pull','박힌 것은 <b>꾹 눌러</b> 뽑아야 다 닦을 수 있습니다')}card();hud();save()}
 $('#snd').onclick=()=>{muted=!muted;try{localStorage.setItem(KEY+'-mute',muted?'1':'0')}catch(e){}$('#snd').style.opacity=muted?.4:1;if(!muted){audio();if(AC&&!mTr&&!opening)musPlay(S.lp)}else if(nGain)nGain.gain.value=0;if(MB)MB.gain.setTargetAtTime(!muted&&mOn?.5:0,AC.currentTime,.2);if(typeof renderLP==='function')renderLP()};$('#snd').style.opacity=muted?.4:1;
 $('#hb').onclick=()=>$('#help').classList.toggle('on');$('#hok').onclick=()=>$('#help').classList.remove('on');
 
@@ -1767,10 +1830,12 @@ const TRACKS=[
  {n:'반짝 디스코',g:'디스코',up:'disco',bpm:120,meter:4,key:'minor',swing:0,inst:'ep',seed:137,col:'#d040c0',d:'광낸 놋그릇처럼 번쩍이는 춤곡',prog:ch('Am7 Dm7 G7 CM7 Am7 Dm7 E7 Am7')},
  {n:'먼지털이 래그타임',g:'래그타임',up:'rag',bpm:138,meter:4,key:'major',swing:0,inst:'pno',seed:139,col:'#e0a020',d:'통통 튀는 왼손과 장난스러운 오른손',prog:ch('C A7 D7 G7 C C7 F G7')},
  {n:'흥정 한판 셔플',g:'셔플',up:'shuffle',bpm:144,meter:4,key:'major',swing:1,inst:'ep',seed:149,col:'#40b060',d:'값을 깎고 웃으며 악수하는 셔플',prog:ch('G7 G7 C7 G7 D7 C7 G7 D7')},
+ {n:'1980 · 들꽃 포크',g:'1980년대 포크',up:'folk',gift:1,bpm:96,meter:4,key:'major',swing:0,inst:'ep',seed:1980,col:'#7ab070',d:'통기타와 하모니카 같은 노래. 한 시대를 울린 포크 전설의 초판',prog:ch('G D Em C G D C D')},
+ {n:'색면의 시간',g:'앰비언트 재즈',gift:1,bpm:62,meter:4,key:'minor',swing:0,inst:'ep',seed:1010,col:'#c8402a',d:'색면 추상 열 점을 모두 모은 사람에게만 주어지는 판',prog:ch('Am9 Fmaj7 Dm9 Em7 Am9 Fmaj7 Bm7b5 E7')},
  {n:'1947 · 달빛 무도회',g:'1940년대 빅밴드',up:'bigband',rare:1,bpm:156,meter:4,key:'major',swing:1,inst:'pno',seed:1947,col:'#e8c060',d:'금박 라벨의 SP판. 관악기와 피아노가 함께 춤춘다. 판매가 +25%',prog:ch('C Am7 Dm7 G7 Em7 A7 Dm7 G7')}];
 const LPPR=[0,25000,30000,35000,40000,30000,45000,25000,35000,40000,50000,35000,40000,30000,45000,50000,50000,50000,50000,50000,0];
 let MB=null,mTimer=null,mNext=0,mBar=0,mTr=null,mOn=true;
-function musInit(){if(!AC||MB)return;const comp=AC.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=3;comp.connect(AC.destination);
+function musInit(){if(!AC||MB)return;const comp=AC.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=3;MV=AC.createGain();MV.gain.value=VOL.m;MV.connect(AC.destination);comp.connect(MV);
  MB=AC.createGain();MB.gain.value=0;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;MB.connect(lp);lp.connect(comp);
  const len=AC.sampleRate*2.6,ir=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
  const cv=AC.createConvolver();cv.buffer=ir;const wet=AC.createGain();wet.gain.value=.28;lp.connect(cv);cv.connect(wet);wet.connect(comp);
@@ -1787,6 +1852,7 @@ function note(t,m,v,dur,kind){if(!MB)return;const f=hz(m);const g=AC.createGain(
   [o1,o2,o3].forEach(o=>{o.start(t);o.stop(t+dur+1)})}
  else if(kind==='ep'){const c=AC.createOscillator(),mo=AC.createOscillator(),mg=AC.createGain();c.type='sine';c.frequency.value=f;mo.type='sine';mo.frequency.value=f;mg.gain.setValueAtTime(f*1.6,t);mg.gain.exponentialRampToValueAtTime(f*.08,t+.5);mo.connect(mg).connect(c.frequency);c.connect(g);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.3,t+.004);g.gain.exponentialRampToValueAtTime(v*.12,t+.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur+1.1);c.start(t);mo.start(t);c.stop(t+dur+1.2);mo.stop(t+dur+1.2)}
+ else if(kind==='gtr'){const o=AC.createOscillator(),o2=AC.createOscillator(),lp=AC.createBiquadFilter();o.type='sawtooth';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2.003;lp.type='lowpass';lp.Q.value=.7;lp.frequency.setValueAtTime(Math.min(8000,f*7),t);lp.frequency.exponentialRampToValueAtTime(Math.max(200,f*1.1),t+.45);o.connect(lp);o2.connect(lp);lp.connect(g);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.13,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.6);o.start(t);o2.start(t);o.stop(t+dur+.7);o2.stop(t+dur+.7)}
  else if(kind==='brass'){const o=AC.createOscillator(),o2=AC.createOscillator(),lp=AC.createBiquadFilter(),vb=AC.createOscillator(),vg=AC.createGain();o.type='sawtooth';o2.type='sawtooth';o.frequency.value=f;o2.frequency.value=f*1.004;vb.frequency.value=5.2;vg.gain.value=f*.006;vb.connect(vg);vg.connect(o.frequency);vg.connect(o2.frequency);lp.type='lowpass';lp.Q.value=1.2;lp.frequency.setValueAtTime(f*1.2,t);lp.frequency.linearRampToValueAtTime(f*4.5,t+.06);lp.frequency.exponentialRampToValueAtTime(f*2.4,t+dur);o.connect(lp);o2.connect(lp);lp.connect(g);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.16,t+.04);g.gain.setValueAtTime(v*.14,t+Math.max(.05,dur-.06));g.gain.exponentialRampToValueAtTime(.0001,t+dur+.12);[o,o2,vb].forEach(x=>{x.start(t);x.stop(t+dur+.15)})}
  else if(kind==='bass'){const o=AC.createOscillator(),o2=AC.createOscillator(),lp=AC.createBiquadFilter();o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f;lp.type='lowpass';lp.frequency.value=520;o.connect(lp);o2.connect(lp);lp.connect(g);
@@ -1807,6 +1873,7 @@ function upBar(tr,bar,t0,beat,root,q,nxt,fade,sw,sec){const st=tr.up,M=tr.meter,
  const ch3=[mid(0),mid(1),mid(2)];const sh=b=>b%1?sw:0;
  if(st==='boogie'){const pat=[0,4,7,9,10,9,7,4];pat.forEach((iv,k)=>note(t0+k*beat*.5+sh(k*.5),36+root+iv,.42*f,beat*.45,'pno'));if(!intro)[1,3].forEach(b=>ch3.forEach(m=>note(t0+b*beat,m+(q.length>3?0:0),.2*f,beat*.3,'pno')));if(!intro&&bar%2)ch3.forEach(m=>note(t0+2.5*beat+sw,m+12,.14*f,beat*.25,'pno'));
   for(let b=0;b<M;b++){hat(t0+b*beat,.7*f);hat(t0+b*beat+beat*.5+sw,.45*f);if(b%2===0)kick(t0+b*beat,.7*f);else if(!intro)snare(t0+b*beat,.55*f)}}
+ else if(st==='folk'){const low=[40+((root-4+12)%12),47+((root-4+12)%12)];const vo=[...low,...ch3.map(m=>m-12),ch3[0]];[[0,1,.9],[1,-1,.5],[1.5,1,.6],[2,1,.85],[2.5,-1,.45],[3,1,.6],[3.5,-1,.5]].forEach(([b,dir,v])=>{const ord=dir>0?vo:[...vo].reverse();ord.forEach((m,i)=>note(t0+b*beat+i*.014,m,v*.55*f,beat*.9,'gtr'))});note(t0,36+root,.32*f,beat*1.8,'bass');note(t0+2*beat,36+root+7,.28*f,beat*1.8,'bass');if(!intro)for(let e=0;e<8;e++)hat(t0+e*beat*.5,(e%2?.25:.15)*f)}
  else if(st==='bigband'){for(let b=0;b<M;b++){const tn=b===0?0:b===M-1?((nxt-root+12)%12)-1:q[b%q.length];note(t0+b*beat,36+root+((tn%12)+12)%12,.5*f,beat*.9,'bass')}
   if(!intro){const hit=bar%2?[[1.5,.5],[3,.4]]:[[0,.9],[2.5,.4]];hit.forEach(([b,l])=>ch3.forEach((m,i)=>note(t0+b*beat+sh(b),m+(i===2?-12:0),.55*f,beat*l,'brass')));[[1,.25],[3,.25]].forEach(([b,v])=>ch3.forEach(m=>note(t0+b*beat,m-12,v*f,beat*.3,'pno')))}
   for(let b=0;b<M;b++){hat(t0+b*beat,.8*f);if(b%2)hat(t0+b*beat+beat*.5+sw,.55*f);if(b%2&&!intro)snare(t0+b*beat,.22*f);kick(t0+b*beat,.28*f)}}
@@ -1857,7 +1924,7 @@ function renderLP(){const t=TRACKS[S.lp];if(!t)return;$('#lpd').innerHTML=disc(t
 const sweepL=new THREE.PointLight('#fff6e0',0,3,1.2);G.work.add(sweepL);let sweepT=-1;
 function shineSweep(){return;sweepT=0;const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
 function sweepTick(dt){if(sweepT<0)return;sweepT+=dt;const k=sweepT/1.8;if(k>=1){sweepL.intensity=0;sweepT=-1;return}const w=new THREE.Vector3();pivot.getWorldPosition(w);const a=-1.2+k*2.4;sweepL.position.set(w.x+Math.sin(a)*.9,w.y+.6-k*.9,w.z+Math.cos(a)*.9);sweepL.intensity=Math.sin(k*PI)*9;if(Math.random()<.6){const p=w.clone();p.x+=(Math.random()-.5)*.6;p.y+=(Math.random()-.5)*.6;p.z+=.35;sparkle(p,'#fffbe8',2,.05)}}
-function dropLP(){S.fin=(S.fin||0)+1;const left=[...TRACKS.keys()].filter(i=>!S.lps.includes(i)&&!TRACKS[i].rare);if(!left.length)return;if(!(S.fin===2||S.fin===6||Math.random()<.14))return;
+function dropLP(){S.fin=(S.fin||0)+1;const left=[...TRACKS.keys()].filter(i=>!S.lps.includes(i)&&!TRACKS[i].rare&&!TRACKS[i].gift);if(!left.length)return;if(!(S.fin===2||S.fin===6||Math.random()<.14))return;
  const ups=left.filter(k=>TRACKS[k].up);const i=(S.fin===2&&ups.length?ups:left)[Math.random()*(S.fin===2&&ups.length?ups:left).length|0];S.lps.push(i);save();setTimeout(()=>{sfx.legend();const t=TRACKS[i];const box=$('#notes');const el=document.createElement('div');el.className='nt gold';el.innerHTML=`<span style="width:44px;height:44px;flex:none">${disc(t.col,true)}</span><div class="nb"><b>LP 발견!</b><span>물건 속에서 「${t.n}」(${t.g})가 나왔습니다</span></div><button class="sm pri">틀기</button>`;
   el.querySelector('button').onclick=()=>{el.remove();audio();mOn=true;musPlay(i)};box.prepend(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),450)},9000);renderLP()},1800)}
 function renderLPList(){$('#lpl').innerHTML=`<div class="lph">내 LP <small>닦다 보면 물건 속에서 나옵니다</small></div>`+S.lps.map(i=>`<button class="lpr ${i===S.lp?'on':''}" data-lp="${i}">${disc(TRACKS[i].col,i===S.lp&&mOn)}<span><b>${TRACKS[i].n}</b><small>${TRACKS[i].g} · ${TRACKS[i].d}</small></span></button>`).join('')}
@@ -1935,11 +2002,11 @@ function winView(c,w,h,k){const R=mul(500+k);
  else{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0c1428');g.addColorStop(1,'#3a4a6a');c.fillStyle=g;c.fillRect(0,0,w,h);const mg=c.createRadialGradient(w*.72,h*.22,0,w*.72,h*.22,60);mg.addColorStop(0,'rgba(255,250,220,1)');mg.addColorStop(.3,'rgba(255,240,200,.9)');mg.addColorStop(.32,'rgba(255,240,200,.25)');mg.addColorStop(1,'rgba(255,240,200,0)');c.fillStyle=mg;c.fillRect(0,0,w,h);
   for(let r=0;r<2;r++){const y=h*(.6+r*.16);c.fillStyle=r?'#0a0a10':'#161620';c.beginPath();c.moveTo(-10,y+20);c.quadraticCurveTo(w*.25,y-30,w*.5,y-10);c.quadraticCurveTo(w*.75,y-30,w+10,y+20);c.lineTo(w+10,h);c.lineTo(-10,h);c.fill();c.strokeStyle='rgba(255,255,255,.08)';for(let x=0;x<w;x+=8){c.beginPath();c.moveTo(x,y);c.lineTo(x,y+30);c.stroke()}}
   c.fillStyle='#ffd890';c.fillRect(w*.2,h*.82,16,12);c.fillRect(w*.62,h*.84,14,10)}}
-function applyHome(){const h=S.home||0;for(const c of [...homeDeco.children]){homeDeco.remove(c);c.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}})}
+function applyHome(){const h=S.home||0;if(typeof applyGallery==='function'&&S.started)setTimeout(applyGallery,0);for(const c of [...homeDeco.children]){homeDeco.remove(c);c.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}})}
  // 벽: 갈라진 회벽 → 칠한 회벽과 포스터 → 나무 징두리벽 → 다마스크 벽지 → 한옥 창호
  if(workWall.material.map)workWall.material.map.dispose();workWall.material.map=wallTex(h);workWall.material.color.set('#ffffff');workWall.material.needsUpdate=true;
  // 창밖 풍경: 골목 벽돌 → 가로등 골목 → 시장 등불 → 도시 야경 → 한옥 지붕과 달
- {const v=canvasTex(320,320,(c,w,hh)=>winView(c,w,hh,h));const W=1.15,Hh=1.15,x=2.55,y=1.75;homeDeco.add(mesh(new THREE.PlaneGeometry(W,Hh),new THREE.MeshBasicMaterial({map:v,toneMapped:false,color:'#c8c0b0'}),[x,y,-2.185],0,false));const fr=std(h===4?'#3a2414':h===3?'#1a1a1a':'#4a3020',.6);
+ {const v=canvasTex(320,320,(c,w,hh)=>winView(c,w,hh,h));const W=.8,Hh=1.0,x=2.95,y=1.65;homeDeco.add(mesh(new THREE.PlaneGeometry(W,Hh),new THREE.MeshBasicMaterial({map:v,toneMapped:false,color:'#c8c0b0'}),[x,y,-2.185],0,false));const fr=std(h===4?'#3a2414':h===3?'#1a1a1a':'#4a3020',.6);
   homeDeco.add(mesh(BX(W+.12,.07,.08),fr,[x,y+Hh/2,-2.16],0,false),mesh(BX(W+.12,.09,.12),fr,[x,y-Hh/2,-2.15],0,false),mesh(BX(.07,Hh,.08),fr,[x-W/2,y,-2.16],0,false),mesh(BX(.07,Hh,.08),fr,[x+W/2,y,-2.16],0,false),mesh(BX(.035,Hh,.05),fr,[x,y,-2.16],0,false),mesh(BX(W,.035,.05),fr,[x,y,-2.16],0,false));
   if(h===4)for(let i=1;i<4;i++){homeDeco.add(mesh(BX(.02,Hh,.04),fr,[x-W/2+i*W/4,y,-2.16],0,false),mesh(BX(W,.02,.04),fr,[x,y-Hh/2+i*Hh/4,-2.16],0,false))}}
  if(h>=1){const lan=new THREE.Group();lan.add(mesh(CY(.004,.004,.5,6),std('#2a1a10',.6),[0,.25,0],0,false));const paper=new THREE.MeshStandardMaterial({color:'#f0c070',emissive:'#ff9a40',emissiveIntensity:.9,roughness:.9});lan.add(mesh(LA([[0,-.13],[.07,-.12],[.1,-.05],[.1,.05],[.07,.12],[0,.13]],18),paper,[0,-.13,0],0,false));lan.add(mesh(CY(.05,.05,.02,16),std('#2a1a10',.5),[0,-.255,0],0,false),mesh(CY(.05,.05,.02,16),std('#2a1a10',.5),[0,-.005,0],0,false));lan.position.set(-2.9,2.75,-1.6);homeDeco.add(lan);
@@ -1947,8 +2014,8 @@ function applyHome(){const h=S.home||0;for(const c of [...homeDeco.children]){ho
  if(h>=2){
   const rug=canvasTex(256,128,(c,w,hh)=>{c.fillStyle='#7a2a2a';c.fillRect(0,0,w,hh);c.strokeStyle='#d8b060';c.lineWidth=6;c.strokeRect(10,10,w-20,hh-20);c.fillStyle='#d8b060';for(let i=0;i<6;i++){c.beginPath();c.arc(40+i*36,hh/2,8,0,7);c.fill()}});
   homeDeco.add(mesh(new THREE.PlaneGeometry(1.4,.7),std('#fff',1,0,{map:rug}),[-1.9,.003,.9],[-RX,0,.3],false))}
- if(h>=4){[[-1.15,1.55,'sansu',.9,.62],[1.15,1.6,'portrait',.62,.78]].forEach(([x,y,k,w,hh],i)=>{const t=canvasTex(512,Math.round(512*hh/w),(c,W,H)=>drawArt(c,0,0,W,H,k,mul(40+i)));homeDeco.add(mesh(new THREE.PlaneGeometry(w,hh),new THREE.MeshStandardMaterial({map:t,roughness:.7}),[x,y,-2.14],0,false));const fr=std('#c9a24a',.3,1);homeDeco.add(mesh(BX(w+.1,.05,.04),fr,[x,y+hh/2+.02,-2.15],0,false),mesh(BX(w+.1,.05,.04),fr,[x,y-hh/2-.02,-2.15],0,false),mesh(BX(.05,hh+.1,.04),fr,[x-w/2-.02,y,-2.15],0,false),mesh(BX(.05,hh+.1,.04),fr,[x+w/2+.02,y,-2.15],0,false))})}
- if(h>=3){const fr=std('#c9a24a',.3,1);for(const x of[-2.9,-1.9]){homeDeco.add(mesh(BX(.7,.9,.04),fr,[x,1.7,-2.17]));const art=canvasTex(128,160,(c,w,hh)=>{const g=c.createLinearGradient(0,0,w,hh);g.addColorStop(0,'#2a3a5a');g.addColorStop(1,'#8a5a3a');c.fillStyle=g;c.fillRect(0,0,w,hh);c.fillStyle='rgba(255,230,180,.7)';c.beginPath();c.arc(w*.6,hh*.35,20,0,7);c.fill();c.fillStyle='#1a1a2a';c.beginPath();c.moveTo(0,hh);c.lineTo(w*.4,hh*.55);c.lineTo(w*.7,hh*.75);c.lineTo(w,hh*.5);c.lineTo(w,hh);c.fill()});homeDeco.add(mesh(new THREE.PlaneGeometry(.6,.8),std('#fff',.8,0,{map:art}),[x,1.7,-2.14],0,false))}
+ if(false){[[-1.15,1.55,'sansu',.9,.62],[1.15,1.6,'portrait',.62,.78]].forEach(([x,y,k,w,hh],i)=>{const t=canvasTex(512,Math.round(512*hh/w),(c,W,H)=>drawArt(c,0,0,W,H,k,mul(40+i)));homeDeco.add(mesh(new THREE.PlaneGeometry(w,hh),new THREE.MeshStandardMaterial({map:t,roughness:.7}),[x,y,-2.14],0,false));const fr=std('#c9a24a',.3,1);homeDeco.add(mesh(BX(w+.1,.05,.04),fr,[x,y+hh/2+.02,-2.15],0,false),mesh(BX(w+.1,.05,.04),fr,[x,y-hh/2-.02,-2.15],0,false),mesh(BX(.05,hh+.1,.04),fr,[x-w/2-.02,y,-2.15],0,false),mesh(BX(.05,hh+.1,.04),fr,[x+w/2+.02,y,-2.15],0,false))})}
+ if(h>=3){const fr=std('#c9a24a',.3,1);for(const x of[]){homeDeco.add(mesh(BX(.7,.9,.04),fr,[x,1.7,-2.17]));const art=canvasTex(128,160,(c,w,hh)=>{const g=c.createLinearGradient(0,0,w,hh);g.addColorStop(0,'#2a3a5a');g.addColorStop(1,'#8a5a3a');c.fillStyle=g;c.fillRect(0,0,w,hh);c.fillStyle='rgba(255,230,180,.7)';c.beginPath();c.arc(w*.6,hh*.35,20,0,7);c.fill();c.fillStyle='#1a1a2a';c.beginPath();c.moveTo(0,hh);c.lineTo(w*.4,hh*.55);c.lineTo(w*.7,hh*.75);c.lineTo(w,hh*.5);c.lineTo(w,hh);c.fill()});homeDeco.add(mesh(new THREE.PlaneGeometry(.6,.8),std('#fff',.8,0,{map:art}),[x,1.7,-2.14],0,false))}
   const glass=std('#cfe8f0',.05,0,{transparent:true,opacity:.18,depthWrite:false});homeDeco.add(mesh(BX(.9,1.1,.6),glass,[2.7,.55,-1.3],0,false));homeDeco.add(mesh(BX(.95,.08,.65),std('#1a1a1a',.3),[2.7,.04,-1.3]));
   for(const x of[-1.5,1.5]){const sl=new THREE.SpotLight('#cfe0ff',14,6,.35,.6,1.5);sl.position.set(x,3.2,-1.2);sl.target.position.set(x*1.3,1.5,-2.2);homeDeco.add(sl,sl.target)}}}
 function openHome(){if(loc!=='work'||offer)return;openPanel(null);closeShop();const h=S.home||0;
@@ -2017,20 +2084,43 @@ $('#signmk').addEventListener('click',e=>{if(e.target.id==='signmk')closeSign()}
 
 
 
-/* ---------- 벽에 건 그림 ---------- */
-const galDeco=new THREE.Group();G.work.add(galDeco);const GALPOS=[[-1.15,1.58],[1.15,1.58],[-2.42,1.6],[0,1.56]];
-const galVal=()=>(S.gal||[]).reduce((a,g)=>a+(ITEMS[g.id]?ITEMS[g.id].value:0),0);
-function applyGallery(){for(const c of [...galDeco.children]){galDeco.remove(c);c.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}})}
- (S.gal||[]).forEach((g,i)=>{const v=ITEMS[g.id];if(!v)return;const [x,y]=GALPOS[i];const w=.82,h=.6;const grp=new THREE.Group();grp.position.set(x,y,-2.12);
-  const t=canvasTex(512,375,(c,W,H)=>drawArt(c,0,0,W,H,v.pat.slice(4),mul(g.seed>>>0)));grp.position.z=-2.1;grp.add(mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.75}),[0,0,.02],0,false));
-  const gold=v.tier>=3&&!['art_sansu','art_minhwa','art_flower'].includes(v.pat);const fr=std(gold?'#d9b058':'#5a3a20',gold?.3:.6,gold?1:0);
-  grp.add(mesh(BX(w+.1,.06,.05),fr,[0,h/2+.02,0],0,false),mesh(BX(w+.1,.06,.05),fr,[0,-h/2-.02,0],0,false),mesh(BX(.06,h+.1,.05),fr,[-w/2-.02,0,0],0,false),mesh(BX(.06,h+.1,.05),fr,[w/2+.02,0,0],0,false));
-  const lamp=mesh(CY(.02,.03,.16,12),std('#c9a24a',.3,1),[0,h/2+.1,.08],[1.1,0,0],false);grp.add(lamp);
-  grp.userData.gal=i;grp.traverse(o=>{o.userData.gal=i});galDeco.add(grp)})}
-function hangPainting(){const inst=benchInst();if(!inst)return;const v=ITEMS[inst.id];if(v.key!=='painting'||inst.clean<1)return;S.gal=S.gal||[];
- if(S.gal.length>=4){const old=S.gal.shift();if(S.inv.length>=capN()){S.gal.unshift(old);toast('벽이 가득 찼고 보관함도 가득 찼습니다');return}S.inv.push({uid:S.uid++,id:old.id,seed:old.seed,clean:1,rev:true,paid:old.paid||0,label:ITEMS[old.id].name,mo:0,cr:0,off:-1});toast(`가장 오래 건 <b>${esc(ITEMS[old.id].name)}</b>은(는) 보관함으로 내렸습니다`,2600)}
- S.gal.push({id:inst.id,seed:inst.seed,paid:inst.paid});S.inv=S.inv.filter(x=>x.uid!==inst.uid);dispose();S.bench=null;applyGallery();card();hud(true);save();sfx.chime();setTimeout(()=>toast(`<b>${esc(v.name)}</b>을(를) 작업실 벽에 걸었습니다 · 명성 +${num(v.value)}`,3000),200);rankPush(true)}
-function takeDown(i){const g=(S.gal||[])[i];if(!g)return;if(S.inv.length>=capN()){sfx.bad();toast('보관함이 가득 찼습니다');return}S.gal.splice(i,1);S.inv.push({uid:S.uid++,id:g.id,seed:g.seed,clean:1,rev:true,paid:g.paid||0,label:ITEMS[g.id].name,mo:0,cr:0,off:-1});applyGallery();closeBub();hud(true);save();sfx.pop();toast(`<b>${esc(ITEMS[g.id].name)}</b>을(를) 보관함으로 내렸습니다`)}
+/* ---------- 진열: 그림·진열품·LP ---------- */
+const galDeco=new THREE.Group();G.work.add(galDeco);
+const PSLOT=[[-.95,1.6],[.95,1.6],[0,1.6],[-1.9,1.6],[1.9,1.6]],CSLOT=[-1.32,-.66,0,.66,1.32],LSLOT=[-1.96,1.96];
+const artSlots=()=>[1,2,3,4,5][S.home||0];
+function dispFix(){if(!Array.isArray(S.gal))S.gal=[];if(S.gal.length<5||S.gal.some(x=>x&&x.slot!=null)){const a=[null,null,null,null,null];S.gal.forEach((g,i)=>{if(g&&i<5)a[i]=g});S.gal=a}S.disp=S.disp||[null,null,null,null,null];S.lpw=S.lpw||[null,null]}
+const galVal=()=>{dispFix();return S.gal.reduce((a,g)=>a+(g&&ITEMS[g.id]?ITEMS[g.id].value:0),0)+S.disp.reduce((a,g)=>a+(g&&ITEMS[g.id]?ITEMS[g.id].value*1.5:0),0)+S.lpw.filter(x=>x!=null).length*1000000};
+function dashTex(label,w=256,h=192){return canvasTex(w,h,(c,W,H)=>{c.clearRect(0,0,W,H);c.strokeStyle='rgba(240,211,138,.55)';c.setLineDash([12,9]);c.lineWidth=4;c.strokeRect(6,6,W-12,H-12);c.setLineDash([]);c.fillStyle='rgba(240,211,138,.65)';c.font='300 56px serif';c.textAlign='center';c.textBaseline='middle';c.fillText('+',W/2,H/2-14);c.font='500 22px sans-serif';c.fillText(label,W/2,H/2+30)})}
+function slotMesh(tex,w,h){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,toneMapped:false,opacity:.9}));return m}
+const dispBuilt=[];
+function applyGallery(){dispFix();dispBuilt.splice(0).forEach(b=>freeBuilt(b));for(const c of [...galDeco.children]){galDeco.remove(c);c.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}})}
+ const tag=(o,type,i,filled)=>o.traverse(q=>{q.userData.ds={type,i,filled}});
+ // 그림
+ for(let i=0;i<artSlots();i++){const [x,y]=PSLOT[i],w=.74,h=.54,g=S.gal[i];const grp=new THREE.Group();grp.position.set(x,y,-2.1);
+  if(!g){grp.add(slotMesh(dashTex('그림 걸기'),w,h))}else{const v=ITEMS[g.id];const t=canvasTex(512,375,(c,W,H)=>drawArt(c,0,0,W,H,v.pat.slice(4),mul(g.seed>>>0)));grp.add(mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.75}),[0,0,.02],0,false));
+   const gold=v.tier>=3&&!['art_sansu','art_minhwa','art_flower'].includes(v.pat);const fr=std(gold?'#d9b058':'#5a3a20',gold?.3:.6,gold?1:0);grp.add(mesh(BX(w+.09,.055,.05),fr,[0,h/2+.02,0],0,false),mesh(BX(w+.09,.055,.05),fr,[0,-h/2-.02,0],0,false),mesh(BX(.055,h+.09,.05),fr,[-w/2-.02,0,0],0,false),mesh(BX(.055,h+.09,.05),fr,[w/2+.02,0,0],0,false))}
+  tag(grp,'art',i,!!g);galDeco.add(grp)}
+ // 진열품(아래 선반)
+ CSLOT.forEach((x,i)=>{const g=S.disp[i];const grp=new THREE.Group();grp.position.set(x,1.08,-1.95);
+  if(!g){const m=slotMesh(dashTex('진열하기',200,200),.34,.34);m.position.y=.17;grp.add(m)}else{const b=buildItem({uid:-6,id:g.id,seed:g.seed,clean:1},{size:256,clean:true,display:true,thumb:true});dispBuilt.push(b);const bb=new THREE.Box3().setFromObject(b.inner),sz=bb.getSize(new THREE.Vector3());const k=.36/Math.max(sz.x,sz.y,sz.z);b.inner.scale.setScalar(k);b.inner.position.set(-(bb.min.x+bb.max.x)/2*k,-bb.min.y*k,-(bb.min.z+bb.max.z)/2*k);b.inner.rotation.y=-.3;grp.add(b.inner)}
+  tag(grp,'cur',i,!!g);galDeco.add(grp)});
+ // LP(선반 양 끝에 세워 둔 판)
+ LSLOT.forEach((x,i)=>{const li=S.lpw[i];const grp=new THREE.Group();grp.position.set(x,1.08,-1.95);
+  if(li==null){const m=slotMesh(dashTex('LP',200,200),.3,.3);m.position.y=.16;grp.add(m)}else{const t=TRACKS[li];const sl=canvasTex(256,256,(c,W,H)=>{c.fillStyle=t.col;c.fillRect(0,0,W,H);c.fillStyle='rgba(0,0,0,.25)';for(let k=0;k<6;k++)c.fillRect(0,k*44,W,20);c.fillStyle='#f6ead0';c.font='700 26px serif';c.textAlign='center';c.fillText(t.n.slice(0,9),W/2,H-30)});
+   grp.add(mesh(BX(.3,.3,.012),std('#fff',.7,0,{map:sl}),[0,.15,0],[-.12,0,0],false));grp.add(mesh(CY(.13,.13,.006,48),std('#141210',.3),[.1,.17,.02],[RX-.12,0,0],false));grp.add(mesh(CY(.045,.045,.008,24),std(t.col,.5),[.1,.17,.026],[RX-.12,0,0],false))}
+  tag(grp,'lp',i,li!=null);galDeco.add(grp)})}
+// 고르기 창
+function openPick(type,i){const box=$('#pkc');let list=[];
+ if(type==='lp'){const used=S.lpw.filter(x=>x!=null);list=S.lps.filter(x=>!used.includes(x)).map(x=>({lp:x}))}
+ else list=S.inv.filter(it=>{const v=ITEMS[it.id];return it.clean>=1&&it.rev&&(type==='art'?isArt(v):v.disp)});
+ $('#pkt').firstChild.textContent=type==='art'?'벽에 걸 그림 고르기':type==='cur'?'선반에 놓을 진열품 고르기':'선반에 세울 LP 고르기';
+ box.innerHTML=list.length?list.map(o=>o.lp!=null?`<button class="pkr" data-lp="${o.lp}">${disc(TRACKS[o.lp].col,false)}<span><b>${esc(TRACKS[o.lp].n)}</b><small>${esc(TRACKS[o.lp].g)}</small></span></button>`:`<button class="pkr" data-uid="${o.uid}">${thImg(o.id)}<span><b>${esc(ITEMS[o.id].name)}</b><small>${TIERS[ITEMS[o.id].tier].n} · 명성 +${num(ITEMS[o.id].value*(type==='cur'?1.5:1))}</small></span></button>`).join(''):`<div class="rkh">${type==='art'?'100% 닦은 그림이 보관함에 없습니다. 그림은 북촌 화랑 경매·세계 비밀 경매에서 나옵니다.':type==='cur'?'100% 닦은 진열품이 없습니다. 진열품은 달빛 야시장에서만 나옵니다.':'세울 LP가 없습니다.'}</div>`;
+ box.onclick=e=>{const b=e.target.closest('.pkr');if(!b)return;if(b.dataset.lp!=null){S.lpw[i]=+b.dataset.lp}else{const it=S.inv.find(x=>x.uid===+b.dataset.uid);if(!it)return;if(S.bench===it.uid){dispose();S.bench=null}S.inv=S.inv.filter(x=>x!==it);(type==='art'?S.gal:S.disp)[i]={id:it.id,seed:it.seed,paid:it.paid}}
+  $('#pick').classList.remove('on');applyGallery();card();hud(true);save();sfx.chime();rankPush(true);toast(type==='lp'?'LP를 선반에 세웠습니다':type==='art'?'그림을 벽에 걸었습니다':'진열품을 선반에 놓았습니다')};
+ $('#pick').classList.add('on');audio();sfx.pop()}
+function takeDownSlot(type,i){if(type==='lp'){S.lpw[i]=null}else{const arr=type==='art'?S.gal:S.disp,g=arr[i];if(!g)return;if(S.inv.length>=capN()){sfx.bad();toast('보관함이 가득 찼습니다');return}arr[i]=null;S.inv.push({uid:S.uid++,id:g.id,seed:g.seed,clean:1,rev:true,paid:g.paid||0,label:ITEMS[g.id].name,mo:0,cr:0,off:-1})}applyGallery();closeBub();hud(true);save();sfx.pop();toast('보관함으로 내렸습니다')}
+function hangPainting(){dispFix();const inst=benchInst();if(!inst)return;const v=ITEMS[inst.id];const type=isArt(v)?'art':v.disp?'cur':null;if(!type||inst.clean<1)return;const arr=type==='art'?S.gal:S.disp,max=type==='art'?artSlots():5;let i=arr.findIndex((x,k)=>!x&&k<max);if(i<0){sfx.bad();toast(type==='art'?`벽 자리(${max}칸)가 가득 찼습니다 · 벽의 그림을 눌러 내릴 수 있습니다`:'선반 진열 칸이 가득 찼습니다');return}
+ arr[i]={id:inst.id,seed:inst.seed,paid:inst.paid};S.inv=S.inv.filter(x=>x.uid!==inst.uid);dispose();S.bench=null;applyGallery();card();hud(true);save();sfx.chime();setTimeout(()=>toast(`<b>${esc(v.name)}</b>을(를) ${type==='art'?'벽에 걸었습니다':'선반에 진열했습니다'}`,2600),200);rankPush(true)}
 /* ---------- 컷신: 간판이 작업대에 내려앉으며 가게 문을 연다 ---------- */
 let cutT=-1;const plateHome=new THREE.Vector3();
 function playSignCut(){plateHome.copy(plate.position);cutT=0;document.body.classList.add('cut');$('#cutn').textContent=S.shop||'윤슬당';$('#cutbox').classList.add('on');audio()}
@@ -2048,6 +2138,38 @@ const RARE_LP=TRACKS.findIndex(t=>t.rare);
 function rareRoll(){if(!S.started||S.lps.includes(RARE_LP))return;if(Math.random()<.00001)deliverRare()}
 function deliverRare(bought){if(S.lps.includes(RARE_LP))return;S.lps.push(RARE_LP);save();audio();sfx.bell();setTimeout(()=>{sfx.legend();toast(bought?'💿 <b>1940년대 SP판</b> 「1947 · 달빛 무도회」를 손에 넣었습니다 · 이제부터 판매가 +25%':'📦 <b>택배가 왔습니다</b> · 1940년대 SP판 「1947 · 달빛 무도회」 · 이제부터 판매가 +25%',6000);musPlay(RARE_LP);renderLP()},700)}
 setInterval(rareRoll,1000);
+
+function giveLP(i,msg){if(i<0||S.lps.includes(i))return;S.lps.push(i);save();audio();sfx.bell();setTimeout(()=>{sfx.legend();toast(msg,5200);musPlay(i);renderLP()},600)}
+// 색면 추상 10점을 모두 모으면(도감 기준) LP
+function cfCheck(){if(CFIDS.every(id=>S.col[id])){const i=TRACKS.findIndex(t=>t.n==='색면의 시간');if(!S.lps.includes(i))giveLP(i,'🟥 <b>색면 추상 연작 10점</b>을 모두 모았습니다 · LP 「색면의 시간」을 받았습니다')}}
+setInterval(cfCheck,3000);
+
+function tipOnce(k,html,ms=4200){S.tips=S.tips||{};if(S.tips[k])return;S.tips[k]=1;save();setTimeout(()=>toast('💡 '+html,ms),1100)}
+
+/* ---------- 가게 일지: 다음에 할 일 하나를 늘 보여 주고, 이루면 보상 ---------- */
+const GOALS=[
+ ['fin1','물건 하나를 100% 닦기',()=>(S.fin||0)>=1,10000],
+ ['sold1','손님에게 첫 물건 팔기',()=>(S.sold||0)>=1,15000],
+ ['buy1','장터에서 물건 사 오기',()=>(S.buys||0)>=1,10000],
+ ['lv3','가게 Lv3 되기',()=>lvl()>=3,30000],
+ ['col10','도감 10종 채우기',()=>Object.keys(S.col||{}).length>=10,50000],
+ ['nz2','노즐 하나 더 갖추기',()=>(S.nz||[]).length>=2,50000],
+ ['home1','골목 모퉁이 가게로 이사',()=>(S.home||0)>=1,60000],
+ ['earn1m','누적 매출 100만 원',()=>(S.earned||0)>=1e6,100000],
+ ['col30','도감 30종 채우기',()=>Object.keys(S.col||{}).length>=30,200000],
+ ['home2','시장통 2층 가게로 이사',()=>(S.home||0)>=2,300000],
+ ['earn10m','누적 매출 1천만 원',()=>(S.earned||0)>=1e7,1000000],
+ ['lux1','사치품 하나 들이기',()=>(S.lux||[]).length>=1,500000],
+ ['home3','번화가 골동품 갤러리로 이사',()=>(S.home||0)>=3,2000000],
+ ['disp1','선반이나 벽에 무언가 진열하기',()=>(S.gal||[]).some(x=>x)||(S.disp||[]).some(x=>x),1000000],
+ ['home4','북촌 한옥 화랑으로 이사',()=>(S.home||0)>=4,5000000],
+ ['cf3','색면 추상 3점 모으기',()=>CFIDS.filter(id=>S.col[id]).length>=3,5000000],
+ ['earn2b','누적 매출 20억 원 · 세계 비밀 경매 초대',()=>(S.earned||0)>=2e9,0],
+ ['uniq1','「유일」 등급 하나 손에 넣기',()=>Object.keys(S.uq||{}).length>=1,0]];
+function goalTick(){if(!S.started||opening)return;S.gd=S.gd||{};let changed=false;for(const g of GOALS){if(S.gd[g[0]])continue;if(g[2]()){S.gd[g[0]]=1;changed=true;if(g[3])S.money+=g[3];setTimeout(()=>{sfx.chime();toast(`📒 목표 달성 · <b>${g[1]}</b>${g[3]?' · 보상 '+won(g[3]):''}`,3200);hud(true)},300)}}renderGoal();if(changed)save()}
+function renderGoal(){const el=$('#goal');if(!el)return;S.gd=S.gd||{};const g=GOALS.find(x=>!S.gd[x[0]]);el.innerHTML=g?`<i>다음 목표</i>${g[1]}${g[3]?`<em>${won(g[3])}</em>`:''}`:'<i>가게 일지</i>모든 목표를 이뤘습니다';}
+function openGoals(){S.gd=S.gd||{};const done=GOALS.filter(g=>S.gd[g[0]]).length;$('#glist').innerHTML=GOALS.map(g=>`<li class="${S.gd[g[0]]?'ok':''}"><span>${S.gd[g[0]]?'✓':'·'}</span>${g[1]}${g[3]?`<em>${won(g[3])}</em>`:''}</li>`).join('');$('#gcount').textContent=done+' / '+GOALS.length;$('#goals').classList.add('on');sfx.pop()}
+setInterval(goalTick,1000);
 /* ---------- 명성 랭킹 ---------- */
 // 명성 = 누적 매출 + 사치품 값×1.5 + 도감 1종당 2만
 const fame=()=>Math.round((S.earned||0)+luxVal()*1.5+galVal()+Object.keys(S.col||{}).length*20000);
@@ -2072,16 +2194,22 @@ function openRank(){closeShop();closeHome();closeSign();openPanel(null);renderRa
 function closeRank(){$('#rank').classList.remove('on')}
 $('#rkb').addEventListener('click',e=>{if(e.target.closest('#rkx'))closeRank()});$('#rank').addEventListener('click',e=>{if(e.target.id==='rank')closeRank()});
 $('#gorank').onclick=openRank;
+$('#goal').onclick=openGoals;$('#gx').onclick=()=>$('#goals').classList.remove('on');$('#goals').addEventListener('click',e=>{if(e.target.id==='goals')$('#goals').classList.remove('on')});
+$('#pkx').onclick=()=>$('#pick').classList.remove('on');$('#pick').addEventListener('click',e=>{if(e.target.id==='pick')$('#pick').classList.remove('on')});
 $('#pzsg').onclick=()=>{pause(false);setTimeout(()=>openSign(false),120)};
 
 /* ---------- 멈춤 ---------- */
 let paused=false,pauseAt=0;
-function renderPause(){$('#pzshop').textContent=S.shop||'윤슬당';$('#pztt').textContent=titleOf(fame())[1];const im=$('#pzsimg');if(okImg(S.signThumb))im.src=S.signThumb;else{try{im.src=signThumb()}catch(e){}}
+function renderPause(){$('#vm').value=Math.round(VOL.m*100);$('#vs').value=Math.round(VOL.s*100);$('#pzshop').textContent=S.shop||'윤슬당';$('#pztt').textContent=titleOf(fame())[1];const im=$('#pzsimg');if(okImg(S.signThumb))im.src=S.signThumb;else{try{im.src=signThumb()}catch(e){}}
  $('#pzst').innerHTML=[['주인',esc(S.name||'—')],['보유금',won(S.money)],['명성',num(fame())],['가게 레벨','Lv'+lvl()],['도감',Object.keys(S.col||{}).length+' / '+ITEMS.filter(x=>!x.hidden).length],['판 물건',(S.sold||0)+'점'],['가게',HOMES[S.home||0].n]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('#pzs span').textContent=muted?'소리 켜기':'소리 끄기'}
 function pause(on){if(on===paused)return;paused=on;const P=$('#pause');if(on){pauseAt=Date.now();if(offer)closeOffer();mode=null;renderPause();P.classList.add('on');if(nGain)nGain.gain.value=0}
  else{const d=Date.now()-pauseAt;if(S.next)S.next+=d;for(const k in S.mk)S.mk[k].forEach(l=>l.t+=d);S.inv.forEach(i=>{if(i.off>pauseAt)i.off+=d});save();P.classList.remove('on')}
  $('#pz').classList.toggle('on',on)}
 $('#pz').onclick=()=>pause(!paused);
+const volSave=()=>{try{localStorage.setItem(KEY+'-vol',JSON.stringify(VOL))}catch(e){}};
+$('#vm').addEventListener('input',e=>{VOL.m=e.target.value/100;if(MV)MV.gain.value=VOL.m;volSave()});
+$('#vs').addEventListener('input',e=>{VOL.s=e.target.value/100;audio();if(SFXM)SFXM.gain.value=VOL.s;volSave()});
+$('#vs').addEventListener('change',()=>sfx.pop());
 $('#pzb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='pzr'){const n=$('#pzn');n.style.display='flex';$('#pzname').value=S.name||'';$('#pzname').focus();return}if(b.id==='pzok'){S.name=$('#pzname').value.trim().slice(0,12);$('#pzn').style.display='none';applyName(false);hud();save();toast(S.name?`이제 <b>${esc(S.name)}</b>의 윤슬당입니다`:'이름을 지웠습니다');return}if(b.id==='pzc')pause(false);else if(b.id==='pzh'){pause(false);$('#help').classList.add('on')}else if(b.id==='pzs'){$('#snd').click();b.querySelector('span').textContent=muted?'소리 켜기':'소리 끄기'}else if(b.id==='pzt'){location.reload()}});
 
 /* ---------- 튜토리얼 ---------- */
@@ -2117,7 +2245,7 @@ function pickWorld(e){setRay(e);const h=ray.intersectObjects(picks,false)[0];ret
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{audio();if(AC&&AC.state==='suspended')AC.resume();if(panel)openPanel(null);
  if(loc!=='work'){const d=pickWorld(e);if(d)selectPick(d);else{closeBub();focus=null;if(loc==='shop')bubAt(keeperHead,`<b class="who">도구상 주인</b><p>천천히 보게. 좋은 연장이 일을 반으로 줄이지.</p>`)}return}
- cv.setPointerCapture(e.pointerId);lastX=e.clientX;lastY=e.clientY;if(e.button===0&&loc==='work'&&(S.gal||[]).length){setRay(e);const gh=ray.intersectObjects(galDeco.children,true)[0];const ih=cur?ray.intersectObjects(cur.meshes,false)[0]:null;if(gh&&(!ih||ih.distance>gh.distance)){const i=gh.object.userData.gal,g=S.gal[i],v=ITEMS[g.id];const w=new THREE.Vector3();gh.object.getWorldPosition(w);w.y+=.2;bubAt(w,`<div class="who">벽에 건 그림 · 명성 +${num(v.value)}</div><h4>${esc(v.name)}</h4><p>${esc(v.desc)}</p><div class="btns"><button class="btn" id="gdown">보관함으로 내리기</button></div>`);$('#gdown').onclick=()=>takeDown(i);return}}if(e.button===0&&canClean()&&cur.pulls&&cur.pulls.length){setRay(e);const ph=ray.intersectObjects(cur.pulls,true)[0];if(ph){mode='pull';const g=ph.object.userData.pull;if(pullObj!==g){pullObj=g;pullP=0}return}}if(e.button===0&&canClean()){mode='rub';lastHit=null;const h=pick(e);if(h)rub(h,0)}else if((e.button===2||e.button===1)&&loc==='work'){mode='pan'}});
+ cv.setPointerCapture(e.pointerId);lastX=e.clientX;lastY=e.clientY;if(e.button===0&&loc==='work'){setRay(e);const gh=ray.intersectObjects(galDeco.children,true)[0];const ih=cur?ray.intersectObjects(cur.meshes,false)[0]:null;if(gh&&gh.object.userData.ds&&(!ih||ih.distance>gh.distance)){const ds=gh.object.userData.ds;if(!ds.filled){openPick(ds.type,ds.i);return}const w=new THREE.Vector3();gh.object.getWorldPosition(w);w.y+=.25;let nm,ds2;if(ds.type==='lp'){nm=TRACKS[S.lpw[ds.i]].n;ds2='선반에 세운 LP'}else{const g=(ds.type==='art'?S.gal:S.disp)[ds.i];nm=ITEMS[g.id].name;ds2=ds.type==='art'?'벽에 건 그림':'선반의 진열품'}bubAt(w,`<div class="who">${ds2}</div><h4>${esc(nm)}</h4><div class="btns"><button class="btn" id="gdown">${ds.type==='lp'?'선반에서 치우기':'보관함으로 내리기'}</button></div>`);$('#gdown').onclick=()=>takeDownSlot(ds.type,ds.i);return}}if(e.button===0&&canClean()&&cur.pulls&&cur.pulls.length){setRay(e);const ph=ray.intersectObjects(cur.pulls,true)[0];if(ph){mode='pull';const g=ph.object.userData.pull;if(pullObj!==g){pullObj=g;pullP=0}return}}if(e.button===0&&canClean()){mode='rub';lastHit=null;const h=pick(e);if(h)rub(h,0)}else if((e.button===2||e.button===1)&&loc==='work'){mode='pan'}});
 let lookX=0,lookY=0;
 // 마우스 움직임은 모아 두었다가 한 프레임에 한 번만 처리한다(빠른 마우스에서 렉 방지)
 let pmQ=null,pmDx=0,pmDy=0,pmN=0;
@@ -2156,7 +2284,7 @@ const tDirty=[0,0,0],tmpV=new THREE.Vector3();
 function cellAt(px,py){return cur.specs.find(s=>px>=s.x&&px<s.x+s.w&&py>=s.y&&py<s.y+s.h)}
 let dirty=false;
 let artWarnT=0;
-function rub(h,d,mu=1){if(!canClean())return;if(ITEMS[cur.inst.id].key==='painting'&&!TOOLS[S.tool].art){const n=performance.now();if(n-artWarnT>2600){artWarnT=n;sfx.bad();toast(S.tools.includes(10)?'그림은 <b>미술품 전문 세척액</b>으로만 닦을 수 있습니다 · Q로 바꾸세요':'그림은 <b>미술품 전문 세척액</b>(도구상 ₩20,000,000)이 있어야 닦을 수 있습니다',3000)}return}const px=h.uv.x*cur.size,py=(1-h.uv.y)*cur.size;const s=cellAt(px,py);if(!s)return;const T=TOOLS[S.tool],N=NOZ[S.nzSel];
+function rub(h,d,mu=1){if(!canClean())return;if(isArt(ITEMS[cur.inst.id])&&!TOOLS[S.tool].art){const n=performance.now();if(n-artWarnT>2600){artWarnT=n;sfx.bad();toast(S.tools.includes(10)?'그림은 <b>미술품 전문 세척액</b>으로만 닦을 수 있습니다 · Q로 바꾸세요':'그림은 <b>미술품 전문 세척액</b>(도구상 ₩20,000,000)이 있어야 닦을 수 있습니다',3000)}return}const px=h.uv.x*cur.size,py=(1-h.uv.y)*cur.size;const s=cellAt(px,py);if(!s)return;const T=TOOLS[S.tool],N=NOZ[S.nzSel];
  const r=clamp(T.sz*N.rad*cur.kpx*.9*wideK(),4,320);
  const base=d===0?N.hold:(N.spray?N.hold*1.4+d*.004:clamp(.15+d*.035,.15,.9));
  const k=base*T.pw*(d===0?T.hm:1)*mu;const A=[k*N.eff[0]*T.ef[0]/cur.tough,k*N.eff[1]*T.ef[1],k*N.eff[2]*T.ef[2]];
@@ -2267,7 +2395,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/
  else if(focus){const o=focus.rot||focus.model;if(o){const base=focus.kind==='lot'?0:0;o.quaternion.copy(qX).multiply(qY)}}
  marketItems.forEach(m=>{m.tag.visible=!focus;const s=(m===hover||m===focus)?1.12:1;const cs=m.holder.scale.x/m.base;m.holder.scale.setScalar(m.base*(cs+(s-cs)*Math.min(1,dt*10)))});
  if(loc==='shop')picks.forEach(o=>{if(o.isSprite)o.visible=!focus});figures.forEach((f,i)=>{f.position.y=Math.abs(Math.sin(t*1.6+i))*.012;f.userData.head.rotation.y=Math.sin(t*.5+i*2)*.35});
- pmFlush();cutTick(dt);holdT=mode==='rub'?holdT+dt:0;if(mode==='rub'&&pressHit&&cursor.visible)placeCursor(pressHit);luxTick(t);if(cur&&cur.hinges&&cur.hinges.length){cur.openK+=(cur.openT-cur.openK)*Math.min(1,dt*4.5);const e=cur.openK*cur.openK*(3-2*cur.openK);cur.hinges.forEach(h=>h.grp.rotation[h.ax]=h.a*e)}perfAcc+=dt;perfN++;if(perfAcc>2){if(perfAcc/perfN>.026&&dprNow>1){dprNow=Math.max(1,dprNow-.25);renderer.setPixelRatio(dprNow);resize()}perfAcc=0;perfN=0}
+ pmFlush();cutTick(dt);holdT=mode==='rub'?holdT+dt:0;if(holdT>.8)tipOnce('wide','계속 누르고 있으면 닦는 범위가 <b>점점 넓어집니다</b>',3200);if(mode==='rub'&&pressHit&&cursor.visible)placeCursor(pressHit);luxTick(t);if(cur&&cur.hinges&&cur.hinges.length){cur.openK+=(cur.openT-cur.openK)*Math.min(1,dt*4.5);const e=cur.openK*cur.openK*(3-2*cur.openK);cur.hinges.forEach(h=>h.grp.rotation[h.ax]=h.a*e)}perfAcc+=dt;perfN++;if(perfAcc>2){if(perfAcc/perfN>.026&&dprNow>1){dprNow=Math.max(1,dprNow-.25);renderer.setPixelRatio(dprNow);resize()}perfAcc=0;perfN=0}
  if(mode==='rub'&&pressHit&&canClean())rub(pressHit,(kl||kr||ku||kd)?6:0);
  const inst=canClean()?benchInst():null;
  if(finishing&&cur&&cur.ctx){cur.ctx.forEach(c=>{c.save();c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.25)';c.fillRect(0,0,cur.size,cur.size);c.restore()});finishing+=dt;
