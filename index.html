@@ -402,6 +402,21 @@ body.op #pz,body.op #hud,body.op #dock,body.op #nz,body.op #empty,body.op #hint,
 #pick .shb2{background:linear-gradient(180deg,#3a2818,#1e1308)}.pkr{border-radius:6px!important}
 @media(max-width:640px){.dsg{grid-template-columns:repeat(3,1fr)}}
 </style>
+<div id="letter" class="mdl"><div class="ltr"><div class="env"><i></i></div><div class="paper"><small>윤슬당 앞으로 온 편지</small><p class="to" id="ltrto"></p><p class="msg">당신은 이미<br>완벽한 보물입니다.</p><p class="from">— 시간을 닦는 가게, 윤슬당</p></div><button id="ltrx">고이 접어 두기</button></div></div>
+<style>
+#letter{background:rgba(6,3,1,.78)}#letter .ltr{position:relative;width:min(440px,90vw);height:min(560px,86vh);display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+#letter .env{position:absolute;left:0;right:0;bottom:60px;height:200px;border-radius:6px;background:linear-gradient(180deg,#d8c39a,#b89a68);box-shadow:0 20px 50px rgba(0,0,0,.6);z-index:2}
+#letter .env::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.5%,rgba(90,60,25,.35) 50%,transparent 50.5%),linear-gradient(to top left,transparent 49.5%,rgba(90,60,25,.35) 50%,transparent 50.5%);border-radius:6px}
+#letter .env i{position:absolute;left:50%;top:-24px;width:54px;height:54px;margin-left:-27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d0434a,#7a121a);box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 0 0 4px rgba(255,220,200,.25);animation:seal 2.2s ease forwards}
+#letter .paper{position:absolute;left:6%;right:6%;bottom:80px;height:62%;padding:34px 30px;border-radius:3px;background:linear-gradient(180deg,#fbf6ea,#f1e6cc);box-shadow:0 10px 30px rgba(0,0,0,.45);color:#2b1d10;text-align:center;z-index:1;transform:translateY(40%);opacity:0;animation:rise 1.6s 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+#letter .paper small{display:block;font:500 11px "IBM Plex Sans KR";letter-spacing:.3em;color:#9a7a44}
+#letter .to{margin:22px 0 0;font:600 17px "Hahmlet",serif;color:#5a3a18}
+#letter .msg{margin:28px 0 0;font:700 30px/1.5 "Hahmlet",serif;color:#2b1d10}
+#letter .from{margin:30px 0 0;font:15px "Hahmlet",serif;color:#7a5a30}
+#letter #ltrx{position:relative;z-index:3;min-height:44px;padding:0 26px;border-radius:10px;border:1px solid #7a5418;background:linear-gradient(180deg,#f0d38a,#b9862f);color:#2a1906;font:700 15px "Hahmlet",serif;opacity:0;animation:fadeIn .8s 2.6s forwards}
+#letter.on .paper{z-index:3}
+@keyframes rise{to{transform:translateY(-18%);opacity:1}}@keyframes seal{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(0) rotate(40deg);opacity:0}}@keyframes fadeIn{to{opacity:1}}
+</style>
 <div id="pick" class="mdl"><div class="shb2" style="width:min(560px,94vw)"><header><div><div class="plq" id="pkt">고르기<small>보관함에서 골라 진열합니다</small></div></div></header><button class="shx2" id="pkx" aria-label="닫기">×</button><div id="pkc" style="display:flex;flex-direction:column;gap:6px;margin-top:14px;max-height:56vh;overflow:auto"></div></div></div>
 <style>.pkr{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:10px;border:1px solid rgba(201,164,90,.3);background:rgba(255,255,255,.04);color:#f1e1c0;text-align:left;cursor:pointer}.pkr:hover{border-color:#f0d38a;background:rgba(240,211,138,.1)}.pkr img,.pkr svg{width:52px;height:52px;flex:none}.pkr b{display:block;font:600 15px "Hahmlet",serif}.pkr small{color:#a8957a;font-size:12px}</style>
 <div id="cutbox"><i class="lb t"></i><i class="lb b"></i><div class="cap"><small>오늘, 문을 엽니다</small><b id="cutn"></b></div></div>
@@ -1467,7 +1482,7 @@ const PREF={dust:['먼지 쌓인','흙 묻은','때 탄'],rust:['녹슨','시뻘
 const HINTS=['고물로 보인다','쓸 만해 보인다','제법 공들인 물건 같다','예사롭지 않은 기운이 있다','손이 떨린다…'];
 function pickItem(t){const pool=BYTIER[t];const fr=pool.filter(i=>!S.seen[i.id]);const src=fr.length&&Math.random()<.75?fr:pool;return src[Math.random()*src.length|0]}
 function makeLot(P){if(P.elite)return eliteLot(P);if(!P.night)return makeLot0(P);const l=makeLot0(P),r=Math.random();
- const taken=id=>Object.values(S.mk).some(a=>a.some(x=>x.id===id))||S.inv.some(x=>x.id===id)||(S.gal||[]).some(x=>x.id===id);
+ const taken=id=>Object.values(S.mk).some(a=>a.some(x=>x.id===id))||S.inv.some(x=>x.id===id)||(S.gal||[]).some(x=>x&&x.id===id)||(S.disp||[]).some(x=>x&&x.id===id);
  const left=UNIQ.filter(u=>!(S.uq||{})[u.id]&&!taken(u.id));
  if(r<.012&&left.length){const u=left[Math.random()*left.length|0];l.id=u.id;l.hint=4;l.price=Math.round(u.value*(.28+Math.random()*.12)/100000)*100000;l.label='천에 싸인 '+u.an;l.mo=0;l.cr=.6;l.who='말 없는 노인';l.say='…값은 묻지 마시오. 이건 주인을 알아보오.';return l}
  if(r>=.012&&r<.022){const fi=TRACKS.findIndex(t=>t.up==='folk');if(!S.lps.includes(fi)&&!taken(RECORD2.id)){l.id=RECORD2.id;l.hint=4;l.price=1500000;l.label='들꽃 그려진 LP';l.mo=0;l.cr=0;l.who='통기타 멘 청년';l.say='형님이 아끼던 초판이에요. 진짜 좋은 판인데….';return l}}
@@ -2203,7 +2218,10 @@ function renderRank(){const f=fame(),t=titleOf(f),ti=TITLES.indexOf(t),nx=TITLES
 function openRank(){closeShop();closeHome();closeSign();openPanel(null);renderRank();$('#rank').classList.add('on');audio();sfx.pop();rankPush(true)}
 function closeRank(){$('#rank').classList.remove('on')}
 $('#rkb').addEventListener('click',e=>{if(e.target.closest('#rkx'))closeRank()});$('#rank').addEventListener('click',e=>{if(e.target.id==='rank')closeRank()});
-$('#gorank').onclick=openRank;$('#godisp').onclick=openDisp;
+$('#gorank').onclick=openRank;
+// 주인 이름이 '김태리'면 편지가 한 번 온다
+function letterCheck(){if(!S.started||opening||cutT>=0||S.letter||(S.name||'').trim()!=='김태리')return;if($('#signmk').classList.contains('on')||$('#pause').classList.contains('on'))return;S.letter=1;save();$('#ltrto').textContent=(S.name||'').trim()+' 님께';const L=$('#letter');L.classList.remove('on');void L.offsetWidth;L.classList.add('on');audio();if(AC&&!muted){const n=AC.currentTime;for(let i=0;i<18;i++)grain(n+.9+i*.03,2500+Math.random()*3000,1,.03,.03);setTimeout(()=>sfx.chime(),1700)}}
+setInterval(letterCheck,1500);$('#ltrx').onclick=()=>{$('#letter').classList.remove('on');sfx.pop()};$('#godisp').onclick=openDisp;
 $('#pkx').onclick=()=>$('#pick').classList.remove('on');$('#pick').addEventListener('click',e=>{if(e.target.id==='pick')$('#pick').classList.remove('on')});
 $('#pzsg').onclick=()=>{pause(false);setTimeout(()=>openSign(false),120)};
 
@@ -2219,7 +2237,7 @@ const volSave=()=>{try{localStorage.setItem(KEY+'-vol',JSON.stringify(VOL))}catc
 $('#vm').addEventListener('input',e=>{VOL.m=e.target.value/100;if(MV)MV.gain.value=VOL.m;volSave()});
 $('#vs').addEventListener('input',e=>{VOL.s=e.target.value/100;audio();if(SFXM)SFXM.gain.value=VOL.s;volSave()});
 $('#vs').addEventListener('change',()=>sfx.pop());
-$('#pzb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='pzr'){const n=$('#pzn');n.style.display='flex';$('#pzname').value=S.name||'';$('#pzname').focus();return}if(b.id==='pzok'){S.name=$('#pzname').value.trim().slice(0,12);$('#pzn').style.display='none';applyName(false);hud();save();toast(S.name?`이제 <b>${esc(S.name)}</b>의 윤슬당입니다`:'이름을 지웠습니다');return}if(b.id==='pzc')pause(false);else if(b.id==='pzh'){pause(false);$('#help').classList.add('on')}else if(b.id==='pzs'){$('#snd').click();b.querySelector('span').textContent=muted?'소리 켜기':'소리 끄기'}else if(b.id==='pzt'){location.reload()}});
+$('#pzb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='pzr'){const n=$('#pzn');n.style.display='flex';$('#pzname').value=S.name||'';$('#pzname').focus();return}if(b.id==='pzok'){const nn=$('#pzname').value.trim().slice(0,12);if(nn!==S.name)S.letter=0;S.name=nn;$('#pzn').style.display='none';applyName(false);hud();save();toast(S.name?`이제 <b>${esc(S.name)}</b>의 윤슬당입니다`:'이름을 지웠습니다');return}if(b.id==='pzc')pause(false);else if(b.id==='pzh'){pause(false);$('#help').classList.add('on')}else if(b.id==='pzs'){$('#snd').click();b.querySelector('span').textContent=muted?'소리 켜기':'소리 끄기'}else if(b.id==='pzt'){location.reload()}});
 
 /* ---------- 튜토리얼 ---------- */
 const TUT=[
