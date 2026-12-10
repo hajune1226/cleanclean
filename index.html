@@ -572,7 +572,7 @@ body:has(.mdl.on) #toast,body:has(#shop.on) #toast,body:has(#home.on) #toast,bod
 <li><b>E</b>를 누르면 남은 때가 빛납니다. <b>1~4</b>로 노즐을 바꿉니다.</li>
 <li>물건은 <b>100% 닦아야</b> 팔 수 있습니다. 물건에 박힌 <b>못·나사·껌·가격표</b>는 그 위를 <b>꾹 누르고 있으면</b> 뽑힙니다. 다 뽑아야 마무리됩니다. 다 닦은 물건 속에서 가끔 <b>LP</b>가 공짜로 나옵니다.</li>
 <li><b>장터</b>에는 1분마다 매물 2개가 새로 올라오고 알림이 옵니다. 매물은 2분 뒤 사라지고, 장터마다 최대 5개입니다. 좋은 장터는 가게 레벨이 올라야 열립니다.</li>
-<li>도구상은 작업실 아래 <b>도구상</b> 버튼으로 언제든 열 수 있습니다.</li><li>돈이 모이면 <b>이사</b>로 가게를 키우세요(₩1,000,000 · ₩10,000,000). 새 장터가 열리고, 아주 드물게 <b>국보</b>가 나옵니다.</li><li>단축키: <b>M</b> 장터 지도 · <b>T</b> 도구상 · <b>I</b> 보관함 · <b>B</b> 도감 · <b>H</b> 이사 · <b>P</b> 멈춤 · <b>Esc</b> 창 닫기(장터에서는 작업실로)</li><li>왼쪽 보관함 선반에서 물건을 누르면 바로 작업대에 올라갑니다.</li><li>오른쪽 아래 축음기에서 음악을 틀고 끕니다. LP는 처음 3장이고, 다 닦은 물건 속에서 가끔 공짜로 나옵니다.</li></ol>
+<li><b>커피</b>: 주전자(어느 장터에서나, 가장 흔한 건 <b>찌그러진 양은 주전자</b>)와 <b>르코르 컵</b>(누적 매출 20억 뒤 열리는 <b>세계 비밀 경매</b>에 가끔 출품)을 다 닦아 책상에 두면 C 키로 커피를 마실 수 있습니다.</li><li>도구상은 작업실 아래 <b>도구상</b> 버튼으로 언제든 열 수 있습니다.</li><li>돈이 모이면 <b>이사</b>로 가게를 키우세요(₩1,000,000 · ₩10,000,000). 새 장터가 열리고, 아주 드물게 <b>국보</b>가 나옵니다.</li><li>단축키: <b>M</b> 장터 지도 · <b>T</b> 도구상 · <b>I</b> 보관함 · <b>B</b> 도감 · <b>H</b> 이사 · <b>P</b> 멈춤 · <b>Esc</b> 창 닫기(장터에서는 작업실로)</li><li>왼쪽 보관함 선반에서 물건을 누르면 바로 작업대에 올라갑니다.</li><li>오른쪽 아래 축음기에서 음악을 틀고 끕니다. LP는 처음 3장이고, 다 닦은 물건 속에서 가끔 공짜로 나옵니다.</li></ol>
 <button class="btn pri" id="hok" style="width:100%">확인</button></div>
 <div id="coach"><div class="st" id="cst"></div><p id="ctx"></p><div class="cf"><button id="cskip">튜토리얼 건너뛰기</button><button id="cnext" style="color:var(--ac2)">다음 ›</button></div></div>
 <div id="ring"></div>
@@ -1564,7 +1564,7 @@ function eliteLot(P){const l=makeLot0({...P,w:[0,0,0,0,.6,.4]});const r=Math.ran
  const chems=CHEM.filter(c=>!S.tools.includes(c.tool)&&!taken(c.id));
  if(r<.2&&chems.length){const c=chems[Math.random()*chems.length|0];l.id=c.id;l.hint=4;l.price=c.value;l.label=c.name;l.mo=0;l.cr=0;l.who='흰 장갑의 화학자';l.say='물감은 두고 세월만 녹이는 약이오. 단 한 병뿐이오.';return l}
  if(r>=.42&&r<.47&&!taken(LECOR.id)){l.id=LECOR.id;l.hint=4;l.price=Math.round(LECOR.value*(.7+Math.random()*.2)/100000)*100000;l.label='불꽃빛 법랑 컵';l.who='은발의 수집가';l.say='이 컵으로 마시는 커피 맛은 말로 설명할 수 없소.';return l}
- if(r<.42){const cf=CFIDS.filter(id=>!taken(id));const id=cf[Math.random()*cf.length|0];if(id!=null){const v=ITEMS[id];l.id=id;l.hint=v.tier;l.price=Math.round(v.value*(.6+Math.random()*.3)/10000)*10000;l.label='색면 연작 '+v.name.split(' ')[2];l.who='연작을 쫓는 딜러';l.say='열 점이 한자리에 모인 적은 한 번도 없었소.';return l}}
+ if(r<.42){const cf=CFIDS.filter(id=>!taken(id));const id=cf[Math.random()*cf.length|0];if(id!=null){const v=ITEMS[id];l.id=id;l.hint=Math.min(4,v.tier);l.price=Math.round(v.value*(.6+Math.random()*.3)/10000)*10000;l.label='색면 연작 '+v.name.split(' ')[2];l.who='연작을 쫓는 딜러';l.say='열 점이 한자리에 모인 적은 한 번도 없었소.';return l}}
  const it=ELITE[Math.random()*ELITE.length|0];l.id=it.id;l.hint=4;l.price=Math.round(it.value*(.5+Math.random()*.3)/100000)*100000;l.label=['베일에 싸인 ','봉인된 ','출처 불명의 '][Math.random()*3|0]+it.an;l.who=['가면 쓴 경매사','익명의 대리인','외국인 수집가'][Math.random()*3|0];l.say=['이 물건의 출처는 묻지 않는 것이 규칙입니다.','오늘 밤이 지나면 다시는 볼 수 없습니다.','세상에 알려지지 않은 물건입니다.'][Math.random()*3|0];return l}
 function makeLot0(P){const t=roll(P.w);const it=P.art?(ARTBY[t].length?ARTBY[t]:ARTBY.find(a=>a.length))[Math.random()*(ARTBY[t].length||ARTBY.find(a=>a.length).length)|0]:pickItem(t);let h=Math.min(t,4);if(t<5&&Math.random()>P.acc)h=clamp(t+(Math.random()<.5?-1:1),0,4);
  const T=TIERS[h];const mid=(T.min+T.max)/2;const L=lvl();
@@ -1866,11 +1866,12 @@ function buildMarket(P){const g=G.market;clearLoc(g);const R=mul(hash(P.k)+S.day
  // 물건
  (S.mk[P.k]||[]).forEach(l=>placeLot(l));relayout()}
 function relayout(){const n=marketItems.length;marketItems.forEach((m,i)=>{const x=(i-(n-1)/2)*Math.min(.8,3.4/Math.max(n,1));m.holder.position.x=x;m.tag.position.x=x})}
+const stars=h=>{h=clamp(Math.round(+h||0),0,4);return '★'.repeat(h+1)+'☆'.repeat(4-h)};
 function placeLot(l){const g=G.market;const x=0;const b=buildItem({uid:-1,id:l.id,seed:l.seed,clean:0,mo:l.mo,cr:l.cr},{size:256,display:true});
  const holder=new THREE.Group();const hb=ITEMS[l.id].big?.58:.46;holder.position.set(x,.8+hb*.5,.08);const rot=new THREE.Group();rot.add(b.inner);holder.add(rot);holder.scale.setScalar(hb);rot.rotation.y=(Math.random()-.5)*.8;g.add(holder);
- const tg=tagSprite([won(l.price),'★'.repeat(l.hint+1)+'☆'.repeat(4-l.hint)],[x,1.42,.12],.36);g.add(tg);
+ const tg=tagSprite([won(l.price),stars(l.hint)],[x,1.42,.12],.36);g.add(tg);
  const m={l,b,holder,rot,tag:tg,kind:'lot',base:hb};marketItems.push(m);addPick(holder,m);addPick(tg,m)}
-function relabelLot(m){m.tag.material.map=tagTex([won(m.l.price),'★'.repeat(m.l.hint+1)+'☆'.repeat(4-m.l.hint)]);m.tag.material.needsUpdate=true}
+function relabelLot(m){m.tag.material.map=tagTex([won(m.l.price),stars(m.l.hint)]);m.tag.material.needsUpdate=true}
 function removeLot(m,fly,now){const i=marketItems.indexOf(m);if(i>=0)marketItems.splice(i,1);picks=picks.filter(o=>o.userData.pk!==m);const h=m.holder,t=m.tag;G.market.remove(t);if(now){G.market.remove(h);freeBuilt(m.b);if(focus===m)focus=null;relayout();return}let k=0;const iv=setInterval(()=>{k++;h.position.y+=fly?.03:0;h.scale.multiplyScalar(.88);if(k>18){clearInterval(iv);G.market.remove(h);freeBuilt(m.b)}},16);if(focus===m)focus=null;relayout()}
 
 /* 도구상 */
@@ -1959,7 +1960,7 @@ function showOffer(msg){const o=offer,v=ITEMS[o.inst.id];const line=msg||LINES[M
  <div class="btns"><button class="btn" id="mno">보류</button><button class="btn" id="mhag" ${o.hag?'disabled':''}>흥정하기</button><button class="btn pri" id="mok">판다</button></div>`;
  $('#modal').classList.add('on');$('#mok').focus();$('#mno').onclick=closeOffer;
  $('#mhag').onclick=()=>{o.hag=true;if(Math.random()<.55){o.price=Math.round(o.price*(1.1+Math.random()*.18)/100)*100;sfx.squeak();showOffer('허허, 장사 잘하시네. '+won(o.price)+'까지 드리지요.')}else{sfx.bad();$('#mb').innerHTML=`<h4>${esc(o.who)}</h4><p>“에이, 그럼 됐습니다.” 손님이 가게를 나갔습니다.</p><div class="sub">1분 뒤에 다른 손님이 옵니다.</div><div class="btns"><button class="btn pri" id="mno2">확인</button></div>`;$('#mno2').onclick=closeOffer}};
- $('#mok').onclick=()=>{const inst=o.inst;{const was=S.earned||0;S.money+=o.price;S.earned+=o.price;S.sold++;if(was<2e9&&S.earned>=2e9)setTimeout(()=>{sfx.legend();toast('✉️ <b>세계 비밀 경매</b>에서 초대장이 왔습니다 · 장터 지도에서 확인하세요',5000);const P=PLACES.find(p=>p.k==='elite');for(let j=0;j<3;j++)addListing(P,true)},1200)}setTimeout(medalCheck,1400);setTimeout(()=>rankPush(true),500);const profit=o.price-inst.paid;if(!S.best||o.price>S.best.p)S.best={p:o.price,n:v.name};live.delete(inst.uid);S.inv=S.inv.filter(i=>i!==inst);if(S.bench===inst.uid){dispose();S.bench=null}sfx.coin();setTimeout(sfx.coin,140);$('#modal').classList.remove('on');offer=null;toast(`<b>${won(o.price)}</b>에 팔았습니다`);addXp(10+clamp(profit/4000,0,60));hud(true);card();save();if(panel)renderPanel();tutEv('sold');const nx=S.inv.find(i=>i.clean<1)||S.inv[0];if(nx)setTimeout(()=>{if(loc==='work'&&S.bench==null){setBench(nx.uid);toast('다음 물건을 작업대에 올렸습니다',1600)}},900)}}
+ $('#mok').onclick=()=>{const inst=o.inst;{const was=S.earned||0;S.money+=o.price;S.earned+=o.price;S.sold++;if(was<2e9&&S.earned>=2e9)setTimeout(()=>{sfx.legend();toast('✉️ <b>세계 비밀 경매</b>에서 초대장이 왔습니다 · 소문난 <b>르코르 컵</b>도 가끔 나온다고 합니다 · 장터 지도에서 확인하세요',5600);const P=PLACES.find(p=>p.k==='elite');for(let j=0;j<3;j++)addListing(P,true)},1200)}setTimeout(medalCheck,1400);setTimeout(()=>rankPush(true),500);const profit=o.price-inst.paid;if(!S.best||o.price>S.best.p)S.best={p:o.price,n:v.name};live.delete(inst.uid);S.inv=S.inv.filter(i=>i!==inst);if(S.bench===inst.uid){dispose();S.bench=null}sfx.coin();setTimeout(sfx.coin,140);$('#modal').classList.remove('on');offer=null;toast(`<b>${won(o.price)}</b>에 팔았습니다`);addXp(10+clamp(profit/4000,0,60));hud(true);card();save();if(panel)renderPanel();tutEv('sold');const nx=S.inv.find(i=>i.clean<1)||S.inv[0];if(nx)setTimeout(()=>{if(loc==='work'&&S.bench==null){setBench(nx.uid);toast('다음 물건을 작업대에 올렸습니다',1600)}},900)}}
 $('#bsell').onclick=callCustomer;
 $('#bhang').onclick=hangPainting;
 $('#bstore').onclick=()=>{if(!cur)return;dispose();S.bench=null;card();save();toast('보관함에 넣었습니다');if(panel)renderPanel()};
@@ -2341,7 +2342,7 @@ function renderDisp(){dispFix();const n=artSlots();$('#dsv').textContent=num(gal
  $('#dsc').innerHTML=`<section><div class="dsh">벽 그림<small>가게를 넓힐수록 칸이 늘어납니다 · ${n}/5칸</small></div><div class="dsg">${[0,1,2,3,4].map(i=>card('art',i,!!S.gal[i],i>=n,S.gal[i]&&itemInner(S.gal[i],1))).join('')}</div></section>
  <section><div class="dsh">선반 진열품<small>야시장의 기묘한 진열품 · 명성 1.5배</small></div><div class="dsg">${[0,1,2,3,4].map(i=>card('cur',i,!!S.disp[i],false,S.disp[i]&&itemInner(S.disp[i],1.5))).join('')}</div></section>
  <section><div class="dsh">악기<small>들여놓은 악기만 연주할 수 있습니다 · J 키</small></div><div class="dsg lp">${[0,1].map(i=>card('ins',i,!!S.ins[i],false,S.ins[i]&&`${thImg(S.ins[i].id)}<span class="nm">${esc(ITEMS[S.ins[i].id].name)}</span><span class="vv">${i?'가야금':'하프'}</span>`)).join('')}</div></section>
- <section><div class="dsh">책상 위<small>주전자와 르코르 컵이 함께 있으면 커피를 내려 마실 수 있습니다</small></div><div class="dsg lp">${[0,1].map(i=>card('desk',i,!!S.desk[i],false,S.desk[i]&&`${thImg(S.desk[i].id)}<span class="nm">${esc(ITEMS[S.desk[i].id].name)}</span><span class="vv">${i?'컵':'주전자'}</span>`)).join('')}</div></section>
+ <section><div class="dsh">책상 위<small>둘이 함께 있으면 커피(C) · 주전자: 어느 장터에서나 · 르코르 컵: 세계 비밀 경매(누적 매출 20억)</small></div><div class="dsg lp">${[0,1].map(i=>card('desk',i,!!S.desk[i],false,S.desk[i]&&`${thImg(S.desk[i].id)}<span class="nm">${esc(ITEMS[S.desk[i].id].name)}</span><span class="vv">${i?'컵':'주전자'}</span>`)).join('')}</div></section>
  <section><div class="dsh">LP<small>선반 양 끝에 세워 둡니다 · 한 장당 명성 +1,000,000</small></div><div class="dsg lp">${[0,1].map(i=>card('lp',i,S.lpw[i]!=null,false,S.lpw[i]!=null&&`${disc(TRACKS[S.lpw[i]].col,false)}<span class="nm">${esc(TRACKS[S.lpw[i]].n)}</span><span class="vv">${esc(TRACKS[S.lpw[i]].g)}</span>`)).join('')}</div></section>`}
 $('#dsc').addEventListener('click',e=>{const b=e.target.closest('.dss[data-t]');if(!b)return;const t=b.dataset.t,i=+b.dataset.i;if(b.classList.contains('empty'))openPick(t,i);else{takeDownSlot(t,i);renderDisp()}});
 $('#dsx').onclick=closeDisp;$('#disp').addEventListener('click',e=>{if(e.target.id==='disp')closeDisp()});
@@ -2404,6 +2405,8 @@ const INSTR={harp:{n:'하프',notes:[55,57,59,60,62,64,65,67,69,71,72,74,76,77,7
 const PKEYS=['a','s','d','f','g','h','j','k','l',';',"'",'w','e','r','t','y','u'];
 function playUnlockTick(){if(!S.started)return;S.play=S.play||{};const own=[...S.inv,...(S.gal||[]).filter(Boolean).map(g=>({id:g.id,clean:1})),...(S.disp||[]).filter(Boolean).map(g=>({id:g.id,clean:1}))];
  for(const it of own){const v=ITEMS[it.id];if(v&&INSTR[v.key]&&it.clean>=1&&!S.play[v.key]){S.play[v.key]=1;save();toast(`🎵 <b>${INSTR[v.key].n}</b>를 다 닦았습니다 · <b>들여놓기</b>를 누르면 가게에 두고 연주할 수 있습니다`,4200)}}
+ if(own.some(it=>it.clean>=1&&ITEMS[it.id]&&ITEMS[it.id].key==='teapot')&&!hasClean(v=>v&&v.lecor))tipOnce('kettle','주전자를 다 닦았습니다 · <b>르코르 컵</b>과 함께 있으면 커피를 마실 수 있습니다 · 르코르 컵은 누적 매출 20억 뒤 열리는 <b>세계 비밀 경매</b>에 가끔 나옵니다',5200);
+ if(hasClean(v=>v&&v.lecor)&&!hasClean(v=>v&&v.key==='teapot'))tipOnce('lecor','르코르 컵을 다 닦았습니다 · <b>주전자</b>만 있으면 커피를 마실 수 있습니다 · 주전자는 어느 장터에서나 나옵니다(가장 흔한 건 찌그러진 양은 주전자)',5200);
  updCoffee();updPlayBtn()}
 setInterval(playUnlockTick,1500);
 function updPlayBtn(){const b=$('#lpins');if(b)b.style.display=Object.keys(insAvail()).length?'':'none'}
