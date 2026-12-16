@@ -476,7 +476,7 @@ body.op #pz,body.op #hud,body.op #dock,body.op #nz,body.op #empty,body.op #hint,
 </style>
 <div id="pick" class="mdl"><div class="shb2" style="width:min(560px,94vw)"><header><div><div class="plq" id="pkt">고르기<small>보관함에서 골라 진열합니다</small></div></div></header><button class="shx2" id="pkx" aria-label="닫기">×</button><div id="pkc" style="display:flex;flex-direction:column;gap:6px;margin-top:14px;max-height:56vh;overflow:auto"></div></div></div>
 <style>.pkr{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:10px;border:1px solid rgba(201,164,90,.3);background:rgba(255,255,255,.04);color:#f1e1c0;text-align:left;cursor:pointer}.pkr:hover{border-color:#f0d38a;background:rgba(240,211,138,.1)}.pkr img,.pkr svg{width:52px;height:52px;flex:none}.pkr b{display:block;font:600 15px "Hahmlet",serif}.pkr small{color:#a8957a;font-size:12px}</style>
-<button id="l3b" style="display:none;position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);z-index:16;min-height:44px;padding:0 26px;border-radius:10px;border:1px solid #7a5418;background:linear-gradient(180deg,#f0d38a,#b9862f);color:#2a1906;font:700 15px Hahmlet,serif" >잡지와 편지를 들고 가게로</button>
+<button id="l3b" style="display:none;position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);z-index:16;min-height:44px;padding:0 26px;border-radius:10px;border:1px solid #7a5418;background:linear-gradient(180deg,#f0d38a,#b9862f);color:#2a1906;font:700 15px Hahmlet,serif"  onclick="location.reload()">처음 화면으로</button>
 <div id="cutbox"><i class="lb t"></i><i class="lb b"></i><div class="cap"><small>오늘, 문을 엽니다</small><b id="cutn"></b></div></div>
 <style>
 body.cut #hud,body.cut #topr,body.cut #card,body.cut #tray,body.cut #lp,body.cut #nz,body.cut #dock,body.cut #coach,body.cut #ring,body.cut #empty{visibility:hidden}
@@ -570,7 +570,7 @@ body:has(.mdl.on) #toast,body:has(#shop.on) #toast,body:has(#home.on) #toast,bod
 #op .tap{position:absolute;left:0;right:0;bottom:calc(11vh + 12px);text-align:center;font:500 11px "IBM Plex Sans KR";letter-spacing:.3em;color:rgba(232,214,180,.45);z-index:3;transition:opacity .6s}#op.done .tap{opacity:0}
 @media(max-width:700px){#op .ost .ln{letter-spacing:.06em}#op .sub{letter-spacing:.5em!important}}
 /* ===== 솔 커서 ===== */
-#brush{position:fixed;left:0;top:0;z-index:18;pointer-events:none;display:none;will-change:transform}#brush.on{display:block}
+#brush{display:none!important}
 #brush .bi{position:absolute;left:0;top:0;transform-origin:50% 100%;filter:drop-shadow(6px 10px 6px rgba(0,0,0,.45));transition:filter .15s}
 #brush .bi svg{display:block;overflow:visible}
 #brush .bs{transform-box:fill-box;transform-origin:50% 100%;transition:transform .09s}
@@ -2487,7 +2487,6 @@ function letterStart(nm){S.name=nm;opDone=true;opWipe=0;opening=false;if(opItem)
  const tex=canvasTex(1024,720,(c,w,h)=>{c.fillStyle='#fbf6ea';c.fillRect(0,0,w,h);c.strokeStyle='rgba(150,110,60,.35)';c.lineWidth=3;c.strokeRect(24,24,w-48,h-48);c.textAlign='center';c.fillStyle='#9a7a44';c.font='500 26px "IBM Plex Sans KR"';c.fillText('윤 슬 당  앞 으 로  온  편 지',w/2,96);c.fillStyle='#5a3a18';c.font='600 40px "Hahmlet",serif';c.fillText(nm+' 님께',w/2,200);c.fillStyle='#2b1d10';c.font='700 78px "Hahmlet",serif';c.fillText('당신은 이미',w/2,350);c.fillText('완벽한 보물입니다.',w/2,460);c.fillStyle='#7a5a30';c.font='34px "Hahmlet",serif';c.fillText('— 시간을 닦는 가게, 윤슬당',w/2,600)});
  const paper=mesh(new THREE.PlaneGeometry(.58,.41),new THREE.MeshStandardMaterial({map:tex,roughness:.8,side:THREE.DoubleSide}),[0,.004,0],[-RX,0,0]);paper.visible=false;g.add(paper);
  g.position.set(0,1.8,.35);G.work.add(g);L3={t:0,g,flapG,seal,paper,landed:0};snapCam=false}
-$('#l3b').onclick=()=>taeriStart(S.name||'김태리');
 function letterTick(dt){if(!L3)return;const t0=L3.t;L3.t+=dt;const t=L3.t,g=L3.g;
  const k=clamp(t/2.4,0,1),e=1-Math.pow(1-k,3);g.position.y=.006+(1-e)*1.8;g.position.x=Math.sin(t*3.1)*.35*(1-e);g.rotation.z=Math.sin(t*4.2)*.5*(1-e);g.rotation.x=Math.sin(t*3.3)*.3*(1-e);g.rotation.y=(1-e)*1.2;
  if(t0<2.4&&t>=2.4&&AC&&!muted){const n=AC.currentTime;grain(n,300,1,.08,.14,'lowpass');for(let i=0;i<8;i++)grain(n+.02+i*.02,3000+Math.random()*3000,1,.03,.03)}
@@ -2535,12 +2534,31 @@ const BRSVG={
  wand:c=>`<svg width="40" height="140" viewBox="0 0 40 140"><rect x="10" y="0" width="20" height="86" rx="10" fill="#d8dde4"/><rect x="10" y="30" width="20" height="10" fill="#4a90c0"/><circle cx="20" cy="54" r="4" fill="#7ad0ff"><animate attributeName="opacity" values="1;.3;1" dur=".6s" repeatCount="indefinite"/></circle><g class="bs"><path d="M12 86h16l-4 44h-8z" fill="#9aa4b0"/><path d="M16 130h8v6h-8z" fill="${c}"/></g></svg>`};
 const brushKind=t=>({0:'cloth',1:'cloth',2:'cloth',3:'pad',4:'brush',5:'pad',6:'brush',7:'cloth',8:'wand',9:'fine',10:'sponge',11:'sponge',12:'sponge',13:'sponge',14:'fine'})[t]||'brush';
 let brKey='',brX=0,brY=0,brTilt=-28,brVx=0,brJ=0;
-function brushSet(){const T=TOOLS[S.tool];const k=brushKind(S.tool)+T.col;if(k===brKey)return;brKey=k;const kind=brushKind(S.tool);const c=kind==='brush'&&S.tool===4?'#e8d6a8':kind==='brush'?'#3a2a1e':T.col||'#c8b89a';$('#brush .bi').innerHTML=BRSVG[kind](c)}
-function brushMove(x,y,dx,on){const b=$('#brush');if(!on){b.classList.remove('on');return}brushSet();b.classList.add('on');brX=x;brY=y;brVx=brVx*.7+dx*.3;brJ=(brJ+Math.abs(dx)*.04)%(PI*2)}
-function brushTick(){const b=$('#brush');if(!b.classList.contains('on'))return;const kind=brushKind(S.tool);const base=kind==='cloth'||kind==='pad'||kind==='sponge'?-8:-30;const tgt=clamp(base+brVx*1.4,base-26,base+26);brTilt+=(tgt-brTilt)*.25;brVx*=.85;
- const dn=mode==='rub';b.classList.toggle('dn',dn);const wob=dn?Math.sin(brJ*3)*3:0;const i=b.firstChild;const w=i.firstChild?i.firstChild.getAttribute('width'):40,h=i.firstChild?i.firstChild.getAttribute('height'):120;
- b.style.transform=`translate(${brX}px,${brY+(dn?2:0)}px)`;i.style.transform=`translate(${-w/2}px,${-h+ (dn?6:2)}px) rotate(${brTilt+wob}deg)`}
 
+/* ---------- 3D 도구: 마우스를 따라 물건 표면에 닿아 굴곡대로 기울어진다 ---------- */
+const toolM=new THREE.Group();toolM.visible=false;scene.add(toolM);let toolKind='',toolBs=null;
+function mkBristles(col,r0,r1,len,n){const g=new THREE.Group();const m=std(col,.85);const m2=std(new THREE.Color(col).multiplyScalar(.7),.9);for(let i=0;i<n;i++){const a=i/n*PI*2*3.1,rr=Math.sqrt(i/n);const x=Math.cos(a)*rr*r0,z=Math.sin(a)*rr*r0*.55;const c=new THREE.Mesh(new THREE.CylinderGeometry(.0025,.0035,len,4),i%3?m:m2);c.position.set(x*(r1/r0),len/2,z*(r1/r0));c.rotation.z=-x*1.4;c.rotation.x=z*1.4;g.add(c)}return g}
+function buildTool(kind,col){while(toolM.children.length){const c=toolM.children.pop();c.traverse(o=>{if(o.geometry)o.geometry.dispose()})}toolBs=null;const g=new THREE.Group();toolM.add(g);
+ const wood=std('#5a3418',.42),brass=std('#d6a84a',.3,1),dark=std('#2a1a10',.5);
+ if(kind==='brush'){toolBs=mkBristles(col,.05,.06,.07,70);g.add(toolBs);g.add(mesh(new RoundedBoxGeometry(.13,.035,.075,2,.01),brass,[0,.085,0]));g.add(mesh(new RoundedBoxGeometry(.1,.05,.06,2,.018),wood,[0,.125,0]));g.add(mesh(CY(.022,.03,.26,16),wood,[0,.28,0]));g.add(mesh(SP(.032,16,12),wood,[0,.42,0]));g.add(mesh(TO(.016,.004,8,20),brass,[0,.45,0],[RX,0,0]))}
+ else if(kind==='fine'){toolBs=new THREE.Group();toolBs.add(mesh(new THREE.ConeGeometry(.016,.07,12),std(col,.8),[0,.035,0],[PI,0,0]));g.add(toolBs);g.add(mesh(CY(.016,.013,.04,14),brass,[0,.09,0]));g.add(mesh(CY(.008,.015,.34,12),std('#1a0e06',.35),[0,.28,0]))}
+ else if(kind==='cloth'){const geo=new THREE.IcosahedronGeometry(.09,3);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const n=1+.22*Math.sin(x*60+y*31)*Math.cos(z*45)+.12*Math.sin(y*90);p.setXYZ(i,x*n*1.15,y*n*.55+.05,z*n)}geo.computeVertexNormals();toolBs=new THREE.Group();toolBs.add(mesh(geo,std(col,.95)));g.add(toolBs);const tw=new THREE.IcosahedronGeometry(.04,2);const q=tw.attributes.position;for(let i=0;i<q.count;i++)q.setY(i,q.getY(i)*1.8);tw.computeVertexNormals();g.add(mesh(tw,std(col,.95),[0,.14,0],[0,0,.3]))}
+ else if(kind==='pad'){toolBs=new THREE.Group();toolBs.add(mesh(new RoundedBoxGeometry(.16,.035,.1,2,.012),std(col,.95),[0,.0175,0]));g.add(toolBs);g.add(mesh(new RoundedBoxGeometry(.15,.03,.09,2,.01),std('#2a2a30',.5),[0,.05,0]));g.add(mesh(new RoundedBoxGeometry(.05,.14,.05,3,.02),std('#3a3a42',.45),[0,.13,0]))}
+ else if(kind==='sponge'){toolBs=new THREE.Group();toolBs.add(mesh(new RoundedBoxGeometry(.15,.06,.1,3,.022),std('#f0d070',.95),[0,.03,0]));toolBs.add(mesh(new RoundedBoxGeometry(.152,.02,.102,2,.008),std(col,.5),[0,.006,0]));g.add(toolBs);g.add(mesh(LA([[0,0],[.035,0],[.04,.02],[.04,.12],[.015,.15],[.012,.18],[0,.18]],20),std('#d8eef8',.1,0,{transparent:true,opacity:.6}),[0,.075,0]));g.add(mesh(CY(.028,.028,.06,16),std(col,.4),[0,.11,0]))}
+ else{toolBs=new THREE.Group();toolBs.add(mesh(CY(.012,.02,.05,12),std('#9aa4b0',.3,1),[0,.025,0]));g.add(toolBs);g.add(mesh(CY(.03,.03,.26,20),std('#d8dde4',.35),[0,.18,0]));g.add(mesh(CY(.031,.031,.03,20),std('#4a90c0',.4),[0,.12,0]));g.add(mesh(SP(.008,10,8),new THREE.MeshBasicMaterial({color:'#7ad0ff'}),[0,.2,.03]))}
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false}})}
+const tmP=new THREE.Vector3(),tmN=new THREE.Vector3(0,1,0),tmV=new THREE.Vector3(),tmD=new THREE.Vector3(),tmQ=new THREE.Quaternion(),tmUp=new THREE.Vector3(0,1,0),tmC=new THREE.Vector3();let tmOn=false,tmSnap=true,brVxs=0,brVys=0;
+function brushSet(){const T=TOOLS[S.tool];const kind=brushKind(S.tool);const k=kind+T.col;if(k===brKey)return;brKey=k;const c=kind==='brush'&&S.tool===4?'#e8d6a8':kind==='brush'?'#3a2a1e':T.col||'#c8b89a';toolKind=kind;buildTool(kind,c)}
+function brushMove(x,y,dx,on,dy=0){if(!on||!pressHit||!pressHit.face||loc!=='work'){tmOn=false;return}brushSet();const h=pressHit;tmN.copy(h.face.normal).transformDirection(h.object.matrixWorld);if(tmN.dot(ray.ray.direction)>0)tmN.negate();tmP.copy(h.point);if(!tmOn)tmSnap=true;tmOn=true;brVxs=brVxs*.6+dx*.4;brVys=brVys*.6+dy*.4;brJ+=Math.hypot(dx,dy)*.05}
+function brushTick(){const vis=tmOn&&loc==='work'&&!document.querySelector('.mdl.on,#shop.on,#home.on,#pause.on,#drawer.on,#help.on,#signmk.on')&&!document.body.classList.contains('op')&&!document.body.classList.contains('cut')&&mode!=='pull'&&mode!=='pan';toolM.visible=vis;if(!vis){tmSnap=true;return}
+ const dn=mode==='rub';const L=camDist*.2;toolM.scale.setScalar(L/.35);
+ // 손잡이 방향: 표면 법선 + 화면 쪽으로 살짝 + 움직이는 반대 방향으로 끌리듯
+ camera.getWorldDirection(tmC).negate();const right=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1);
+ const drag=clamp(brVxs*.03,-.8,.8),dragY=clamp(-brVys*.03,-.8,.8);tmD.copy(tmN).multiplyScalar(.8).addScaledVector(tmC,.25).addScaledVector(up,.7).addScaledVector(right,.45).addScaledVector(right,-drag).addScaledVector(up,-dragY*.6).normalize();
+ tmQ.setFromUnitVectors(tmUp,tmD);const spin=new THREE.Quaternion().setFromAxisAngle(tmD,(dn?Math.sin(brJ*2)*.15:0)+.4);tmQ.premultiply(spin);
+ const push=dn?-.006*L/.35:.004*L/.35;const tgt=tmV.copy(tmP).addScaledVector(tmN,push);
+ if(tmSnap){toolM.position.copy(tgt);toolM.quaternion.copy(tmQ);tmSnap=false}else{toolM.position.lerp(tgt,.55);toolM.quaternion.slerp(tmQ,.3)}
+ if(toolBs){const sq=dn?.72:1;toolBs.scale.y+=(sq-toolBs.scale.y)*.4;toolBs.scale.x+=((dn?1.15:1)-toolBs.scale.x)*.4;toolBs.scale.z=toolBs.scale.x}brVxs*=.85;brVys*=.85}
 /* ---------- 김태리 이야기: 잡지 한 권을 닦아 팔고, 눈을 감는다 ---------- */
 function taeriStart(nm){$('#l3b').style.display='none';if(L3){G.work.remove(L3.g);L3=null}document.body.classList.remove('cut');$('#cutbox').classList.remove('on');
  live.clear();dispose();S=fresh();S.name=nm;S.taeri=1;S.letter=1;S.tut=99;S.money=0;S.started=true;S.shop='윤슬당';S.next=Date.now()+1e12;
@@ -2659,7 +2677,7 @@ let pmQ=null,pmDx=0,pmDy=0,pmN=0;
 cv.addEventListener('pointermove',e=>{const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;lookX=clamp(e.clientX/innerWidth*2-1,-1,1);lookY=clamp(e.clientY/innerHeight*2-1,-1,1);pmDx+=dx;pmDy+=dy;pmN++;pmQ={clientX:e.clientX,clientY:e.clientY}});
 function pmFlush(){if(!pmQ)return;const e=pmQ,dx=pmDx,dy=pmDy,cnt=pmN;pmQ=null;pmDx=pmDy=pmN=0;
  if(loc!=='work'){const d=pickWorld(e);hover=d;cv.style.cursor=d?'pointer':'default';return}
- const h=pick(e);pressHit=h;if(h&&canClean()){cursor.visible=true;placeCursor(h)}else cursor.visible=false;cv.style.cursor=h&&canClean()?'none':'default';brushMove(e.clientX,e.clientY,dx,!!(h&&canClean())||(mode==='rub'&&canClean()));
+ const h=pick(e);pressHit=h;if(h&&canClean()){cursor.visible=false;placeCursor(h)}else cursor.visible=false;cv.style.cursor=h&&canClean()?'none':'default';brushMove(e.clientX,e.clientY,dx,!!(h&&canClean())||(mode==='rub'&&canClean()),dy);
  {const st=$('#signtip');let on=false;if(!h&&mode!=='rub'&&cutT<0&&plate.visible){on=ray.intersectObject(plate,true).length>0}st.style.display=on?'block':'none';if(on){st.style.left=e.clientX+'px';st.style.top=e.clientY+'px';cv.style.cursor='pointer'}}if(canClean()&&cur.pulls&&cur.pulls.length&&mode!=='pull'){const ph=ray.intersectObjects(cur.pulls,true)[0];if(ph){cv.style.cursor='grab';cursor.visible=false}}if(mode==='pull'){cv.style.cursor='grabbing';return}
  if(mode==='pan'){const k=camDist*Math.tan(camera.fov*PI/360)*2/innerHeight;panXT-=dx*k;panYT+=dy*k;panClamp();return}
  if(canClean()){const d=Math.hypot(dx,dy);if(h)rubAll(h,mode==='rub'?d*1.25:d,Math.min(1.8,Math.sqrt(cnt)));else lastHit=null}}
