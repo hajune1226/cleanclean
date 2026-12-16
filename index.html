@@ -659,6 +659,11 @@ body.op #brush,body.cut #brush,body:has(.mdl.on) #brush,body:has(#shop.on) #brus
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 RectAreaLightUniformsLib.init();
 {
 const $=s=>document.querySelector(s);
@@ -1337,6 +1342,20 @@ const envTex=()=>{const et=canvasTex(512,256,(c,w,h)=>{const g=c.createLinearGra
  spot(w*.18,h*.16,70,'rgba(255,214,150,.95)');spot(w*.62,h*.3,90,'rgba(255,190,120,.5)');spot(w*.85,h*.35,50,'rgba(170,190,230,.35)')});et.mapping=THREE.EquirectangularReflectionMapping;return et};
 scene.environment=new THREE.PMREMGenerator(renderer).fromEquirectangular(envTex()).texture;
 const camera=new THREE.PerspectiveCamera(38,1,.05,60);
+// 후처리: 밝은 금속 하이라이트만 살짝 번지고, 오래된 필름처럼 따뜻한 색·비네트·고운 입자를 얹는다
+let composer=null,bloomP=null,gradeP=null;
+try{const rt=new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:THREE.HalfFloatType,samples:4});composer=new EffectComposer(renderer,rt);composer.addPass(new RenderPass(scene,camera));
+ bloomP=new UnrealBloomPass(new THREE.Vector2(innerWidth/2,innerHeight/2),.3,.5,1.05);composer.addPass(bloomP);composer.addPass(new OutputPass());
+ gradeP=new ShaderPass({uniforms:{tDiffuse:{value:null},uT:{value:0},uVig:{value:.34},uAsp:{value:1}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`uniform sampler2D tDiffuse;uniform float uT,uVig,uAsp;varying vec2 vUv;
+  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  void main(){vec2 d=vUv-.5;float r=length(d*vec2(uAsp,1.));vec2 off=d*r*.0035;
+   vec3 c=vec3(texture2D(tDiffuse,vUv+off).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv-off).b);
+   float l=dot(c,vec3(.299,.587,.114));c=mix(c,c*vec3(1.05,1.0,.9),.55);c+=vec3(.025,.012,-.01)*(1.-l)*.6;c=mix(vec3(l),c,1.06);
+   c=(c-.5)*1.04+.5;c*=1.-uVig*smoothstep(.35,1.05,r);c+=(h(vUv*vec2(913.,711.)+uT)-.5)*.022;gl_FragColor=vec4(c,1.);}`});
+ composer.addPass(gradeP);composer.setPixelRatio(dprNow)}catch(e){composer=null;console.warn('postfx off',e)}
+function draw(){if(composer){gradeP.uniforms.uT.value=(gradeP.uniforms.uT.value+.37)%100;composer.render()}else renderer.render(scene,camera)}
+
 scene.add(new THREE.HemisphereLight('#ffe6c4','#2a1a10',.6));
 const G={work:new THREE.Group(),shop:new THREE.Group(),market:new THREE.Group()};G.shop.position.x=40;G.market.position.x=-40;Object.values(G).forEach(g=>scene.add(g));
 const BG={work:['#24180f',4.5,11],shop:['#1c1a12',5,12],market:['#2a2238',6,16]};
@@ -2532,24 +2551,43 @@ const BRSVG={
  pad:c=>`<svg width="84" height="96" viewBox="0 0 84 96"><path d="M30 6 Q42 -2 54 6 L58 40 L26 40Z" fill="#3a3a40"/><path d="M34 12h16" stroke="#6a6a70" stroke-width="2"/><rect x="14" y="38" width="56" height="18" rx="6" fill="#2a2a30"/><g class="bs"><rect x="10" y="54" width="64" height="38" rx="8" fill="${c}"/><path d="M14 64h56M14 72h56M14 80h56" stroke="rgba(0,0,0,.22)" stroke-dasharray="3 3"/></g></svg>`,
  sponge:c=>`<svg width="80" height="110" viewBox="0 0 80 110"><path d="M30 0h20v12H30z" fill="#e8e0d0"/><path d="M24 12h32l4 34H20z" fill="rgba(220,240,255,.55)" stroke="rgba(255,255,255,.7)"/><path d="M22 30h36l2 16H20z" fill="${c}" opacity=".8"/><g class="bs"><rect x="8" y="48" width="64" height="56" rx="14" fill="#f0d070"/><circle cx="22" cy="62" r="3" fill="#c8a040"/><circle cx="40" cy="70" r="4" fill="#c8a040"/><circle cx="58" cy="60" r="3" fill="#c8a040"/><circle cx="28" cy="86" r="3.5" fill="#c8a040"/><circle cx="52" cy="90" r="3" fill="#c8a040"/><rect x="8" y="90" width="64" height="14" rx="6" fill="${c}"/></g></svg>`,
  wand:c=>`<svg width="40" height="140" viewBox="0 0 40 140"><rect x="10" y="0" width="20" height="86" rx="10" fill="#d8dde4"/><rect x="10" y="30" width="20" height="10" fill="#4a90c0"/><circle cx="20" cy="54" r="4" fill="#7ad0ff"><animate attributeName="opacity" values="1;.3;1" dur=".6s" repeatCount="indefinite"/></circle><g class="bs"><path d="M12 86h16l-4 44h-8z" fill="#9aa4b0"/><path d="M16 130h8v6h-8z" fill="${c}"/></g></svg>`};
-const brushKind=t=>({0:'cloth',1:'cloth',2:'cloth',3:'pad',4:'brush',5:'pad',6:'brush',7:'cloth',8:'wand',9:'fine',10:'sponge',11:'sponge',12:'sponge',13:'sponge',14:'fine'})[t]||'brush';
+const brushKind=t=>t===0||t===1?'cloth':t===9||t===14?'fine':'brush';
+// 솔마다 털 색·길이·굵기·젖은 정도
+const BRSPEC={2:{c:'#f4f0ea',len:.085,r:.058,soft:1},3:{c:'#3a3a3a',len:.045,r:.05},4:{c:'#e8d6a8',len:.07,r:.052},5:{c:'#b8bcc4',len:.05,r:.05,metal:1},6:{c:'#6a4a2a',len:.075,r:.055},7:{c:'#c89a6a',len:.08,r:.056,soft:1},8:{c:'#4a90c0',len:.06,r:.05},10:{c:'#d8c8f0',len:.07,r:.052,wet:1},11:{c:'#e8d070',len:.065,r:.05,wet:1},12:{c:'#a8d890',len:.065,r:.05,wet:1},13:{c:'#c8e8f8',len:.07,r:.05,wet:1}};
 let brKey='',brX=0,brY=0,brTilt=-28,brVx=0,brJ=0;
 
 /* ---------- 3D 도구: 마우스를 따라 물건 표면에 닿아 굴곡대로 기울어진다 ---------- */
+const USE3DTOOL=false; // 닦는 위치 표시는 동그라미 원으로
 const toolM=new THREE.Group();toolM.visible=false;scene.add(toolM);let toolKind='',toolBs=null;
 function mkBristles(col,r0,r1,len,n){const g=new THREE.Group();const m=std(col,.85);const m2=std(new THREE.Color(col).multiplyScalar(.7),.9);for(let i=0;i<n;i++){const a=i/n*PI*2*3.1,rr=Math.sqrt(i/n);const x=Math.cos(a)*rr*r0,z=Math.sin(a)*rr*r0*.55;const c=new THREE.Mesh(new THREE.CylinderGeometry(.0025,.0035,len,4),i%3?m:m2);c.position.set(x*(r1/r0),len/2,z*(r1/r0));c.rotation.z=-x*1.4;c.rotation.x=z*1.4;g.add(c)}return g}
 function buildTool(kind,col){while(toolM.children.length){const c=toolM.children.pop();c.traverse(o=>{if(o.geometry)o.geometry.dispose()})}toolBs=null;const g=new THREE.Group();toolM.add(g);
- const wood=std('#5a3418',.42),brass=std('#d6a84a',.3,1),dark=std('#2a1a10',.5);
- if(kind==='brush'){toolBs=mkBristles(col,.05,.06,.07,70);g.add(toolBs);g.add(mesh(new RoundedBoxGeometry(.13,.035,.075,2,.01),brass,[0,.085,0]));g.add(mesh(new RoundedBoxGeometry(.1,.05,.06,2,.018),wood,[0,.125,0]));g.add(mesh(CY(.022,.03,.26,16),wood,[0,.28,0]));g.add(mesh(SP(.032,16,12),wood,[0,.42,0]));g.add(mesh(TO(.016,.004,8,20),brass,[0,.45,0],[RX,0,0]))}
- else if(kind==='fine'){toolBs=new THREE.Group();toolBs.add(mesh(new THREE.ConeGeometry(.016,.07,12),std(col,.8),[0,.035,0],[PI,0,0]));g.add(toolBs);g.add(mesh(CY(.016,.013,.04,14),brass,[0,.09,0]));g.add(mesh(CY(.008,.015,.34,12),std('#1a0e06',.35),[0,.28,0]))}
- else if(kind==='cloth'){const geo=new THREE.IcosahedronGeometry(.09,3);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const n=1+.22*Math.sin(x*60+y*31)*Math.cos(z*45)+.12*Math.sin(y*90);p.setXYZ(i,x*n*1.15,y*n*.55+.05,z*n)}geo.computeVertexNormals();toolBs=new THREE.Group();toolBs.add(mesh(geo,std(col,.95)));g.add(toolBs)}
- else if(kind==='pad'){toolBs=new THREE.Group();toolBs.add(mesh(new RoundedBoxGeometry(.16,.035,.1,2,.012),std(col,.95),[0,.0175,0]));g.add(toolBs);g.add(mesh(new RoundedBoxGeometry(.15,.03,.09,2,.01),std('#2a2a30',.5),[0,.05,0]));g.add(mesh(new RoundedBoxGeometry(.05,.14,.05,3,.02),std('#3a3a42',.45),[0,.13,0]))}
- else if(kind==='sponge'){toolBs=new THREE.Group();toolBs.add(mesh(new RoundedBoxGeometry(.15,.06,.1,3,.022),std('#f0d070',.95),[0,.03,0]));toolBs.add(mesh(new RoundedBoxGeometry(.152,.02,.102,2,.008),std(col,.5),[0,.006,0]));g.add(toolBs);g.add(mesh(LA([[0,0],[.035,0],[.04,.02],[.04,.12],[.015,.15],[.012,.18],[0,.18]],20),std('#d8eef8',.1,0,{transparent:true,opacity:.6}),[0,.075,0]));g.add(mesh(CY(.028,.028,.06,16),std(col,.4),[0,.11,0]))}
- else{toolBs=new THREE.Group();toolBs.add(mesh(CY(.012,.02,.05,12),std('#9aa4b0',.3,1),[0,.025,0]));g.add(toolBs);g.add(mesh(CY(.03,.03,.26,20),std('#d8dde4',.35),[0,.18,0]));g.add(mesh(CY(.031,.031,.03,20),std('#4a90c0',.4),[0,.12,0]));g.add(mesh(SP(.008,10,8),new THREE.MeshBasicMaterial({color:'#7ad0ff'}),[0,.2,.03]))}
- g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false}})}
+ const lacq=std('#4a2412',.28,0,{}),brass=new THREE.MeshPhysicalMaterial({color:'#d9ab52',roughness:.22,metalness:1,clearcoat:.4}),wood=new THREE.MeshPhysicalMaterial({color:'#5a2e14',roughness:.32,clearcoat:.8,clearcoatRoughness:.15});
+ if(kind==='cloth'){const geo=new THREE.IcosahedronGeometry(.09,4);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const n=1+.18*Math.sin(x*60+y*31)*Math.cos(z*45)+.1*Math.sin(y*90+x*20)+.05*Math.sin(z*140);p.setXYZ(i,x*n*1.2,Math.max(-.02,y*n*.5)+.04,z*n*1.05)}geo.computeVertexNormals();
+  const tex=canvasTex(256,256,(c,w,h)=>{c.fillStyle=col;c.fillRect(0,0,w,h);for(let i=0;i<w;i+=3){c.fillStyle=`rgba(0,0,0,${.05+Math.random()*.05})`;c.fillRect(i,0,1,h);c.fillRect(0,i,w,1)}for(let i=0;i<40;i++){c.fillStyle=`rgba(80,60,30,${Math.random()*.12})`;c.beginPath();c.arc(Math.random()*w,Math.random()*h,4+Math.random()*20,0,7);c.fill()}});tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(2,2);
+  toolBs=new THREE.Group();toolBs.add(mesh(geo,new THREE.MeshPhysicalMaterial({map:tex,roughness:.95,sheen:1,sheenColor:new THREE.Color('#fff2dc'),sheenRoughness:.6})));g.add(toolBs)}
+ else if(kind==='fine'){toolBs=new THREE.Group();const tip=new THREE.LatheGeometry([[0,0],[.006,.01],[.014,.03],[.017,.05],[.016,.07],[.014,.078]].map(a=>new THREE.Vector2(a[0],a[1])),20);toolBs.add(mesh(tip,new THREE.MeshPhysicalMaterial({color:col,roughness:.55,sheen:.6,sheenColor:new THREE.Color('#fff')})));g.add(toolBs);
+  g.add(mesh(new THREE.LatheGeometry([[.015,.075],[.017,.08],[.017,.115],[.013,.12]].map(a=>new THREE.Vector2(a[0],a[1])),20),brass));for(const y of[.088,.1])g.add(mesh(TO(.0172,.0018,6,20),brass,[0,y,0],[RX,0,0]));
+  g.add(mesh(new THREE.LatheGeometry([[.013,.12],[.016,.17],[.014,.3],[.009,.44],[.006,.46],[0,.462]].map(a=>new THREE.Vector2(a[0],a[1])),20),new THREE.MeshPhysicalMaterial({color:'#1a0c06',roughness:.2,clearcoat:1,clearcoatRoughness:.05})));g.add(mesh(CY(.0165,.0165,.03,20),std('#c8302a',.3),[0,.19,0]))}
+ else{const sp=BRSPEC[S.tool]||{c:col,len:.07,r:.052};const L=sp.len,R=sp.r;toolBs=new THREE.Group();
+  const bm=sp.metal?new THREE.MeshStandardMaterial({color:sp.c,roughness:.25,metalness:1}):new THREE.MeshPhysicalMaterial({color:sp.c,roughness:sp.wet?.15:.7,sheen:sp.soft?1:.4,sheenColor:new THREE.Color('#fff8ec'),clearcoat:sp.wet?1:0});
+  const bm2=bm.clone();bm2.color=new THREE.Color(sp.c).multiplyScalar(.72);
+  // 털 다발: 구멍마다 털 뭉치가 꽂힌 모양
+  const holes=[];for(let x=-2;x<=2;x++)for(let z=-1;z<=1;z++){if(Math.abs(x)===2&&Math.abs(z)===1)continue;holes.push([x*R*.36,z*R*.42])}
+  const strand=new THREE.CylinderGeometry(.0018,.0026,L,4);strand.translate(0,L/2,0);
+  {const N=holes.length*16,I1=new THREE.InstancedMesh(strand,bm,N),I2=new THREE.InstancedMesh(strand,bm2,N);let n1=0,n2=0;const o=new THREE.Object3D();
+   holes.forEach(([hx,hz])=>{for(let k=0;k<16;k++){const a=Math.random()*PI*2,rr=Math.random()*.011;const sx=hx+Math.cos(a)*rr,sz=hz+Math.sin(a)*rr;o.position.set(sx,0,sz);o.rotation.set(sz*(sp.soft?2.6:1.6)+(Math.random()-.5)*.08,0,-sx*(sp.soft?2.6:1.6)+(Math.random()-.5)*.08);o.scale.set(1,.86+Math.random()*.22,1);o.updateMatrix();if(k%3)I1.setMatrixAt(n1++,o.matrix);else I2.setMatrixAt(n2++,o.matrix)}});
+   I1.count=n1;I2.count=n2;I1.castShadow=I2.castShadow=true;toolBs.add(I1,I2)}
+  toolBs.rotation.x=PI;toolBs.position.y=L;g.add(toolBs);
+  // 털 박는 판(검은 고무), 쇠띠, 손잡이
+  g.add(mesh(new RoundedBoxGeometry(R*2.15,.018,R*1.45,2,.006),std('#1a1410',.6),[0,L+.009,0]));
+  g.add(mesh(new RoundedBoxGeometry(R*2.3,.03,R*1.6,3,.01),brass,[0,L+.032,0]));for(const y of[L+.022,L+.042])g.add(mesh(new RoundedBoxGeometry(R*2.34,.004,R*1.64,2,.002),std('#8a6420',.3,1),[0,y,0]));
+  g.add(mesh(new RoundedBoxGeometry(R*2.1,.04,R*1.4,3,.016),wood,[0,L+.066,0]));
+  const hp=[[R*.62,0],[R*.5,.03],[R*.42,.09],[R*.44,.16],[R*.52,.2],[R*.46,.23],[0,.236]].map(a=>new THREE.Vector2(a[0],a[1]));const hd=mesh(new THREE.LatheGeometry(hp,28),wood,[0,L+.086,0]);hd.scale.z=.7;g.add(hd);
+  {const rg=mesh(TO(R*.46,.004,8,28),brass,[0,L+.086+.2,0],[RX,0,0]);rg.scale.set(1,.7,1);g.add(rg)}}
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}})}
 const tmP=new THREE.Vector3(),tmN=new THREE.Vector3(0,1,0),tmV=new THREE.Vector3(),tmD=new THREE.Vector3(),tmQ=new THREE.Quaternion(),tmUp=new THREE.Vector3(0,1,0),tmC=new THREE.Vector3();let tmOn=false,tmSnap=true,brVxs=0,brVys=0;
-function brushSet(){const T=TOOLS[S.tool];const kind=brushKind(S.tool);const k=kind+T.col;if(k===brKey)return;brKey=k;const c=kind==='brush'&&S.tool===4?'#e8d6a8':kind==='brush'?'#3a2a1e':T.col||'#c8b89a';toolKind=kind;buildTool(kind,c)}
-function brushMove(x,y,dx,on,dy=0){if(!on||!pressHit||!pressHit.face||loc!=='work'){tmOn=false;return}brushSet();const h=pressHit;tmN.copy(h.face.normal).transformDirection(h.object.matrixWorld);if(tmN.dot(ray.ray.direction)>0)tmN.negate();tmP.copy(h.point);if(!tmOn)tmSnap=true;tmOn=true;brVxs=brVxs*.6+dx*.4;brVys=brVys*.6+dy*.4;brJ+=Math.hypot(dx,dy)*.05}
+function brushSet(){const T=TOOLS[S.tool];const kind=brushKind(S.tool);const k=kind+S.tool;if(k===brKey)return;brKey=k;const c=kind==='brush'&&S.tool===4?'#e8d6a8':kind==='brush'?'#3a2a1e':T.col||'#c8b89a';toolKind=kind;buildTool(kind,c)}
+function brushMove(x,y,dx,on,dy=0){if(USE3DTOOL===false||!on||!pressHit||!pressHit.face||loc!=='work'){tmOn=false;return}brushSet();const h=pressHit;tmN.copy(h.face.normal).transformDirection(h.object.matrixWorld);if(tmN.dot(ray.ray.direction)>0)tmN.negate();tmP.copy(h.point);if(!tmOn)tmSnap=true;tmOn=true;brVxs=brVxs*.6+dx*.4;brVys=brVys*.6+dy*.4;brJ+=Math.hypot(dx,dy)*.05}
 function brushTick(){const vis=tmOn&&loc==='work'&&!document.querySelector('.mdl.on,#shop.on,#home.on,#pause.on,#drawer.on,#help.on,#signmk.on')&&!document.body.classList.contains('op')&&!document.body.classList.contains('cut')&&mode!=='pull'&&mode!=='pan';toolM.visible=vis;if(!vis){tmSnap=true;return}
  const dn=mode==='rub';const L=camDist*.2;toolM.scale.setScalar(L/.35);
  // 손잡이 방향: 표면 법선 + 화면 쪽으로 살짝 + 움직이는 반대 방향으로 끌리듯
@@ -2677,7 +2715,7 @@ let pmQ=null,pmDx=0,pmDy=0,pmN=0;
 cv.addEventListener('pointermove',e=>{const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;lookX=clamp(e.clientX/innerWidth*2-1,-1,1);lookY=clamp(e.clientY/innerHeight*2-1,-1,1);pmDx+=dx;pmDy+=dy;pmN++;pmQ={clientX:e.clientX,clientY:e.clientY}});
 function pmFlush(){if(!pmQ)return;const e=pmQ,dx=pmDx,dy=pmDy,cnt=pmN;pmQ=null;pmDx=pmDy=pmN=0;
  if(loc!=='work'){const d=pickWorld(e);hover=d;cv.style.cursor=d?'pointer':'default';return}
- const h=pick(e);pressHit=h;if(h&&canClean()){cursor.visible=false;placeCursor(h)}else cursor.visible=false;cv.style.cursor=h&&canClean()?'none':'default';brushMove(e.clientX,e.clientY,dx,!!(h&&canClean())||(mode==='rub'&&canClean()),dy);
+ const h=pick(e);pressHit=h;if(h&&canClean()){cursor.visible=true;placeCursor(h)}else cursor.visible=false;cv.style.cursor=h&&canClean()?'none':'default';brushMove(e.clientX,e.clientY,dx,!!(h&&canClean())||(mode==='rub'&&canClean()),dy);
  {const st=$('#signtip');let on=false;if(!h&&mode!=='rub'&&cutT<0&&plate.visible){on=ray.intersectObject(plate,true).length>0}st.style.display=on?'block':'none';if(on){st.style.left=e.clientX+'px';st.style.top=e.clientY+'px';cv.style.cursor='pointer'}}if(canClean()&&cur.pulls&&cur.pulls.length&&mode!=='pull'){const ph=ray.intersectObjects(cur.pulls,true)[0];if(ph){cv.style.cursor='grab';cursor.visible=false}}if(mode==='pull'){cv.style.cursor='grabbing';return}
  if(mode==='pan'){const k=camDist*Math.tan(camera.fov*PI/360)*2/innerHeight;panXT-=dx*k;panYT+=dy*k;panClamp();return}
  if(canClean()){const d=Math.hypot(dx,dy);if(h)rubAll(h,mode==='rub'?d*1.25:d,Math.min(1.8,Math.sqrt(cnt)));else lastHit=null}}
@@ -2817,9 +2855,9 @@ function ending(){S.ended=true;save();const got=Object.keys(S.col).length;const 
 
 /* ---------- 루프 ---------- */
 let prev=performance.now(),snapCam=true,tutT=0,tickT=0,perfAcc=0,perfN=0,upT=0;
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<600?50:38;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);if(composer){composer.setPixelRatio(dprNow);composer.setSize(w,h);gradeP.uniforms.uAsp.value=w/h}camera.aspect=w/h;camera.fov=w<600?50:38;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
 const qY=new THREE.Quaternion(),qX=new THREE.Quaternion(),AY=new THREE.Vector3(0,1,0),AX=new THREE.Vector3(1,0,0),gPos=new THREE.Vector3(),gTgt=new THREE.Vector3(),vPos=new THREE.Vector3(0,2,4),vTgt=new THREE.Vector3(0,.78,0),fw=new THREE.Vector3();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/1000);prev=now;const t=now/1000;brushTick();if(paused){renderer.render(scene,camera);return}
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/1000);prev=now;const t=now/1000;brushTick();if(paused){draw();return}
  const kl=keys.a||keys.arrowleft,kr=keys.d||keys.arrowright,ku=keys.w||keys.arrowup,kd=keys.s||keys.arrowdown;
  if(kl)yawV=-1.7*dt;if(kr)yawV=1.7*dt;if(ku)pitchV=-1.3*dt;if(kd)pitchV=1.3*dt;
  yaw+=yawV;pitch=clamp(pitch+pitchV,-1.25,1.25);if(canClean())rotAcc+=Math.abs(yawV)+Math.abs(pitchV);if(rotAcc>1.6){rotAcc=-1e9;tutEv('rot')}yawV*=Math.pow(.04,dt);pitchV*=Math.pow(.02,dt);
@@ -2828,7 +2866,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/
  else if(focus){const o=focus.rot||focus.model;if(o){const base=focus.kind==='lot'?0:0;o.quaternion.copy(qX).multiply(qY)}}
  marketItems.forEach(m=>{m.tag.visible=!focus;const s=(m===hover||m===focus)?1.12:1;const cs=m.holder.scale.x/m.base;m.holder.scale.setScalar(m.base*(cs+(s-cs)*Math.min(1,dt*10)))});
  if(loc==='shop')picks.forEach(o=>{if(o.isSprite)o.visible=!focus});figures.forEach((f,i)=>{f.position.y=Math.abs(Math.sin(t*1.6+i))*.012;f.userData.head.rotation.y=Math.sin(t*.5+i*2)*.35});
- pmFlush();cutTick(dt);letterTick(dt);holdT=mode==='rub'?holdT+dt:0;if(holdT>.8)tipOnce('wide','계속 누르고 있으면 닦는 범위가 <b>점점 넓어집니다</b>',3200);if(mode==='rub'&&pressHit&&cursor.visible)placeCursor(pressHit);luxTick(t);if(cur&&cur.hinges&&cur.hinges.length){cur.openK+=(cur.openT-cur.openK)*Math.min(1,dt*4.5);const e=cur.openK*cur.openK*(3-2*cur.openK);cur.hinges.forEach(h=>h.grp.rotation[h.ax]=h.a*e)}perfAcc+=dt;perfN++;if(perfAcc>2){if(perfAcc/perfN>.026&&dprNow>1){dprNow=Math.max(1,dprNow-.25);renderer.setPixelRatio(dprNow);resize()}perfAcc=0;perfN=0}
+ pmFlush();cutTick(dt);letterTick(dt);holdT=mode==='rub'?holdT+dt:0;if(holdT>.8)tipOnce('wide','계속 누르고 있으면 닦는 범위가 <b>점점 넓어집니다</b>',3200);if(mode==='rub'&&pressHit&&cursor.visible)placeCursor(pressHit);luxTick(t);if(cur&&cur.hinges&&cur.hinges.length){cur.openK+=(cur.openT-cur.openK)*Math.min(1,dt*4.5);const e=cur.openK*cur.openK*(3-2*cur.openK);cur.hinges.forEach(h=>h.grp.rotation[h.ax]=h.a*e)}perfAcc+=dt;perfN++;if(perfAcc>2){if(perfAcc/perfN>.026&&dprNow>1){dprNow=Math.max(1,dprNow-.25);renderer.setPixelRatio(dprNow);resize()}else if(bloomP&&bloomP.enabled){bloomP.enabled=false}perfAcc=0;perfN=0}
  if(mode==='rub'&&pressHit&&canClean())rubAll(pressHit,(kl||kr||ku||kd)?6:0);
  const inst=canClean()?benchInst():null;
  if(finishing&&cur&&cur.ctx){cur.ctx.forEach(c=>{c.save();c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.25)';c.fillRect(0,0,cur.size,cur.size);c.restore()});finishing+=dt;
@@ -2857,7 +2895,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/
  else{const ox=G[loc].position.x;if(focus){const o=focus.holder||focus.model;o.getWorldPosition(fw);gTgt.copy(fw);gTgt.x+=lookX*.18;gTgt.y-=lookY*.1;gPos.set(fw.x,fw.y+.32,fw.z+(focus.kind==='lot'?1.25:1.1))}else if(loc==='market'){gTgt.set(ox+lookX*1.05,.95-lookY*.4,-.2);gPos.set(ox+lookX*.3+Math.sin(t*.15)*.1,2.05-lookY*.12,3.4)}else{gTgt.set(ox,1.15,-.5);gPos.set(ox+Math.sin(t*.15)*.1,1.55,2.9)}}
  if(snapCam){vPos.copy(gPos);vTgt.copy(gTgt);snapCam=false}else{const k=1-Math.exp(-dt*(opening?1.5:4.5));vPos.lerp(gPos,k);vTgt.lerp(gTgt,k)}
  camera.position.copy(vPos);camera.lookAt(vTgt);
- renderer.render(scene,camera);
+ draw();
  placeBub();thumbTick();if(!opening&&(tickT+=dt)>.5){tickT=0;tickCheck()}if((tutT+=dt)>.25){tutT=0;tutPos()}}
 
 /* ---------- 시작 ---------- */
